@@ -82,39 +82,43 @@ export class WeeklyChallengeService {
   }
 
   /**
+   * Checks whether a challenge is tagged for weekends/holidays.
+   */
+  public static isWeekendChallenge(challenge: ChallengeItem): boolean {
+    const tags = getChallengeTimeTags(challenge);
+    return tags.includes("weekend") || tags.every((t) => t === "weekend" || t === "holiday");
+  }
+
+  /**
    * Checks whether a challenge is suitable for a specific day of the Iranian week (0=Saturday to 6=Friday).
-   * For weekdays (0..4): working couples cannot do challenges that are strictly tagged for weekend or holiday.
-   * For weekends (5=Thursday, 6=Friday): weekend/holiday challenges are suitable and encouraged.
+   * When allowWeekendOnWeekdays is false (default), weekend challenges only appear on Thursday (5) and Friday (6).
+   * When allowWeekendOnWeekdays is true, weekend challenges are allowed on all 7 days of the week.
    */
   public static isChallengeSuitableForDayIndex(
     challenge: ChallengeItem,
     dayIndex: number,
+    allowWeekendOnWeekdays = false,
   ): boolean {
-    const tags = getChallengeTimeTags(challenge);
     const isWeekendDay = dayIndex === 5 || dayIndex === 6;
 
-    if (isWeekendDay) {
+    if (isWeekendDay || allowWeekendOnWeekdays) {
       return true;
     }
 
-    // Weekdays (Saturday to Wednesday):
-    // If every tag on this challenge is weekend or holiday, do not put it on a working weekday.
-    const isStrictlyWeekendOrHoliday = tags.every(
-      (t) => t === "weekend" || t === "holiday",
-    );
-    return !isStrictlyWeekendOrHoliday;
+    return !this.isWeekendChallenge(challenge);
   }
 
   /**
    * Generates a random 7-day schedule for the given week from the challenge pool.
-   * Intelligently aligns weekend/holiday challenges with Thursday and Friday, and weekday/night challenges with Saturday to Wednesday.
-   * If existingSchedule is provided, preserves already completed or off days if desired.
+   * Intelligently aligns weekend/holiday challenges with Thursday and Friday (or all week when allowWeekendOnWeekdays is true).
+   * If existingSchedule is provided, preserves already completed, skipped, or off days if desired.
    */
   public static generateWeeklyPlan(
     saturdayStart: DateOnly,
     pool: readonly ChallengeItem[],
     preserveCompleted = true,
     existingSchedule?: WeeklyChallengeSchedule,
+    allowWeekendOnWeekdays = false,
   ): WeeklyChallengeSchedule {
     if (!pool || pool.length === 0) {
       throw new Error("بانک چالش‌ها خالی است؛ حداقل یک چالش باید وجود داشته باشد.");
@@ -131,7 +135,7 @@ export class WeeklyChallengeService {
 
     if (preserveCompleted && existingSchedule) {
       for (const d of existingSchedule.days) {
-        if ((d.status === "completed" || d.isOff) && d.challengeId) {
+        if ((d.status === "completed" || d.status === "skipped" || d.isOff) && d.challengeId) {
           usedChallengeIds.add(d.challengeId);
         }
       }
@@ -141,8 +145,8 @@ export class WeeklyChallengeService {
       const dateIso = day.toIsoString();
       const existingDay = existingSchedule?.days.find((d) => d.date === dateIso);
 
-      // If day was already completed or marked off, preserve it if requested
-      if (preserveCompleted && existingDay && (existingDay.status === "completed" || existingDay.isOff)) {
+      // If day was already completed, skipped, or marked off, preserve it if requested
+      if (preserveCompleted && existingDay && (existingDay.status === "completed" || existingDay.status === "skipped" || existingDay.isOff)) {
         return {
           ...existingDay,
           dayOfWeekIndex: idx,
@@ -157,7 +161,7 @@ export class WeeklyChallengeService {
       let candidates = shuffledPool.filter(
         (c) =>
           !usedChallengeIds.has(c.id) &&
-          this.isChallengeSuitableForDayIndex(c, idx),
+          this.isChallengeSuitableForDayIndex(c, idx, allowWeekendOnWeekdays),
       );
 
       // On weekend days (Thursday/Friday), prioritize challenges with weekend or holiday tags
@@ -177,7 +181,7 @@ export class WeeklyChallengeService {
         challenge = candidates[0];
       } else {
         const fallbackCandidates = shuffledPool.filter((c) =>
-          this.isChallengeSuitableForDayIndex(c, idx),
+          this.isChallengeSuitableForDayIndex(c, idx, allowWeekendOnWeekdays),
         );
         challenge =
           fallbackCandidates.length > 0
@@ -221,6 +225,7 @@ export class WeeklyChallengeService {
     pool: readonly ChallengeItem[],
     excludedIds: readonly string[] = [],
     dayIndex?: number,
+    allowWeekendOnWeekdays = false,
   ): ChallengeItem {
     if (!pool.length) {
       throw new Error("بانک چالش‌ها خالی است.");
@@ -228,7 +233,7 @@ export class WeeklyChallengeService {
     let candidates = pool.filter((item) => !excludedIds.includes(item.id));
     if (dayIndex !== undefined && candidates.length > 0) {
       const suitable = candidates.filter((item) =>
-        this.isChallengeSuitableForDayIndex(item, dayIndex),
+        this.isChallengeSuitableForDayIndex(item, dayIndex, allowWeekendOnWeekdays),
       );
       if (suitable.length > 0) {
         candidates = suitable;

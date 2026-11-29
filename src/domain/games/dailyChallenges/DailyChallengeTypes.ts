@@ -95,4 +95,6 @@ export interface DailyChallengesSettings {
   customPool: ChallengeItem[];
   schedules: Record<string, WeeklyChallengeSchedule>; // keyed by weekStartIso
   selectedWeekIso?: string;
+  /** When false (default), weekend-tagged challenges only appear on Thursday & Friday. */
+  weekendChallengesAllWeek?: boolean;
 }

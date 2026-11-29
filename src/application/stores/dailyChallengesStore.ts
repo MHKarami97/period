@@ -38,6 +38,7 @@ export const useDailyChallengesStore = defineStore("dailyChallenges", () => {
 
   const customPool = ref<ChallengeItem[]>(saved?.customPool ?? []);
   const schedules = ref<Record<string, WeeklyChallengeSchedule>>(saved?.schedules ?? {});
+  const weekendChallengesAllWeek = ref<boolean>(saved?.weekendChallengesAllWeek ?? false);
 
   const today = computed(() => DateOnly.today());
   const currentWeekIso = computed(() =>
@@ -108,6 +109,7 @@ export const useDailyChallengesStore = defineStore("dailyChallenges", () => {
       customPool: customPool.value,
       schedules: schedules.value,
       selectedWeekIso: selectedWeekIso.value,
+      weekendChallengesAllWeek: weekendChallengesAllWeek.value,
     });
   }
 
@@ -126,11 +128,73 @@ export const useDailyChallengesStore = defineStore("dailyChallenges", () => {
       allChallenges.value,
       preserveCompleted,
       existing,
+      weekendChallengesAllWeek.value,
     );
 
     schedules.value[weekStartIso] = newSchedule;
     persist();
     return newSchedule;
+  }
+
+  /**
+   * Ensures pending weekdays in a schedule do not hold weekend challenges when weekendChallengesAllWeek is false.
+   */
+  function sanitizeWeekForCurrentWeekendSetting(weekStartIso: string): void {
+    const schedule = schedules.value[weekStartIso];
+    if (!schedule || weekendChallengesAllWeek.value) return;
+
+    const usedIds = schedule.days
+      .map((d) => d.challengeId)
+      .filter((id): id is string => Boolean(id));
+
+    let changed = false;
+    for (const day of schedule.days) {
+      if (day.status !== "pending" || day.isOff || day.dayOfWeekIndex >= 5) {
+        continue;
+      }
+      const matched = day.challengeId
+        ? allChallenges.value.find((c) => c.id === day.challengeId)
+        : undefined;
+      const probe: ChallengeItem = matched ?? {
+        id: day.challengeId ?? "",
+        title: day.challengeTitle,
+        timeTags: day.challengeTimeTags,
+      };
+      if (!WeeklyChallengeService.isChallengeSuitableForDayIndex(probe, day.dayOfWeekIndex, false)) {
+        const picked = WeeklyChallengeService.getRandomChallenge(
+          allChallenges.value,
+          usedIds,
+          day.dayOfWeekIndex,
+          false,
+        );
+        day.challengeId = picked.id;
+        day.challengeTitle = picked.title;
+        day.challengeDescription = picked.description;
+        day.challengeTimeTags = getChallengeTimeTags(picked);
+        usedIds.push(picked.id);
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      schedule.updatedAt = new Date().toISOString();
+      persist();
+    }
+  }
+
+  /**
+   * Toggles whether weekend-tagged challenges can appear throughout the whole week or only on Thu/Fri.
+   */
+  function setWeekendChallengesAllWeek(allowAllWeek: boolean): void {
+    if (weekendChallengesAllWeek.value === allowAllWeek) return;
+    weekendChallengesAllWeek.value = allowAllWeek;
+    if (!allowAllWeek) {
+      sanitizeWeekForCurrentWeekendSetting(currentWeekIso.value);
+      sanitizeWeekForCurrentWeekendSetting(nextWeekIso.value);
+    } else if (canEditSelectedWeek.value && schedules.value[selectedWeekIso.value]) {
+      generatePlanForWeek(selectedWeekIso.value, true);
+    }
+    persist();
   }
 
   /**
@@ -141,6 +205,7 @@ export const useDailyChallengesStore = defineStore("dailyChallenges", () => {
     if (!schedules.value[curIso]) {
       return generatePlanForWeek(curIso, false);
     }
+    sanitizeWeekForCurrentWeekendSetting(curIso);
     return schedules.value[curIso];
   }
 
@@ -199,6 +264,7 @@ export const useDailyChallengesStore = defineStore("dailyChallenges", () => {
       allChallenges.value,
       usedIds,
       day.dayOfWeekIndex,
+      weekendChallengesAllWeek.value,
     );
     day.challengeId = picked.id;
     day.challengeTitle = picked.title;
@@ -303,6 +369,7 @@ export const useDailyChallengesStore = defineStore("dailyChallenges", () => {
     currentWeekIso,
     nextWeekIso,
     selectedWeekIso,
+    weekendChallengesAllWeek,
     allChallenges,
     customPool,
     schedules,
@@ -317,6 +384,7 @@ export const useDailyChallengesStore = defineStore("dailyChallenges", () => {
     selectedWeekStats,
     ensureCurrentWeekPlan,
     generatePlanForWeek,
+    setWeekendChallengesAllWeek,
     selectWeek,
     updateDayChallenge,
     reRollDay,

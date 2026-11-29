@@ -25,7 +25,7 @@ interface NavItem {
   readonly primary?: boolean;
 }
 
-const HOME_ITEM: NavItem = { to: { name: "home" }, label: "", iconName: "home", primary: true };
+const HOME_ITEM: NavItem = { to: { name: "home" }, label: "خانه", iconName: "home", primary: true };
 const COMPANION_ITEM: NavItem = { to: { name: "companion" }, label: "همراه", iconName: "companion" };
 const GAMES_ITEM: NavItem = { to: { name: "games" }, label: "هم‌راز", iconName: "games" };
 const HAMDEL_ITEM: NavItem = { to: { name: "hamdel" }, label: "همدل", iconName: "hamdel" };
@@ -203,9 +203,9 @@ watch(() => hamdelStore.entries, syncReminders);
       <RouterView />
     </main>
 
-    <!-- Floating mobile bottom bar: Home is the raised centre button -->
+    <!-- Floating mobile bottom bar -->
     <nav
-      class="fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-lg items-end justify-around gap-1 rounded-3xl bg-white/92 px-2.5 py-1.5 shadow-[0_12px_36px_-6px_rgba(0,0,0,0.18),0_2px_8px_rgba(0,0,0,0.06)] ring-1 ring-slate-900/10 backdrop-blur-xl dark:bg-slate-900/92 dark:shadow-[0_14px_40px_-6px_rgba(0,0,0,0.7),0_2px_8px_rgba(0,0,0,0.4)] dark:ring-white/10 lg:hidden"
+      class="fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-lg items-center justify-around gap-1 rounded-3xl bg-white/92 px-2.5 py-1.5 shadow-[0_12px_36px_-6px_rgba(0,0,0,0.18),0_2px_8px_rgba(0,0,0,0.06)] ring-1 ring-slate-900/10 backdrop-blur-xl dark:bg-slate-900/92 dark:shadow-[0_14px_40px_-6px_rgba(0,0,0,0.7),0_2px_8px_rgba(0,0,0,0.4)] dark:ring-white/10 lg:hidden"
       aria-label="ناوبری موبایل"
     >
       <template v-for="item in mobileItems" :key="item.label">
@@ -213,16 +213,18 @@ watch(() => hamdelStore.entries, syncReminders);
           v-if="item.primary"
           :to="item.to"
           :aria-label="item.label"
-          class="group relative -mt-7 flex min-w-[64px] max-w-[84px] flex-1 shrink-0 flex-col items-center gap-0.5 text-center"
+          :title="item.label"
+          class="group relative flex min-w-[52px] max-w-[68px] flex-1 shrink-0 items-center justify-center py-0.5 text-center"
           @click="handleNavClick(item.to.name)"
         >
           <span
-            class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-rose-500 text-white shadow-lg shadow-teal-500/30 ring-4 ring-slate-100 transition-transform duration-200 group-active:scale-90 dark:ring-slate-950 [&>svg]:h-6 [&>svg]:w-6"
-            :class="isRouteActive(item.to.name) ? 'scale-110' : ''"
+            class="flex h-11 w-11 items-center justify-center rounded-full text-white shadow-sm transition-all duration-200 group-active:scale-90 [&>svg]:h-5.5 [&>svg]:w-5.5"
+            :class="isRouteActive(item.to.name)
+              ? 'bg-teal-600 shadow-teal-500/25 dark:bg-teal-500'
+              : 'bg-teal-500 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500'"
           >
             <NavIcon :name="item.iconName" :active="isRouteActive(item.to.name)" />
           </span>
-          <span class="text-[10px] font-bold leading-tight" :class="isRouteActive(item.to.name) ? 'text-teal-600 dark:text-teal-300' : 'text-slate-500 dark:text-slate-400'">{{ item.label }}</span>
         </RouterLink>
 
         <RouterLink

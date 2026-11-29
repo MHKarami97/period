@@ -8,6 +8,7 @@ import {
   getTimeTagOption,
 } from "@domain/games/dailyChallenges/DailyChallengeTypes";
 import { useDailyChallengesStore } from "@application/stores/dailyChallengesStore";
+import { WeeklyChallengeService } from "@domain/games/dailyChallenges/WeeklyChallengeService";
 import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const props = defineProps<{
@@ -32,9 +33,20 @@ const bankSearchQuery = ref("");
 const isOff = ref(props.day.isOff);
 const offReason = ref(props.day.offReason || "مهمانی بودیم و نشد انجام بدیم");
 
+const availableFilterTags = computed(() => {
+  const isWeekday = props.day.dayOfWeekIndex < 5;
+  if (isWeekday && !store.weekendChallengesAllWeek) {
+    return CHALLENGE_TIME_TAGS.filter((t) => t.key !== "weekend");
+  }
+  return CHALLENGE_TIME_TAGS;
+});
+
 const filteredBankChallenges = computed(() => {
   const q = bankSearchQuery.value.trim().toLowerCase();
   return store.allChallenges.filter((item) => {
+    if (!WeeklyChallengeService.isChallengeSuitableForDayIndex(item, props.day.dayOfWeekIndex, store.weekendChallengesAllWeek)) {
+      return false;
+    }
     if (q) {
       const match =
         item.title.toLowerCase().includes(q) ||
@@ -235,7 +247,7 @@ function handleReRoll(): void {
               همه ({{ store.allChallenges.length }})
             </button>
             <button
-              v-for="tg in CHALLENGE_TIME_TAGS"
+              v-for="tg in availableFilterTags"
               :key="tg.key"
               type="button"
               class="shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium transition inline-flex items-center gap-1 border"

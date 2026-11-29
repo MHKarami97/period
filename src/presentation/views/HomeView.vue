@@ -103,7 +103,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
           </dl>
           <div class="flex flex-col gap-2">
             <p class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ careHeading }}</p>
-            <CareItemList :items="careItems.slice(0, 4)" />
+            <CareItemList :items="careItems" />
           </div>
         </div>
         <ul v-if="insights.length > 0 || statsAlert" class="flex flex-col gap-1.5">

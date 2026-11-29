@@ -38,4 +38,12 @@ describe("PhaseCareAdvisor", () => {
   it("warns about a late period", () => {
     expect(PhaseCareAdvisor.advise({ ...BASE, phase: CyclePhase.Luteal, daysUntilPeriod: -4 })[0].id).toBe("ctx-late");
   });
+
+  it("provides full set of five phase-appropriate partner tips outside menstrual bleeding without calm-home blanket advice", () => {
+    for (const phase of [CyclePhase.Follicular, CyclePhase.Ovulation, CyclePhase.Luteal]) {
+      const items = PhaseCareAdvisor.advise({ ...BASE, phase, audience: "partner", daysUntilPeriod: 10 });
+      expect(items).toHaveLength(5);
+      expect(items.some((item) => item.text.includes("فضای آرام و کم‌استرس در خانه فراهم کن"))).toBe(false);
+    }
+  });
 });

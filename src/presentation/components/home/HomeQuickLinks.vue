@@ -27,7 +27,7 @@ const links = computed(() => LINKS.filter((link) => !link.selfOnly || !props.isP
 </script>
 
 <template>
-  <nav class="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="دسترسی سریع">
+  <nav class="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="دسترسی سریع">
     <RouterLink
       v-for="link in links"
       :key="link.label"

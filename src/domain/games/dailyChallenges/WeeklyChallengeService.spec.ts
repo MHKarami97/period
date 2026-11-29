@@ -107,4 +107,28 @@ describe("WeeklyChallengeService", () => {
     expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendOnlyChallenge, 5)).toBe(true);
     expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendOnlyChallenge, 6)).toBe(true);
   });
+
+  it("allows weekend challenges on weekdays only when allowWeekendOnWeekdays is enabled", () => {
+    const weekendMixedChallenge = {
+      id: "weekend-coffee",
+      title: "قرار کافه آخر هفته",
+      timeTags: ["weekend", "night"] as const,
+    };
+
+    // Default (false): weekend challenges only on Thursday (5) and Friday (6)
+    expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendMixedChallenge, 0)).toBe(false);
+    expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendMixedChallenge, 4)).toBe(false);
+    expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendMixedChallenge, 5)).toBe(true);
+    expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendMixedChallenge, 6)).toBe(true);
+
+    // Enabled (true): allowed all week
+    expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendMixedChallenge, 0, true)).toBe(true);
+    expect(WeeklyChallengeService.isChallengeSuitableForDayIndex(weekendMixedChallenge, 4, true)).toBe(true);
+  });
+
+  it("has 200 unique default challenges", () => {
+    expect(DEFAULT_CHALLENGES).toHaveLength(200);
+    expect(new Set(DEFAULT_CHALLENGES.map((c) => c.id)).size).toBe(200);
+    expect(new Set(DEFAULT_CHALLENGES.map((c) => c.title)).size).toBe(200);
+  });
 });
