@@ -1,4 +1,8 @@
 User-agent: *
+Allow: /
 Disallow: /positions-data/
 Disallow: /app/games
 Disallow: /app/positions
+
+Sitemap: https://period.mhkarami97.ir/sitemap.xml
+
