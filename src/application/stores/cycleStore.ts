@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 import { shallowRef, computed } from "vue";
 import { Cycle } from "@domain/entities/Cycle";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
+import { CycleDateValidator, type CycleDateErrorCode } from "@domain/services/CycleDateValidator";
 import { CyclePredictionService } from "@domain/services/CyclePredictionService";
 import { DexieCycleRepository } from "@infrastructure/repositories/DexieCycleRepository";
 import { useProfileStore } from "./profileStore";
@@ -23,6 +24,13 @@ import { useProfileStore } from "./profileStore";
  * anyway (see Cycle.endPeriod/correctStartDate/correctEndDate).
  */
 const cycleRepository = new DexieCycleRepository();
+
+export class CycleDateError extends Error {
+  constructor(public readonly code: CycleDateErrorCode) {
+    super(code);
+    this.name = "CycleDateError";
+  }
+}
 
 function generateId(): string {
   return crypto.randomUUID();
@@ -113,6 +121,16 @@ export const useCycleStore = defineStore("cycle", () => {
     await mutateCycle(cycleId, (cycle) => cycle.correctEndDate(newEndDate));
   }
 
+  async function updateCycleDates(cycleId: string, startDate: DateOnly, endDate: DateOnly | null): Promise<void> {
+    const error = CycleDateValidator.validate({ id: cycleId, startDate, endDate }, cycles.value);
+    if (error) {
+      throw new CycleDateError(error);
+    }
+    await mutateCycle(cycleId, (cycle) =>
+      Cycle.reconstitute({ ...cycle.toPlainObject(), startDate, endDate, isEarlyOrLateAdjusted: true }),
+    );
+  }
+
   async function deleteCycle(cycleId: string): Promise<void> {
     await cycleRepository.delete(cycleId);
     cycles.value = cycles.value.filter((cycle) => cycle.id !== cycleId);
@@ -133,6 +151,7 @@ export const useCycleStore = defineStore("cycle", () => {
     endPeriod,
     correctStartDate,
     correctEndDate,
+    updateCycleDates,
     deleteCycle,
   };
 });

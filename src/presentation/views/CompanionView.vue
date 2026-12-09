@@ -4,7 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useAppModeStore } from "@application/stores/appModeStore";
 import DashboardView from "@presentation/views/DashboardView.vue";
 
-type CompanionTab = "overview" | "calendar" | "symptoms" | "stats" | "health" | "pregnancy";
+type CompanionTab = "overview" | "history" | "calendar" | "symptoms" | "stats" | "health" | "pregnancy";
 
 interface TabDefinition {
   readonly id: CompanionTab;
@@ -15,6 +15,7 @@ interface TabDefinition {
 
 const TABS: readonly TabDefinition[] = [
   { id: "overview", label: "وضعیت", icon: "🩸", selfOnly: false },
+  { id: "history", label: "تاریخچه", icon: "🗂️", selfOnly: false },
   { id: "calendar", label: "تقویم", icon: "📅", selfOnly: false },
   { id: "symptoms", label: "علائم", icon: "✍️", selfOnly: true },
   { id: "stats", label: "آمار", icon: "📈", selfOnly: false },
@@ -22,6 +23,7 @@ const TABS: readonly TabDefinition[] = [
   { id: "pregnancy", label: "بارداری", icon: "🤰", selfOnly: false },
 ];
 
+const CycleHistoryList = defineAsyncComponent(() => import("@presentation/components/dashboard/CycleHistoryList.vue"));
 const CalendarView = defineAsyncComponent(() => import("@presentation/views/CalendarView.vue"));
 const SymptomsView = defineAsyncComponent(() => import("@presentation/views/SymptomsView.vue"));
 const CycleStatsPanel = defineAsyncComponent(() => import("@presentation/components/insights/CycleStatsPanel.vue"));
@@ -72,6 +74,7 @@ function selectTab(tab: CompanionTab): void {
     </div>
 
     <DashboardView v-if="activeTab === 'overview'" />
+    <CycleHistoryList v-else-if="activeTab === 'history'" />
     <CalendarView v-else-if="activeTab === 'calendar'" />
     <SymptomsView v-else-if="activeTab === 'symptoms'" />
     <CycleStatsPanel v-else-if="activeTab === 'stats'" />
