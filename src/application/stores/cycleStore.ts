@@ -4,6 +4,7 @@ import { Cycle } from "@domain/entities/Cycle";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { CycleDateValidator, type CycleDateErrorCode } from "@domain/services/CycleDateValidator";
 import { CyclePredictionService } from "@domain/services/CyclePredictionService";
+import { PeriodAutoEndPolicy } from "@domain/services/PeriodAutoEndPolicy";
 import { DexieCycleRepository } from "@infrastructure/repositories/DexieCycleRepository";
 import { useProfileStore } from "./profileStore";
 
@@ -65,16 +66,29 @@ export const useCycleStore = defineStore("cycle", () => {
     hasHistory.value ? CyclePredictionService.daysUntilNextPeriod(sortedCycles.value) : null,
   );
 
-    async function initialize(): Promise<void> {
+  async function initialize(): Promise<void> {
     const profileStore = useProfileStore();
-    if (!profileStore.activeProfileId) {
+    const profileId = profileStore.activeProfileId;
+    if (!profileId) {
       cycles.value = [];
       return;
     }
 
     isLoading.value = true;
     try {
-      cycles.value = await cycleRepository.getAllForProfile(profileStore.activeProfileId);
+      const loaded = await cycleRepository.getAllForProfile(profileId);
+      const today = DateOnly.today();
+      cycles.value = await Promise.all(
+        loaded.map(async (cycle) => {
+          const autoEndDate = PeriodAutoEndPolicy.resolveEndDate(cycle, today);
+          if (!autoEndDate) {
+            return cycle;
+          }
+          const closed = cycle.endPeriod(autoEndDate);
+          await cycleRepository.save(closed, profileId);
+          return closed;
+        }),
+      );
     } finally {
       isLoading.value = false;
     }

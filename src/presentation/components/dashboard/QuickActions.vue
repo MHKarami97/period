@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { computed, shallowRef } from "vue";
+import { computed } from "vue";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { useCycleStore } from "@application/stores/cycleStore";
 import { useAppModeStore } from "@application/stores/appModeStore";
 import { useProfileStore } from "@application/stores/profileStore";
-import JalaliDatePicker from "@presentation/components/shared/JalaliDatePicker.vue";
 
 /**
- * QuickActions - "start/end period" primary action plus early/late date
- * correction via the Jalali-native date picker.
+ * QuickActions - "start/end period" primary action.
  *
  * Available in BOTH self and partner mode: a partner needs to be able to
  * log when the person they track started her period, not just view a
@@ -19,9 +17,6 @@ import JalaliDatePicker from "@presentation/components/shared/JalaliDatePicker.v
 const cycleStore = useCycleStore();
 const appModeStore = useAppModeStore();
 const profileStore = useProfileStore();
-
-const isAdjustingDate = shallowRef(false);
-const adjustedDate = shallowRef(DateOnly.today());
 
 const primaryActionLabel = computed<string>(() => {
   const base = cycleStore.currentCycle?.isOngoing ? "ثبت پایان پریود" : "ثبت شروع پریود";
@@ -39,19 +34,6 @@ async function handlePrimaryAction(): Promise<void> {
     await cycleStore.endPeriod(current.id, DateOnly.today());
   }
 }
-
-async function applyDateCorrection(): Promise<void> {
-  const current = cycleStore.currentCycle;
-  if (!current) {
-    return;
-  }
-  if (current.isOngoing) {
-    await cycleStore.correctStartDate(current.id, adjustedDate.value);
-  } else {
-    await cycleStore.correctEndDate(current.id, adjustedDate.value);
-  }
-  isAdjustingDate.value = false;
-}
 </script>
 
 <template>
@@ -63,22 +45,5 @@ async function applyDateCorrection(): Promise<void> {
     >
       {{ primaryActionLabel }}
     </button>
-
-    <button
-      type="button"
-      class="text-sm text-slate-500 underline-offset-2 hover:text-slate-700 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
-      @click="isAdjustingDate = !isAdjustingDate"
-    >
-      ویرایش تاریخ
-    </button>
-
-    <div v-if="isAdjustingDate" class="flex items-center gap-2">
-      <div class="flex-1">
-        <JalaliDatePicker v-model="adjustedDate" />
-      </div>
-      <button type="button" class="rounded-lg bg-teal-500/90 px-3 py-2 text-sm font-medium text-white hover:bg-teal-500" @click="applyDateCorrection">
-        اعمال
-      </button>
-    </div>
   </div>
 </template>
