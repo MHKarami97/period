@@ -35,7 +35,7 @@ const fertile = computed(() => {
 });
 
 function openHamgam(): void {
-  void router.push({ name: "hamgam", query: { tab: "pregnancy" } });
+  void router.push({ name: "hamgam" });
 }
 </script>
 
@@ -86,9 +86,9 @@ function openHamgam(): void {
           <AppIcon name="pregnancy" size="lg" />
         </span>
         <div class="flex flex-col gap-1">
-          <h2 class="text-base font-medium text-slate-900 dark:text-slate-100">بارداری و مراقبت از نوزاد در همگام</h2>
+          <h2 class="text-base font-medium text-slate-900 dark:text-slate-100">بارداری در همگام، مراقبت از نوزاد در هم آغوش</h2>
           <p class="text-sm leading-6 text-slate-600 dark:text-slate-300">
-            با ثبت تاریخ آخرین پریود در همگام، شمارش هفته‌ها، رشد جنین، مراقبت‌ها و آزمایش‌های بارداری، ثبت حال و خلق و راهنمای روزانه فعال می‌شود. بخش نوزاد هم نقاط عطف، بازی، نمودار رشد و واکسن‌ها را دارد.
+            با ثبت تاریخ آخرین پریود در همگام، شمارش هفته‌ها، رشد جنین، مراقبت‌ها و آزمایش‌های بارداری، ثبت حال و خلق و راهنمای روزانه فعال می‌شود. مراقبت از نوزاد و کودک (نقاط عطف، بازی، نمودار رشد و واکسن‌ها) در صفحه هم آغوش است.
           </p>
         </div>
       </div>
@@ -102,13 +102,13 @@ function openHamgam(): void {
     </section>
 
     <section class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      <RouterLink :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
+      <RouterLink :to="{ name: 'hamgam' }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
         <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300" aria-hidden="true"><AppIcon name="pregnancy" size="lg" /></span>
         <span class="text-sm font-bold text-slate-800 dark:text-slate-100">همگام · بارداری</span>
       </RouterLink>
-      <RouterLink :to="{ name: 'hamgam', query: { tab: 'baby' } }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
+      <RouterLink :to="{ name: 'hamaghosh' }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
         <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300" aria-hidden="true"><AppIcon name="baby" size="lg" /></span>
-        <span class="text-sm font-bold text-slate-800 dark:text-slate-100">همگام · نوزاد و کودک</span>
+        <span class="text-sm font-bold text-slate-800 dark:text-slate-100">هم آغوش · نوزاد و کودک</span>
       </RouterLink>
       <RouterLink :to="{ name: 'hamdel-section', params: { section: 'fetalMovement' } }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
         <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300" aria-hidden="true"><AppIcon name="baby" size="lg" /></span>

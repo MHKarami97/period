@@ -53,7 +53,7 @@ const { insights, statsAlert, score, seasonal, seasonalAdded, addSeasonalChallen
 const allReminders = computed(() => [...reminders.value, ...extraReminders.value]);
 const visibleLifeTip = computed(() => pathTip.value ?? lifeStageTip.value);
 
-const heroPrimaryTo = computed(() => (isPregnancyActive.value ? { name: "hamgam", query: { tab: "pregnancy" } } : { name: "companion" }));
+const heroPrimaryTo = computed(() => (isPregnancyActive.value ? { name: "hamgam" } : { name: "companion" }));
 const heroPrimaryLabel = computed(() => (isPregnancyActive.value ? "ورود به همگام" : "رفتن به همراه"));
 const heroDisclaimer = computed(() =>
   isPregnancyActive.value
@@ -149,7 +149,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         :subtitle="appModeStore.isPartnerMode ? 'رشد جنین، مراقبت‌ها و راهنمای همراهی' : 'رشد جنین، مراقبت‌ها و حال خودت'"
         icon="pregnancy"
         tone="rose"
-        :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }"
+        :to="{ name: 'hamgam' }"
         cta-label="رفتن به همگام"
         :progress="pregnancyOverview?.progress.percent ?? null"
         :progress-label="pregnancyOverview ? `${pregnancyOverview.weekLabel} · ${pregnancyOverview.daysLeftLabel}` : ''"
@@ -183,8 +183,8 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <RouterLink :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }" class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200/70 transition hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="stethoscope" size="xs" aria-hidden="true" /> مراقبت‌ها و آزمایش‌های بارداری</RouterLink>
-          <RouterLink :to="{ name: 'hamgam', query: { tab: 'baby' } }" class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200/70 transition hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="baby" size="xs" aria-hidden="true" /> نوزاد و کودک</RouterLink>
+          <RouterLink :to="{ name: 'hamgam' }" class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200/70 transition hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="stethoscope" size="xs" aria-hidden="true" /> مراقبت‌ها و آزمایش‌های بارداری</RouterLink>
+          <RouterLink :to="{ name: 'hamaghosh' }" class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200/70 transition hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="baby" size="xs" aria-hidden="true" /> هم آغوش · نوزاد و کودک</RouterLink>
           <RouterLink :to="{ name: 'companion', query: { tab: 'pregnancy' } }" class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"><AppIcon name="pregnancy" size="xs" aria-hidden="true" /> صفحه بارداری همراه</RouterLink>
         </div>
       </HomeSectionCard>

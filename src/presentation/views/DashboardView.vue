@@ -6,6 +6,7 @@ import { useUserProfileStore } from "@application/stores/userProfileStore";
 import { useProfileStore } from "@application/stores/profileStore";
 import { useHamgamStore } from "@application/stores/hamgamStore";
 import HamgamLinkCard from "@presentation/components/hamgam/HamgamLinkCard.vue";
+import HamaghoshLinkCard from "@presentation/components/hamgam/HamaghoshLinkCard.vue";
 import HamgamPregnancySummary from "@presentation/components/hamgam/HamgamPregnancySummary.vue";
 import { useCycleDashboard } from "@presentation/composables/useCycleDashboard";
 import CircularCycleChart from "@presentation/components/dashboard/CircularCycleChart.vue";
@@ -59,6 +60,7 @@ watch(
     <ProfileSwitcher v-if="appModeStore.isPartnerMode" />
 
     <HamgamLinkCard />
+    <HamaghoshLinkCard />
 
     <HamgamPregnancySummary v-if="hasUsableScope && isPregnancyActive" />
 

@@ -100,7 +100,7 @@ async function confirmAction(): Promise<void> {
     </div>
 
     <div class="flex flex-wrap gap-2">
-      <RouterLink :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }" class="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-rose-700 shadow-sm transition hover:bg-white/90 active:scale-95">
+      <RouterLink :to="{ name: 'hamgam' }" class="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-rose-700 shadow-sm transition hover:bg-white/90 active:scale-95">
         <AppIcon name="pregnancy" size="sm" aria-hidden="true" /> رفتن به همگام
       </RouterLink>
       <button type="button" :disabled="isWorking" class="inline-flex items-center gap-2 rounded-2xl bg-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/30 active:scale-95 disabled:opacity-60" @click="confirmMode = 'endAndStartPeriod'">

@@ -102,7 +102,7 @@ function selectTab(tab: CompanionTab): void {
         <AppIcon name="lock" size="sm" class="shrink-0" aria-hidden="true" />
         بارداری فعال است؛ ردیاب پریود تا ثبت پایان بارداری غیرفعال می‌ماند. اطلاعات بارداری در همگام است.
       </p>
-      <RouterLink :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-500 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-rose-600">
+      <RouterLink :to="{ name: 'hamgam' }" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-500 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-rose-600">
         <AppIcon name="pregnancy" size="xs" aria-hidden="true" /> رفتن به همگام
       </RouterLink>
     </div>

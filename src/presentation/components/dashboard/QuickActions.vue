@@ -82,7 +82,7 @@ async function confirmEndPregnancyAndStartPeriod(): Promise<void> {
     <div v-if="isPregnancyActive" class="flex flex-col gap-2 rounded-xl bg-rose-50 p-3 text-rose-900 ring-1 ring-rose-200/80 dark:bg-rose-500/10 dark:text-rose-100 dark:ring-rose-500/25">
       <p class="inline-flex items-center gap-1.5 text-xs font-bold"><AppIcon name="lock" size="sm" aria-hidden="true" /> ردیاب پریود در بارداری فعال غیرفعال است</p>
       <p class="text-xs leading-5">برای فعال شدن دوباره، پایان بارداری و شروع پریود را ثبت کنید.</p>
-      <RouterLink :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }" class="inline-flex items-center gap-1.5 self-start rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-600">
+      <RouterLink :to="{ name: 'hamgam' }" class="inline-flex items-center gap-1.5 self-start rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-600">
         <AppIcon name="pregnancy" size="xs" aria-hidden="true" /> رفتن به همگام
       </RouterLink>
     </div>

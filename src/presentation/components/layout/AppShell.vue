@@ -29,15 +29,19 @@ interface NavItem {
 
 const HOME_ITEM: NavItem = { to: { name: "home" }, label: "خانه", iconName: "home", primary: true };
 const COMPANION_ITEM: NavItem = { to: { name: "companion" }, label: "همراه", iconName: "companion" };
+const HAMGAM_ITEM: NavItem = { to: { name: "hamgam" }, label: "همگام", iconName: "hamgam" };
+const HAMAGHOSH_ITEM: NavItem = { to: { name: "hamaghosh" }, label: "هم آغوش", iconName: "hamaghosh" };
 const GAMES_ITEM: NavItem = { to: { name: "games" }, label: "هم‌راز", iconName: "games" };
 const HAMDEL_ITEM: NavItem = { to: { name: "hamdel" }, label: "همدل", iconName: "hamdel" };
 const HAMYAR_ITEM: NavItem = { to: { name: "hamyar" }, label: "همیار", iconName: "hamyar" };
 
-/** RTL layout: the first item sits on the right edge. Home is the centre; Hamrah/Hamraz on the right, Hamdel/Hamyar on the left. */
-const MOBILE_ITEMS: readonly NavItem[] = [COMPANION_ITEM, GAMES_ITEM, HOME_ITEM, HAMDEL_ITEM, HAMYAR_ITEM];
-const DESKTOP_ITEMS: readonly NavItem[] = [HOME_ITEM, COMPANION_ITEM, GAMES_ITEM, HAMDEL_ITEM, HAMYAR_ITEM];
+/** RTL layout: the first item sits on the right edge. Home is always kept in the exact centre. */
+const MOBILE_RIGHT_ITEMS: readonly NavItem[] = [COMPANION_ITEM, HAMGAM_ITEM, HAMAGHOSH_ITEM];
+const MOBILE_LEFT_ITEMS: readonly NavItem[] = [GAMES_ITEM, HAMDEL_ITEM, HAMYAR_ITEM];
+const DESKTOP_ITEMS: readonly NavItem[] = [HOME_ITEM, COMPANION_ITEM, HAMGAM_ITEM, HAMAGHOSH_ITEM, GAMES_ITEM, HAMDEL_ITEM, HAMYAR_ITEM];
 
-const mobileItems = computed(() => MOBILE_ITEMS.filter((item) => displayPreferences.isNavVisible(item.to.name)));
+const mobileRightItems = computed(() => MOBILE_RIGHT_ITEMS.filter((item) => displayPreferences.isNavVisible(item.to.name)));
+const mobileLeftItems = computed(() => MOBILE_LEFT_ITEMS.filter((item) => displayPreferences.isNavVisible(item.to.name)));
 const desktopItems = computed(() => DESKTOP_ITEMS.filter((item) => displayPreferences.isNavVisible(item.to.name)));
 
 useMedicationNotifications();
@@ -205,49 +209,75 @@ watch(() => hamdelStore.entries, syncReminders);
       <RouterView />
     </main>
 
-    <!-- Floating mobile bottom bar -->
+    <!-- Floating mobile bottom bar: two equal sides around a centred Home button -->
     <nav
-      class="fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-lg items-center justify-around gap-1 rounded-3xl bg-white/92 px-2.5 py-1.5 shadow-[0_12px_36px_-6px_rgba(0,0,0,0.18),0_2px_8px_rgba(0,0,0,0.06)] ring-1 ring-slate-900/10 backdrop-blur-xl dark:bg-slate-900/92 dark:shadow-[0_14px_40px_-6px_rgba(0,0,0,0.7),0_2px_8px_rgba(0,0,0,0.4)] dark:ring-white/10 lg:hidden"
+      class="fixed inset-x-2 bottom-3 z-30 mx-auto grid max-w-lg grid-cols-[1fr_auto_1fr] items-center gap-0.5 rounded-3xl bg-white/92 px-1.5 py-1.5 shadow-[0_12px_36px_-6px_rgba(0,0,0,0.18),0_2px_8px_rgba(0,0,0,0.06)] ring-1 ring-slate-900/10 backdrop-blur-xl dark:bg-slate-900/92 dark:shadow-[0_14px_40px_-6px_rgba(0,0,0,0.7),0_2px_8px_rgba(0,0,0,0.4)] dark:ring-white/10 lg:hidden"
       aria-label="ناوبری موبایل"
     >
-      <template v-for="item in mobileItems" :key="item.label">
+      <div class="flex min-w-0 items-center gap-0.5">
         <RouterLink
-          v-if="item.primary"
+          v-for="item in mobileRightItems"
+          :key="item.label"
           :to="item.to"
           :aria-label="item.label"
           :title="item.label"
-          class="group relative flex min-w-[52px] max-w-[68px] flex-1 shrink-0 items-center justify-center py-0.5 text-center"
-          @click="handleNavClick(item.to.name)"
-        >
-          <span
-            class="flex h-11 w-11 items-center justify-center rounded-full text-white shadow-sm transition-all duration-200 group-active:scale-90 [&>svg]:h-5.5 [&>svg]:w-5.5"
-            :class="isRouteActive(item.to.name)
-              ? 'bg-teal-600 shadow-teal-500/25 dark:bg-teal-500'
-              : 'bg-teal-500 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500'"
-          >
-            <NavIcon :name="item.iconName" :active="isRouteActive(item.to.name)" />
-          </span>
-        </RouterLink>
-
-        <RouterLink
-          v-else
-          :to="item.to"
-          class="group relative flex min-w-[46px] max-w-[76px] flex-1 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl py-1 text-center transition-all duration-200 active:scale-90"
+          class="group relative flex min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-center transition-all duration-200 active:scale-90"
           :class="isRouteActive(item.to.name)
             ? 'text-teal-600 dark:text-teal-300 font-bold bg-teal-500/10 dark:bg-teal-400/15'
             : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/40'"
           @click="handleNavClick(item.to.name)"
         >
           <span
-            class="flex h-6.5 w-6.5 items-center justify-center transition-transform duration-200"
+            class="flex h-6 w-6 items-center justify-center transition-transform duration-200 [&>svg]:h-5 [&>svg]:w-5"
             :class="isRouteActive(item.to.name) ? 'scale-110 text-teal-600 dark:text-teal-300' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-200'"
           >
             <NavIcon :name="item.iconName" :active="isRouteActive(item.to.name)" />
           </span>
-          <span class="text-[10px] leading-tight tracking-tight whitespace-nowrap">{{ item.label }}</span>
+          <span class="max-w-full truncate text-[9px] leading-tight tracking-tight whitespace-nowrap sm:text-[10px]">{{ item.label }}</span>
           <span v-if="isRouteActive(item.to.name)" class="h-1 w-1 rounded-full bg-teal-500 dark:bg-teal-400"></span>
         </RouterLink>
-      </template>
+      </div>
+
+      <RouterLink
+        :to="HOME_ITEM.to"
+        :aria-label="HOME_ITEM.label"
+        :title="HOME_ITEM.label"
+        class="group relative flex shrink-0 items-center justify-center px-1.5 py-0.5 text-center"
+        @click="handleNavClick(HOME_ITEM.to.name)"
+      >
+        <span
+          class="flex h-10 w-10 items-center justify-center rounded-full text-white shadow-sm transition-all duration-200 group-active:scale-90 [&>svg]:h-5 [&>svg]:w-5"
+          :class="isRouteActive(HOME_ITEM.to.name)
+            ? 'bg-teal-600 shadow-teal-500/25 dark:bg-teal-500'
+            : 'bg-teal-500 hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-500'"
+        >
+          <NavIcon :name="HOME_ITEM.iconName" :active="isRouteActive(HOME_ITEM.to.name)" />
+        </span>
+      </RouterLink>
+
+      <div class="flex min-w-0 items-center gap-0.5">
+        <RouterLink
+          v-for="item in mobileLeftItems"
+          :key="item.label"
+          :to="item.to"
+          :aria-label="item.label"
+          :title="item.label"
+          class="group relative flex min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-center transition-all duration-200 active:scale-90"
+          :class="isRouteActive(item.to.name)
+            ? 'text-teal-600 dark:text-teal-300 font-bold bg-teal-500/10 dark:bg-teal-400/15'
+            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/40'"
+          @click="handleNavClick(item.to.name)"
+        >
+          <span
+            class="flex h-6 w-6 items-center justify-center transition-transform duration-200 [&>svg]:h-5 [&>svg]:w-5"
+            :class="isRouteActive(item.to.name) ? 'scale-110 text-teal-600 dark:text-teal-300' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-200'"
+          >
+            <NavIcon :name="item.iconName" :active="isRouteActive(item.to.name)" />
+          </span>
+          <span class="max-w-full truncate text-[9px] leading-tight tracking-tight whitespace-nowrap sm:text-[10px]">{{ item.label }}</span>
+          <span v-if="isRouteActive(item.to.name)" class="h-1 w-1 rounded-full bg-teal-500 dark:bg-teal-400"></span>
+        </RouterLink>
+      </div>
     </nav>
   </div>
 </template>

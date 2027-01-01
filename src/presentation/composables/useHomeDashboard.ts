@@ -312,7 +312,7 @@ export function useHomeDashboard() {
       icon: guide?.icon ?? "pregnancy",
       tone: "rose",
       text: guide ? `بارداری: ${guide.title} — ${guide.text}` : `بارداری: ${pregnancyOverview.value.weekLabel} · ${pregnancyOverview.value.daysLeftLabel}`,
-      to: { name: "hamgam", query: { tab: "pregnancy" } },
+      to: { name: "hamgam" },
     };
     return [pregnancyReminder, ...base];
   });

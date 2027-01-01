@@ -19,8 +19,8 @@ interface QuickLink {
 const LINKS: readonly QuickLink[] = [
   { label: "ثبت علائم", icon: "pencil", to: { name: "companion", query: { tab: "symptoms" } }, selfOnly: true, periodOnly: true },
   { label: "تقویم", icon: "calendar", to: { name: "companion", query: { tab: "calendar" } }, periodOnly: true },
-  { label: "همگام", icon: "pregnancy", to: { name: "hamgam", query: { tab: "pregnancy" } } },
-  { label: "نوزاد", icon: "baby", to: { name: "hamgam", query: { tab: "baby" } } },
+  { label: "همگام", icon: "pregnancy", to: { name: "hamgam" } },
+  { label: "هم آغوش", icon: "baby", to: { name: "hamaghosh" } },
   { label: "ثبت اشاره", icon: "lightbulb", to: { name: "hamdel-section", params: { section: "hints" } } },
   { label: "تاریخ‌های مهم", icon: "cake", to: { name: "hamdel-dates" } },
   { label: "چالش امروز", icon: "target", to: { name: "game-daily-challenges" } },

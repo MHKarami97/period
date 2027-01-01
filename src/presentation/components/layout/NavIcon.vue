@@ -144,6 +144,45 @@ defineProps<{
     />
   </svg>
 
+  <!-- Hamgam (Pregnancy) Icon: heart with a gentle pulse -->
+  <svg
+    v-else-if="name === 'hamgam'"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    :stroke-width="active ? 2.2 : 1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="h-5 w-5 shrink-0 transition-transform duration-200"
+    aria-hidden="true"
+  >
+    <path
+      d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.4a4.3 4.3 0 017.5 2.9c0 5.6-7.5 10.2-7.5 10.2z"
+      :fill="active ? 'currentColor' : 'none'"
+      :fill-opacity="active ? 0.2 : 0"
+    />
+    <path d="M7.5 12.2h2.2l1.1-2.1 1.7 4.2 1.1-2.1h2.9" />
+  </svg>
+
+  <!-- Hamaghosh (Newborn & Child) Icon: smiling baby face -->
+  <svg
+    v-else-if="name === 'hamaghosh'"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    :stroke-width="active ? 2.2 : 1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="h-5 w-5 shrink-0 transition-transform duration-200"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12.5" r="8" :fill="active ? 'currentColor' : 'none'" :fill-opacity="active ? 0.15 : 0" />
+    <path d="M12 4.5c0-1.2.9-2 2-2 .1 1.1-.8 2-2 2z" :fill="active ? 'currentColor' : 'none'" />
+    <circle cx="9" cy="11.5" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="11.5" r="1" fill="currentColor" stroke="none" />
+    <path d="M9.2 15.2c.8.9 1.7 1.3 2.8 1.3s2-.4 2.8-1.3" />
+  </svg>
+
   <!-- Games Icon -->
   <svg
     v-else-if="name === 'games'"
