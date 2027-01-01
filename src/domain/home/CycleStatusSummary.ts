@@ -3,7 +3,7 @@ import { CyclePredictionService } from "../services/CyclePredictionService";
 import { CYCLE_PHASE_LABELS_FA, CyclePhase } from "../valueObjects/CyclePhase";
 import { DateOnly } from "../valueObjects/DateOnly";
 
-export type CycleStatusKind = "no-data" | "bleeding" | "fertile" | "period-due" | "period-late" | "waiting";
+export type CycleStatusKind = "no-data" | "bleeding" | "fertile" | "period-due" | "period-late" | "waiting" | "pregnancy";
 export type CycleStatusTone = "neutral" | "rose" | "violet" | "teal" | "amber";
 
 export interface CycleStatusSummary {

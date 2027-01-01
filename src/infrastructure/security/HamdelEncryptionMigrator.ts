@@ -20,8 +20,9 @@ export class HamdelEncryptionMigrator {
     const key = this.session.requireKey();
     const toEncrypted = direction === "encrypt";
     const entryIds = (await appDatabase.hamdelEntries.toCollection().primaryKeys()) as string[];
+    const hamgamIds = (await appDatabase.hamgamRecords.toCollection().primaryKeys()) as string[];
     const photoIds = (await appDatabase.hamdelPhotos.toCollection().primaryKeys()) as string[];
-    const total = entryIds.length + photoIds.length;
+    const total = entryIds.length + hamgamIds.length + photoIds.length;
     let done = 0;
 
     for (let offset = 0; offset < entryIds.length; offset += CHUNK_SIZE) {
@@ -36,6 +37,22 @@ export class HamdelEncryptionMigrator {
         }),
       );
       await appDatabase.hamdelEntries.bulkPut(converted.filter((record): record is NonNullable<typeof record> => record !== null));
+      done += records.length;
+      onProgress?.(done, total);
+    }
+
+    for (let offset = 0; offset < hamgamIds.length; offset += CHUNK_SIZE) {
+      const records = (await appDatabase.hamgamRecords.bulkGet(hamgamIds.slice(offset, offset + CHUNK_SIZE))).filter(
+        (record): record is NonNullable<typeof record> => record !== undefined,
+      );
+      const converted = await Promise.all(
+        records.map(async (record) => {
+          if (isEncryptedText(record.payload) === toEncrypted) return null;
+          const payload = toEncrypted ? await encryptText(key, record.payload) : await decryptText(key, record.payload);
+          return { ...record, payload };
+        }),
+      );
+      await appDatabase.hamgamRecords.bulkPut(converted.filter((record): record is NonNullable<typeof record> => record !== null));
       done += records.length;
       onProgress?.(done, total);
     }

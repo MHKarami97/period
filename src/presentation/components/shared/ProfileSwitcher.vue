@@ -3,11 +3,13 @@ import { ref } from "vue";
 import { useProfileStore } from "@application/stores/profileStore";
 import { useCycleStore } from "@application/stores/cycleStore";
 import { useSymptomStore } from "@application/stores/symptomStore";
+import { useHamgamStore } from "@application/stores/hamgamStore";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
 
 const profileStore = useProfileStore();
 const cycleStore = useCycleStore();
 const symptomStore = useSymptomStore();
+const hamgamStore = useHamgamStore();
 
 const isAdding = ref(false);
 const newProfileName = ref("");
@@ -16,7 +18,7 @@ const NAME_SUGGESTIONS = ["همسر", "شریک", "خواهر", "دختر", "م�
 const profilePendingDeletion = ref<{ id: string; name: string } | null>(null);
 
 async function reloadProfileScopedData(): Promise<void> {
-  await Promise.all([cycleStore.initialize(), symptomStore.initialize()]);
+  await Promise.all([cycleStore.initialize(), symptomStore.initialize(), hamgamStore.load()]);
 }
 
 async function selectProfile(profileId: string): Promise<void> {

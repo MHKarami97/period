@@ -7,6 +7,7 @@ import { CyclePredictionService } from "@domain/services/CyclePredictionService"
 import { PeriodAutoEndPolicy } from "@domain/services/PeriodAutoEndPolicy";
 import { DexieCycleRepository } from "@infrastructure/repositories/DexieCycleRepository";
 import { useProfileStore } from "./profileStore";
+import { useHamgamStore } from "./hamgamStore";
 
 /**
  * cycleStore - Application Service orchestrating the Cycle aggregate with
@@ -25,6 +26,13 @@ import { useProfileStore } from "./profileStore";
  * anyway (see Cycle.endPeriod/correctStartDate/correctEndDate).
  */
 const cycleRepository = new DexieCycleRepository();
+
+export class PeriodTrackingLockedError extends Error {
+  constructor() {
+    super("period-tracking-locked");
+    this.name = "PeriodTrackingLockedError";
+  }
+}
 
 export class CycleDateError extends Error {
   constructor(public readonly code: CycleDateErrorCode) {
@@ -113,6 +121,12 @@ export const useCycleStore = defineStore("cycle", () => {
   }
 
   async function startPeriod(startDate: DateOnly = DateOnly.today()): Promise<void> {
+    const hamgamStore = useHamgamStore();
+    await hamgamStore.ensureLoaded();
+    if (hamgamStore.hasActivePregnancy) {
+      throw new PeriodTrackingLockedError();
+    }
+
     const profileStore = useProfileStore();
     if (!profileStore.activeProfileId) {
       throw new Error("No active profile selected.");

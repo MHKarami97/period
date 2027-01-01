@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { computed, defineAsyncComponent, onMounted } from "vue";
+import { RouterLink, useRoute, useRouter } from "vue-router";
 import { useAppModeStore } from "@application/stores/appModeStore";
+import { useHamgamStore } from "@application/stores/hamgamStore";
 import CompanionTabIcon from "@presentation/components/common/CompanionTabIcon.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import DashboardView from "@presentation/views/DashboardView.vue";
 
 type CompanionTab = "overview" | "history" | "calendar" | "symptoms" | "stats" | "health" | "pregnancy";
@@ -33,6 +35,11 @@ const PregnancyPanel = defineAsyncComponent(() => import("@presentation/componen
 const route = useRoute();
 const router = useRouter();
 const appModeStore = useAppModeStore();
+const hamgamStore = useHamgamStore();
+
+onMounted(() => {
+  void hamgamStore.ensureLoaded();
+});
 
 const visibleTabs = computed(() => TABS.filter((tab) => !tab.selfOnly || !appModeStore.isPartnerMode));
 
@@ -40,6 +47,10 @@ const activeTab = computed<CompanionTab>(() => {
   const requested = visibleTabs.value.find((tab) => tab.id === route.query.tab);
   return requested ? requested.id : "overview";
 });
+
+/** Tabs that belong to the period tracker, which is paused while a pregnancy is active. */
+const PERIOD_TRACKER_TABS: readonly CompanionTab[] = ["history", "calendar", "stats"];
+const showPregnancyLockNotice = computed(() => hamgamStore.hasActivePregnancy && PERIOD_TRACKER_TABS.includes(activeTab.value));
 
 function selectTab(tab: CompanionTab): void {
   if (tab === activeTab.value) return;
@@ -81,6 +92,19 @@ function selectTab(tab: CompanionTab): void {
         </span>
         <span>{{ tab.label }}</span>
       </button>
+    </div>
+
+    <div
+      v-if="showPregnancyLockNotice"
+      class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-rose-50 p-3.5 text-xs leading-5 text-rose-900 ring-1 ring-rose-200/80 dark:bg-rose-500/10 dark:text-rose-100 dark:ring-rose-500/25"
+    >
+      <p class="inline-flex items-center gap-2">
+        <AppIcon name="lock" size="sm" class="shrink-0" aria-hidden="true" />
+        بارداری فعال است؛ ردیاب پریود تا ثبت پایان بارداری غیرفعال می‌ماند. اطلاعات بارداری در همگام است.
+      </p>
+      <RouterLink :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-rose-500 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-rose-600">
+        <AppIcon name="pregnancy" size="xs" aria-hidden="true" /> رفتن به همگام
+      </RouterLink>
     </div>
 
     <DashboardView v-if="activeTab === 'overview'" />

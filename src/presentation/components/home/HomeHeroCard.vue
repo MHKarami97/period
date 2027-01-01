@@ -1,18 +1,33 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { RouterLink } from "vue-router";
+import { RouterLink, type RouteLocationRaw } from "vue-router";
 import type { CycleStatusSummary, CycleStatusTone } from "@domain/home/CycleStatusSummary";
 import type { CareItem } from "@domain/home/PhaseCareAdvisor";
 import AppIcon from "@presentation/components/common/AppIcon.vue";
 
-const props = defineProps<{
-  greeting: string;
-  careTarget: string | null;
-  summary: CycleStatusSummary | null;
-  tipHeading: string;
-  tip: CareItem | null;
-  needsSymptomLog: boolean;
-}>();
+const DEFAULT_DISCLAIMER = "پیش‌بینی‌ها تخمینی‌اند و جایگزین توصیه‌ی پزشک یا روش پیشگیری از بارداری نیستند.";
+
+const props = withDefaults(
+  defineProps<{
+    greeting: string;
+    careTarget: string | null;
+    summary: CycleStatusSummary | null;
+    tipHeading: string;
+    tip: CareItem | null;
+    needsSymptomLog: boolean;
+    /** Overrides the default "day X of Y" progress caption (used in pregnancy mode). */
+    progressLabel?: string | null;
+    primaryTo?: RouteLocationRaw;
+    primaryLabel?: string;
+    disclaimer?: string | null;
+  }>(),
+  {
+    progressLabel: null,
+    primaryTo: () => ({ name: "companion" }),
+    primaryLabel: "رفتن به همراه",
+    disclaimer: null,
+  },
+);
 
 const TONE_CLASSES: Readonly<Record<CycleStatusTone, string>> = {
   neutral: "from-slate-600 via-slate-700 to-slate-800",
@@ -27,6 +42,12 @@ const progressPercent = computed(() => {
   const progress = props.summary?.progress;
   return progress ? Math.min(100, Math.round((progress.day / Math.max(progress.length, 1)) * 100)) : 0;
 });
+const progressText = computed(() => {
+  if (props.progressLabel) return props.progressLabel;
+  const progress = props.summary?.progress;
+  return progress ? `روز ${fa(progress.day)} از حدود ${fa(progress.length)} روز چرخه` : "";
+});
+const disclaimerText = computed(() => props.disclaimer ?? DEFAULT_DISCLAIMER);
 const fa = (value: number): string => value.toLocaleString("fa-IR");
 </script>
 
@@ -55,7 +76,7 @@ const fa = (value: number): string => value.toLocaleString("fa-IR");
         <div class="h-2 overflow-hidden rounded-full bg-black/20" role="progressbar" :aria-valuenow="progressPercent" aria-valuemin="0" aria-valuemax="100">
           <div class="h-full rounded-full bg-white/90 transition-[width] duration-500" :style="{ width: `${progressPercent}%` }"></div>
         </div>
-        <p class="text-[11px] text-white/80">روز {{ fa(summary.progress.day) }} از حدود {{ fa(summary.progress.length) }} روز چرخه</p>
+        <p class="text-[11px] text-white/80">{{ progressText }}</p>
       </div>
 
       <div v-if="tip" class="flex items-start gap-3 rounded-2xl bg-black/15 p-3.5 backdrop-blur-sm sm:p-4">
@@ -68,10 +89,10 @@ const fa = (value: number): string => value.toLocaleString("fa-IR");
 
       <div class="flex flex-wrap items-center gap-2">
         <RouterLink
-          :to="{ name: 'companion' }"
+          :to="primaryTo"
           class="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-sm font-bold text-slate-900 shadow-sm transition hover:bg-white/90 active:scale-95 dark:bg-white/20 dark:text-white dark:ring-1 dark:ring-white/40 dark:hover:bg-white/30"
         >
-          رفتن به همراه <span aria-hidden="true">←</span>
+          {{ primaryLabel }} <span aria-hidden="true">←</span>
         </RouterLink>
         <RouterLink
           v-if="needsSymptomLog"
@@ -82,7 +103,7 @@ const fa = (value: number): string => value.toLocaleString("fa-IR");
         </RouterLink>
       </div>
 
-      <p class="text-[11px] leading-5 text-white/75">پیش‌بینی‌ها تخمینی‌اند و جایگزین توصیه‌ی پزشک یا روش پیشگیری از بارداری نیستند.</p>
+      <p class="text-[11px] leading-5 text-white/75">{{ disclaimerText }}</p>
     </div>
   </section>
 </template>

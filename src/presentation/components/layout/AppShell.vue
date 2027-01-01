@@ -6,6 +6,7 @@ import { useProfileStore } from "@application/stores/profileStore";
 import { useCycleStore } from "@application/stores/cycleStore";
 import { useSymptomStore } from "@application/stores/symptomStore";
 import { useHamdelStore } from "@application/stores/hamdelStore";
+import { useHamgamStore } from "@application/stores/hamgamStore";
 import { useTelegramReminderStore } from "@application/stores/telegramReminderStore";
 import NavIcon from "@presentation/components/layout/NavIcon.vue";
 import { useMedicationNotifications } from "@presentation/composables/useMedicationReminders";
@@ -16,6 +17,7 @@ const profileStore = useProfileStore();
 const cycleStore = useCycleStore();
 const symptomStore = useSymptomStore();
 const hamdelStore = useHamdelStore();
+const hamgamStore = useHamgamStore();
 const telegramReminderStore = useTelegramReminderStore();
 
 interface NavItem {
@@ -66,14 +68,14 @@ function syncReminders(): Promise<void> {
 
 onMounted(async () => {
   await profileStore.initialize();
-  await Promise.all([cycleStore.initialize(), symptomStore.initialize(), hamdelStore.load(), telegramReminderStore.initialize()]);
+  await Promise.all([cycleStore.initialize(), symptomStore.initialize(), hamdelStore.load(), hamgamStore.load(), telegramReminderStore.initialize()]);
   await syncReminders();
 });
 
 watch(
   () => profileStore.activeProfileId,
   async () => {
-    await Promise.all([cycleStore.initialize(), symptomStore.initialize(), hamdelStore.load()]);
+    await Promise.all([cycleStore.initialize(), symptomStore.initialize(), hamdelStore.load(), hamgamStore.load()]);
     await syncReminders();
   },
 );

@@ -4,6 +4,7 @@ import { useAppModeStore } from "@application/stores/appModeStore";
 import { useCycleStore } from "@application/stores/cycleStore";
 import { useDailyChallengesStore } from "@application/stores/dailyChallengesStore";
 import { useHamdelStore } from "@application/stores/hamdelStore";
+import { useHamgamStore } from "@application/stores/hamgamStore";
 import { useHamyarStore } from "@application/stores/hamyarStore";
 import { useProfileStore } from "@application/stores/profileStore";
 import { useSymptomStore } from "@application/stores/symptomStore";
@@ -11,12 +12,16 @@ import { useUserProfileStore } from "@application/stores/userProfileStore";
 import { DEFAULT_CONVERSATION_CARDS } from "@domain/games/conversation/defaultConversationCards";
 import { GameVisibilityPolicy } from "@domain/games/GameVisibilityPolicy";
 import { buildCountdowns, describeDaysLeft } from "@domain/hamdel/importantDates";
+import { dailyGuideFor, type DailyGuideAudience } from "@domain/hamgam/dailyTips";
+import { buildPregnancyOverview, type PregnancyOverview } from "@domain/hamgam/pregnancyOverview";
+import { fetalInfoForWeek, type FetalWeekInfo } from "@domain/hamgam/pregnancyWeeks";
 import { CouplePlaySuggestionBuilder, isHomeSafeCard, type PlayableGame } from "@domain/home/CouplePlaySuggestions";
-import { CycleStatusSummarizer } from "@domain/home/CycleStatusSummary";
+import { CycleStatusSummarizer, type CycleStatusSummary } from "@domain/home/CycleStatusSummary";
+import type { CareItem } from "@domain/home/PhaseCareAdvisor";
 import { HamyarProgressSummarizer, type GuideProgress } from "@domain/home/HamyarProgressSummary";
 import { HamyarTipPicker, type TipSource } from "@domain/home/HamyarTipPicker";
 import { PartnerDailySuggestionBuilder } from "@domain/home/PartnerDailySuggestions";
-import { TodayReminderBuilder } from "@domain/home/TodayReminders";
+import { TodayReminderBuilder, type TodayReminder } from "@domain/home/TodayReminders";
 import { CyclePredictionService } from "@domain/services/CyclePredictionService";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { jalaliYearlyCalendar } from "@infrastructure/calendar/JalaliYearlyCalendar";
@@ -67,6 +72,7 @@ export function useHomeDashboard() {
   const userProfileStore = useUserProfileStore();
   const symptomStore = useSymptomStore();
   const hamdelStore = useHamdelStore();
+  const hamgamStore = useHamgamStore();
   const hamyarStore = useHamyarStore();
   const challengeStore = useDailyChallengesStore();
   const accessStore = useAccessStore();
@@ -84,12 +90,48 @@ export function useHomeDashboard() {
   onMounted(() => {
     document.addEventListener("visibilitychange", refreshToday);
     void hamdelStore.ensureLoaded();
+    void hamgamStore.ensureLoaded();
     void hamyarStore.loadAllGuides();
   });
   onBeforeUnmount(() => document.removeEventListener("visibilitychange", refreshToday));
 
   const isPartnerMode = computed(() => appModeStore.isPartnerMode);
   const hasUsableScope = computed(() => !appModeStore.isPartnerMode || profileStore.activeProfileId !== null);
+
+  const isPregnancyActive = computed(() => hasUsableScope.value && hamgamStore.hasActivePregnancy);
+
+  const pregnancyOverview = computed<PregnancyOverview | null>(() => {
+    if (!isPregnancyActive.value) return null;
+    const active = hamgamStore.activePregnancy;
+    return active ? buildPregnancyOverview(active.lmpIso, today.value) : null;
+  });
+
+  const pregnancyFetalInfo = computed<FetalWeekInfo | null>(() => {
+    const overview = pregnancyOverview.value;
+    return overview ? fetalInfoForWeek(overview.progress.weeks) : null;
+  });
+
+  const pregnancyGuide = computed(() => {
+    const overview = pregnancyOverview.value;
+    if (!overview) return null;
+    const audience: DailyGuideAudience = isPartnerMode.value ? "partner" : "mother";
+    return dailyGuideFor(overview.progress.trimester, audience, overview.elapsedDays);
+  });
+
+  const faCount = (value: number): string => value.toLocaleString("fa-IR");
+
+  const pregnancySummary = computed<CycleStatusSummary | null>(() => {
+    const overview = pregnancyOverview.value;
+    if (!overview) return null;
+    return {
+      kind: "pregnancy",
+      tone: "rose",
+      headline: overview.weekLabel,
+      detail: `${overview.daysLeftLabel} · تاریخ تقریبی زایمان: ${overview.dueDateLabel}`,
+      phaseLabel: overview.trimesterLabel,
+      progress: { day: Math.min(280, Math.max(1, overview.progress.totalDays)), length: 280 },
+    };
+  });
 
   /** Only the time of day; in partner mode the tracked person is shown separately so we never call the user by her name. */
   const greeting = computed(() => {
@@ -99,14 +141,43 @@ export function useHomeDashboard() {
   });
   const careTarget = computed(() => (isPartnerMode.value ? (profileStore.activeProfile?.name ?? null) : null));
 
-  const cycleSummary = computed(() => (hasUsableScope.value ? CycleStatusSummarizer.summarize(cycleStore.sortedCycles, today.value) : null));
-  const heroTip = computed(() => careItems.value[0] ?? null);
+  const cycleSummary = computed<CycleStatusSummary | null>(() => {
+    if (!hasUsableScope.value) return null;
+    if (isPregnancyActive.value) return pregnancySummary.value;
+    return CycleStatusSummarizer.summarize(cycleStore.sortedCycles, today.value);
+  });
+  /** While pregnant, the hero shows the pregnancy guide instead of period care. */
+  const heroTip = computed<CareItem | null>(() => {
+    if (isPregnancyActive.value) {
+      const guide = pregnancyGuide.value;
+      if (!guide) return null;
+      return { id: `hamgam-${guide.id}`, category: "mind", categoryLabel: "همگام", icon: guide.icon, text: guide.text };
+    }
+    return careItems.value[0] ?? null;
+  });
+  const effectiveTipHeading = computed(() => (isPregnancyActive.value ? (pregnancyGuide.value?.title ?? "راهنمای امروز بارداری") : careHeading.value));
 
   const todaySymptom = computed(() => (hasUsableScope.value ? symptomStore.getForDate(today.value) : null));
-  const needsSymptomLog = computed(() => !isPartnerMode.value && hasUsableScope.value && todaySymptom.value === null);
+  const needsSymptomLog = computed(() => !isPregnancyActive.value && !isPartnerMode.value && hasUsableScope.value && todaySymptom.value === null);
+
+  const pregnancyFacts = computed<CycleFact[]>(() => {
+    const overview = pregnancyOverview.value;
+    if (!overview) return [];
+    const fetal = pregnancyFetalInfo.value;
+    const facts: CycleFact[] = [
+      { icon: "pregnancy", label: "مرحله بارداری", value: overview.weekLabel },
+      { icon: "calendar", label: "تاریخ تقریبی زایمان", value: overview.dueDateLabel },
+      { icon: "timer", label: "روزهای باقی‌مانده", value: overview.daysLeftLabel },
+      { icon: "history", label: "روزهای سپری‌شده", value: `${faCount(overview.completedDays)} روز از ۲۸۰ روز` },
+    ];
+    if (fetal) {
+      facts.push({ icon: "baby", label: "اندازه جنین این هفته", value: `به اندازه ${fetal.fruit} · ${fetal.lengthCm} سانتی‌متر` });
+    }
+    return facts;
+  });
 
   const cycleFacts = computed<CycleFact[]>(() => {
-    if (!hasUsableScope.value || !cycleStore.hasHistory) return [];
+    if (!hasUsableScope.value || isPregnancyActive.value || !cycleStore.hasHistory) return [];
     const prediction = CyclePredictionService.predictNextCycle(cycleStore.sortedCycles);
     const fa = (value: number): string => value.toLocaleString("fa-IR");
     const label = (day: DateOnly): string => toJalaliLabel(day, "d MMMM");
@@ -126,7 +197,12 @@ export function useHomeDashboard() {
   });
 
   const partnerSuggestions = computed(() =>
-    PartnerDailySuggestionBuilder.build(hamdelStore.entries, today.value, jalaliYearlyCalendar, cycleStore.hasHistory ? cycleStore.currentPhase : null),
+    PartnerDailySuggestionBuilder.build(
+      hamdelStore.entries,
+      today.value,
+      jalaliYearlyCalendar,
+      isPregnancyActive.value ? null : cycleStore.hasHistory ? cycleStore.currentPhase : null,
+    ),
   );
 
   const upcomingOccasions = computed(() =>
@@ -216,9 +292,9 @@ export function useHomeDashboard() {
   const coupleTip = computed(() => HamyarTipPicker.pick(tipSources([COUPLE_GUIDE_ID]), today.value, hamyarStore.isChecklistCompleted));
   const lifeStageTip = computed(() => HamyarTipPicker.pick(tipSources(lifeStageIds), today.value, hamyarStore.isChecklistCompleted));
 
-  const reminders = computed(() =>
-    TodayReminderBuilder.build({
-      periodDueOrLate: cycleSummary.value?.kind === "period-due" || cycleSummary.value?.kind === "period-late",
+  const reminders = computed<TodayReminder[]>(() => {
+    const base = TodayReminderBuilder.build({
+      periodDueOrLate: !isPregnancyActive.value && (cycleSummary.value?.kind === "period-due" || cycleSummary.value?.kind === "period-late"),
       isPartnerMode: isPartnerMode.value,
       symptomMissing: needsSymptomLog.value,
       challengePending: challenge.value.kind === "pending",
@@ -228,15 +304,38 @@ export function useHomeDashboard() {
         .map((entry) => entry.valueOf("title")),
       occasionsSoon: upcomingOccasions.value.filter((item) => item.daysLeft <= OCCASION_REMINDER_DAYS).map((item) => ({ title: item.title, label: item.label })),
       openPromises: hamdelStats.value.openPromises,
-    }),
-  );
+    });
+    if (!isPregnancyActive.value || !pregnancyOverview.value) return base;
+    const guide = pregnancyGuide.value;
+    const pregnancyReminder: TodayReminder = {
+      id: "hamgam-pregnancy",
+      icon: guide?.icon ?? "pregnancy",
+      tone: "rose",
+      text: guide ? `بارداری: ${guide.title} — ${guide.text}` : `بارداری: ${pregnancyOverview.value.weekLabel} · ${pregnancyOverview.value.daysLeftLabel}`,
+      to: { name: "hamgam", query: { tab: "pregnancy" } },
+    };
+    return [pregnancyReminder, ...base];
+  });
+
+  const heroProgressLabel = computed<string | null>(() => {
+    const overview = pregnancyOverview.value;
+    if (!overview) return null;
+    return `هفته ${faCount(overview.progress.weeks)} از ۴۰ · ${faCount(overview.progress.percent)}٪ از مسیر بارداری`;
+  });
 
   return {
     isPartnerMode,
     greeting,
     careTarget,
     cycleSummary,
-    careHeading,
+    pregnancySummary,
+    isPregnancyActive,
+    pregnancyOverview,
+    pregnancyFetalInfo,
+    pregnancyFacts,
+    pregnancyGuide,
+    heroProgressLabel,
+    careHeading: effectiveTipHeading,
     careItems,
     heroTip,
     needsSymptomLog,

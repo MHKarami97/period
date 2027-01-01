@@ -5,6 +5,7 @@ import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const props = defineProps<{
   isPartnerMode: boolean;
+  isPregnancyActive?: boolean;
 }>();
 
 interface QuickLink {
@@ -12,11 +13,14 @@ interface QuickLink {
   readonly icon: string;
   readonly to: RouteLocationRaw;
   readonly selfOnly?: boolean;
+  readonly periodOnly?: boolean;
 }
 
 const LINKS: readonly QuickLink[] = [
-  { label: "ثبت علائم", icon: "pencil", to: { name: "companion", query: { tab: "symptoms" } }, selfOnly: true },
-  { label: "تقویم", icon: "calendar", to: { name: "companion", query: { tab: "calendar" } } },
+  { label: "ثبت علائم", icon: "pencil", to: { name: "companion", query: { tab: "symptoms" } }, selfOnly: true, periodOnly: true },
+  { label: "تقویم", icon: "calendar", to: { name: "companion", query: { tab: "calendar" } }, periodOnly: true },
+  { label: "همگام", icon: "pregnancy", to: { name: "hamgam", query: { tab: "pregnancy" } } },
+  { label: "نوزاد", icon: "baby", to: { name: "hamgam", query: { tab: "baby" } } },
   { label: "ثبت اشاره", icon: "lightbulb", to: { name: "hamdel-section", params: { section: "hints" } } },
   { label: "تاریخ‌های مهم", icon: "cake", to: { name: "hamdel-dates" } },
   { label: "چالش امروز", icon: "target", to: { name: "game-daily-challenges" } },
@@ -24,7 +28,13 @@ const LINKS: readonly QuickLink[] = [
   { label: "راهنمای زوجین", icon: "couple", to: { name: "hamyar", query: { tab: "couple" } } },
 ];
 
-const links = computed(() => LINKS.filter((link) => !link.selfOnly || !props.isPartnerMode));
+const links = computed(() =>
+  LINKS.filter((link) => {
+    if (link.selfOnly && props.isPartnerMode) return false;
+    if (props.isPregnancyActive && link.periodOnly) return false;
+    return true;
+  }),
+);
 </script>
 
 <template>

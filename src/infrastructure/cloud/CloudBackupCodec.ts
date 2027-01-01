@@ -41,11 +41,12 @@ export class CloudBackupCodec {
     const cycles = [...(payload.cycles || [])].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     const symptoms = [...(payload.symptoms || [])].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     const hamdelEntries = [...(payload.hamdelEntries || [])].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    const hamgamRecords = [...(payload.hamgamRecords || [])].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
     const contentHash = await hashSha256(
-      stableStringify({ profiles, cycles, symptoms, hamdelEntries }),
+      stableStringify({ profiles, cycles, symptoms, hamdelEntries, hamgamRecords }),
     );
-    const itemsCount = cycles.length + symptoms.length + (payload.hamdelEntries?.length || 0);
+    const itemsCount = cycles.length + symptoms.length + (payload.hamdelEntries?.length || 0) + (payload.hamgamRecords?.length || 0);
     return { contentHash, itemsCount };
   }
 

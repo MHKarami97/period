@@ -459,6 +459,7 @@ export class CloudSyncService {
       appDatabase.profiles,
       appDatabase.hamdelEntries,
       appDatabase.hamdelPhotos,
+      appDatabase.hamgamRecords,
     ];
 
     tables.forEach((table) => {

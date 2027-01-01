@@ -14,10 +14,11 @@ export class DexieProfileRepository implements IProfileRepository {
   }
 
   public async delete(id: string): Promise<void> {
-    await appDatabase.transaction("rw", [appDatabase.profiles, appDatabase.hamdelEntries, appDatabase.hamdelPhotos], async () => {
+    await appDatabase.transaction("rw", [appDatabase.profiles, appDatabase.hamdelEntries, appDatabase.hamdelPhotos, appDatabase.hamgamRecords], async () => {
       await appDatabase.profiles.delete(id);
       await appDatabase.hamdelEntries.where("profileId").equals(id).delete();
       await appDatabase.hamdelPhotos.where("profileId").equals(id).delete();
+      await appDatabase.hamgamRecords.where("profileId").equals(id).delete();
     });
   }
 

@@ -12,13 +12,14 @@ export class DatabaseResetService {
   public static async resetAll(): Promise<void> {
     await appDatabase.transaction(
       "rw",
-      [appDatabase.profiles, appDatabase.cycles, appDatabase.symptoms, appDatabase.hamdelEntries, appDatabase.hamdelPhotos],
+      [appDatabase.profiles, appDatabase.cycles, appDatabase.symptoms, appDatabase.hamdelEntries, appDatabase.hamdelPhotos, appDatabase.hamgamRecords],
       async () => {
         await appDatabase.profiles.clear();
         await appDatabase.cycles.clear();
         await appDatabase.symptoms.clear();
         await appDatabase.hamdelEntries.clear();
         await appDatabase.hamdelPhotos.clear();
+        await appDatabase.hamgamRecords.clear();
       },
     );
   }

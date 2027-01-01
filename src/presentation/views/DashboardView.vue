@@ -4,6 +4,9 @@ import { useCycleStore } from "@application/stores/cycleStore";
 import { useAppModeStore } from "@application/stores/appModeStore";
 import { useUserProfileStore } from "@application/stores/userProfileStore";
 import { useProfileStore } from "@application/stores/profileStore";
+import { useHamgamStore } from "@application/stores/hamgamStore";
+import HamgamLinkCard from "@presentation/components/hamgam/HamgamLinkCard.vue";
+import HamgamPregnancySummary from "@presentation/components/hamgam/HamgamPregnancySummary.vue";
 import { useCycleDashboard } from "@presentation/composables/useCycleDashboard";
 import CircularCycleChart from "@presentation/components/dashboard/CircularCycleChart.vue";
 import QuickActions from "@presentation/components/dashboard/QuickActions.vue";
@@ -15,6 +18,8 @@ const cycleStore = useCycleStore();
 const appModeStore = useAppModeStore();
 const userProfileStore = useUserProfileStore();
 const profileStore = useProfileStore();
+const hamgamStore = useHamgamStore();
+const isPregnancyActive = computed(() => hamgamStore.hasActivePregnancy);
 const { currentPhaseLabel, currentCycleDay, predictedCycleLength, progressRatio, daysUntilNextPeriod, phaseAccentClass } =
   useCycleDashboard();
 
@@ -31,6 +36,7 @@ const hasUsableScope = computed(() => !appModeStore.isPartnerMode || profileStor
 
 onMounted(() => {
   cycleStore.initialize();
+  void hamgamStore.ensureLoaded();
 });
 
 watch(
@@ -52,9 +58,13 @@ watch(
 
     <ProfileSwitcher v-if="appModeStore.isPartnerMode" />
 
+    <HamgamLinkCard />
+
+    <HamgamPregnancySummary v-if="hasUsableScope && isPregnancyActive" />
+
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <section
-        v-if="hasUsableScope && cycleStore.hasHistory"
+        v-if="hasUsableScope && !isPregnancyActive && cycleStore.hasHistory"
         class="flex items-center justify-center rounded-2xl bg-white p-6 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800 lg:col-span-7"
       >
         <CircularCycleChart
@@ -68,7 +78,7 @@ watch(
       </section>
 
       <section
-        v-else
+        v-else-if="!isPregnancyActive"
         class="flex flex-col items-center justify-center gap-3 rounded-2xl bg-white p-8 text-center ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800 lg:col-span-7"
       >
         <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-500 ring-1 ring-rose-500/20 dark:bg-rose-500/20 dark:text-rose-400">
@@ -92,17 +102,17 @@ watch(
         </p>
       </section>
 
-      <section v-if="hasUsableScope" class="lg:col-span-5">
+      <section v-if="hasUsableScope && !isPregnancyActive" class="lg:col-span-5">
         <QuickActions />
       </section>
       <section
-        v-else
+        v-else-if="!hasUsableScope"
         class="flex items-center rounded-2xl bg-white p-6 text-sm text-slate-500 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-800 lg:col-span-5"
       >
         برای ثبت پریود، ابتدا یک فرد را از بالا اضافه یا انتخاب کنید.
       </section>
 
-      <section v-if="hasUsableScope && cycleStore.hasHistory" class="lg:col-span-12">
+      <section v-if="hasUsableScope && !isPregnancyActive && cycleStore.hasHistory" class="lg:col-span-12">
         <PhaseGuidanceCard />
       </section>
       <section

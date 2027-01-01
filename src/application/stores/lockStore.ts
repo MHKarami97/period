@@ -12,6 +12,7 @@ import { usePlainCodecs, useEncryptedCodecs } from "@infrastructure/security/ins
 import { requestPersistentStorage } from "@infrastructure/security/StoragePersistence";
 import { vaultService } from "@infrastructure/security/VaultService";
 import { useHamdelStore } from "./hamdelStore";
+import { useHamgamStore } from "./hamgamStore";
 
 const AUTO_LOCK_KEY = "mahak:autolock-minutes";
 const MS_PER_SECOND = 1000;
@@ -107,6 +108,7 @@ export const useLockStore = defineStore("lock", () => {
     if (!isEnabled.value) return;
     vaultService.lock();
     useHamdelStore().clear();
+    useHamgamStore().clear();
     isLocked.value = true;
   }
 

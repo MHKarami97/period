@@ -54,6 +54,18 @@ export interface HamdelPhotoRecord {
   createdAtIso: string;
 }
 
+export interface HamgamRecord {
+  id: string;
+  profileId: string;
+  kind: string;
+  /** Indexed date (ISO yyyy-MM-dd) for sorting; null for undated records. */
+  dateIso: string | null;
+  /** Codec-encoded personal values (plain JSON now, ciphertext once app encryption is on). */
+  payload: string;
+  createdAtIso: string;
+  updatedAtIso: string;
+}
+
 /**
  * AppDatabase - Infrastructure adapter around IndexedDB via Dexie.js.
  *
@@ -69,6 +81,7 @@ export class AppDatabase extends Dexie {
   public readonly profiles!: Table<ProfileRecord, string>;
   public readonly hamdelEntries!: Table<HamdelEntryRecord, string>;
   public readonly hamdelPhotos!: Table<HamdelPhotoRecord, string>;
+  public readonly hamgamRecords!: Table<HamgamRecord, string>;
 
   public constructor() {
     super("PeriodTrackerDatabase");
@@ -112,6 +125,11 @@ export class AppDatabase extends Dexie {
     // Version 4: photos attached to Hamdel diary entries.
     this.version(4).stores({
       hamdelPhotos: "id, entryId, profileId",
+    });
+
+    // Version 5: "Hamgam" pregnancy and newborn care records.
+    this.version(5).stores({
+      hamgamRecords: "id, profileId, kind, dateIso, [profileId+kind]",
     });
   }
 }

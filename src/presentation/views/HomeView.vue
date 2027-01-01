@@ -21,6 +21,12 @@ const {
   greeting,
   careTarget,
   cycleSummary,
+  isPregnancyActive,
+  pregnancyOverview,
+  pregnancyFetalInfo,
+  pregnancyFacts,
+  pregnancyGuide,
+  heroProgressLabel,
   careHeading,
   careItems,
   heroTip,
@@ -46,6 +52,14 @@ const { insights, statsAlert, score, seasonal, seasonalAdded, addSeasonalChallen
 
 const allReminders = computed(() => [...reminders.value, ...extraReminders.value]);
 const visibleLifeTip = computed(() => pathTip.value ?? lifeStageTip.value);
+
+const heroPrimaryTo = computed(() => (isPregnancyActive.value ? { name: "hamgam", query: { tab: "pregnancy" } } : { name: "companion" }));
+const heroPrimaryLabel = computed(() => (isPregnancyActive.value ? "ورود به همگام" : "رفتن به همراه"));
+const heroDisclaimer = computed(() =>
+  isPregnancyActive.value
+    ? "بارداری فعال است و ردیاب پریود تا ثبت پایان بارداری غیرفعال می‌ماند. محاسبه‌ی هفته‌ها و تاریخ زایمان تقریبی است؛ تاریخ دقیق را پزشک و سونوگرافی تعیین می‌کنند."
+    : null,
+);
 
 const formatNumber = (value: number): string => value.toLocaleString("fa-IR");
 
@@ -78,14 +92,25 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
   <div class="mx-auto flex w-full max-w-5xl flex-col gap-4">
     <ProfileSwitcher v-if="appModeStore.isPartnerMode" />
 
-    <HomeHeroCard :greeting="greeting" :care-target="careTarget" :summary="cycleSummary" :tip-heading="careHeading" :tip="heroTip" :needs-symptom-log="needsSymptomLog" />
+    <HomeHeroCard
+      :greeting="greeting"
+      :care-target="careTarget"
+      :summary="cycleSummary"
+      :tip-heading="careHeading"
+      :tip="heroTip"
+      :needs-symptom-log="needsSymptomLog"
+      :progress-label="heroProgressLabel"
+      :primary-to="heroPrimaryTo"
+      :primary-label="heroPrimaryLabel"
+      :disclaimer="heroDisclaimer"
+    />
 
     <HomeTodayReminders v-if="preferences.isWidgetVisible('reminders')" :reminders="allReminders" />
-    <HomeQuickLinks v-if="preferences.isWidgetVisible('quickLinks')" :is-partner-mode="appModeStore.isPartnerMode" />
+    <HomeQuickLinks v-if="preferences.isWidgetVisible('quickLinks')" :is-partner-mode="appModeStore.isPartnerMode" :is-pregnancy-active="isPregnancyActive" />
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       <HomeSectionCard
-        v-if="cycleFacts.length > 0 && preferences.isWidgetVisible('companion')"
+        v-if="!isPregnancyActive && cycleFacts.length > 0 && preferences.isWidgetVisible('companion')"
         class="md:col-span-2"
         title="همراه"
         :subtitle="appModeStore.isPartnerMode ? 'پیش‌بینی‌ها و راهنمای امروز برای حمایت' : 'پیش‌بینی‌ها و راهنمای امروز برای خودت'"
@@ -115,6 +140,53 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
             <AppIcon name="warning" size="sm" class="mt-0.5 shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" /><span>{{ statsAlert.text }}</span>
           </li>
         </ul>
+      </HomeSectionCard>
+
+      <HomeSectionCard
+        v-if="isPregnancyActive && preferences.isWidgetVisible('companion')"
+        class="md:col-span-2"
+        title="همگام · بارداری"
+        :subtitle="appModeStore.isPartnerMode ? 'رشد جنین، مراقبت‌ها و راهنمای همراهی' : 'رشد جنین، مراقبت‌ها و حال خودت'"
+        icon="pregnancy"
+        tone="rose"
+        :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }"
+        cta-label="رفتن به همگام"
+        :progress="pregnancyOverview?.progress.percent ?? null"
+        :progress-label="pregnancyOverview ? `${pregnancyOverview.weekLabel} · ${pregnancyOverview.daysLeftLabel}` : ''"
+      >
+        <dl class="grid grid-cols-2 gap-2">
+          <div
+            v-for="fact in pregnancyFacts"
+            :key="fact.label"
+            class="flex flex-col gap-0.5 rounded-2xl bg-rose-50/70 p-3 ring-1 ring-rose-200/60 dark:bg-rose-500/10 dark:ring-rose-500/20"
+            :class="fact.label === 'اندازه جنین این هفته' ? 'col-span-2' : ''"
+          >
+            <dt class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 dark:text-rose-300"><AppIcon :name="fact.icon" size="xs" aria-hidden="true" /> {{ fact.label }}</dt>
+            <dd class="text-sm font-bold text-slate-900 dark:text-slate-100">{{ fact.value }}</dd>
+          </div>
+        </dl>
+        <div v-if="pregnancyFetalInfo" class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div class="flex flex-col gap-1 rounded-2xl bg-rose-50 p-3 ring-1 ring-rose-200/70 dark:bg-rose-500/10 dark:ring-rose-500/20">
+            <p class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-300"><AppIcon name="baby" size="sm" aria-hidden="true" /> جنین این هفته ({{ pregnancyFetalInfo.fruit }})</p>
+            <p class="text-xs leading-6 text-slate-700 dark:text-slate-200">{{ pregnancyFetalInfo.baby[0] }}</p>
+          </div>
+          <div class="flex flex-col gap-1 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200/70 dark:bg-slate-800/60 dark:ring-slate-700/60">
+            <p class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200"><AppIcon name="heart" size="sm" aria-hidden="true" /> حال مادر این هفته</p>
+            <p class="text-xs leading-6 text-slate-600 dark:text-slate-300">{{ pregnancyFetalInfo.mother[0] }}</p>
+          </div>
+        </div>
+        <div v-if="pregnancyGuide" class="flex items-start gap-3 rounded-2xl bg-rose-50 p-3.5 ring-1 ring-rose-200/70 dark:bg-rose-500/10 dark:ring-rose-500/20">
+          <AppIcon :name="pregnancyGuide.icon" size="md" class="mt-0.5 shrink-0 text-rose-600 dark:text-rose-300" aria-hidden="true" />
+          <div class="flex min-w-0 flex-col gap-0.5">
+            <span class="text-[11px] font-bold text-rose-700 dark:text-rose-300">راهنمای امروز {{ appModeStore.isPartnerMode ? "برای همراه" : "برای مادر" }} · {{ pregnancyGuide.title }}</span>
+            <p class="text-sm leading-6 text-slate-700 dark:text-slate-200">{{ pregnancyGuide.text }}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <RouterLink :to="{ name: 'hamgam', query: { tab: 'pregnancy' } }" class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200/70 transition hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="stethoscope" size="xs" aria-hidden="true" /> مراقبت‌ها و آزمایش‌های بارداری</RouterLink>
+          <RouterLink :to="{ name: 'hamgam', query: { tab: 'baby' } }" class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1.5 text-[11px] font-bold text-rose-700 ring-1 ring-rose-200/70 transition hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="baby" size="xs" aria-hidden="true" /> نوزاد و کودک</RouterLink>
+          <RouterLink :to="{ name: 'companion', query: { tab: 'pregnancy' } }" class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"><AppIcon name="pregnancy" size="xs" aria-hidden="true" /> صفحه بارداری همراه</RouterLink>
+        </div>
       </HomeSectionCard>
 
       <HomeSectionCard

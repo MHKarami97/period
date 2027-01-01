@@ -44,6 +44,7 @@ const router = createRouter({
         { path: "dashboard", name: "dashboard", redirect: { name: "companion" } },
         { path: "calendar", name: "calendar", redirect: { name: "companion", query: { tab: "calendar" } } },
         { path: "symptoms", name: "symptoms", redirect: { name: "companion", query: { tab: "symptoms" } } },
+        { path: "hamgam", name: "hamgam", component: () => import("@presentation/views/HamgamView.vue"), meta: { title: "همگام | ماهک", description: "همگام؛ همراه بارداری و مراقبت از نوزاد: رشد جنین، مراقبت‌ها و آزمایش‌های بارداری، ثبت حال و خلق، رشد و واکسن نوزاد." } },
         { path: "hamyar", name: "hamyar", component: () => import("@presentation/views/HamyarView.vue"), meta: { title: "همیار مراحل زندگی | ماهک", description: "راهنماهای کاربردی مراحل زندگی و مهارت‌های ارتباط زوجین در ماهک." } },
         { path: "hamyar/:guideId", name: "hamyar-guide", component: () => import("@presentation/views/HamyarGuideView.vue"), meta: { title: "راهنمای همیار | ماهک", description: "مطالعه و پیگیری چک‌لیست راهنمای مرحله زندگی در ماهک." } },
         { path: "games", name: "games", component: () => import("@presentation/views/GamesView.vue"), meta: { title: "هم‌راز | ماهک", robots: "noindex, nofollow" } },
