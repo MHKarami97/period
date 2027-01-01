@@ -10,6 +10,7 @@ import { HamdelValidationError } from "@domain/hamdel/HamdelValidationError";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
 import HamdelEntryForm from "@presentation/components/hamdel/HamdelEntryForm.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import { useJalali } from "@presentation/composables/useJalali";
 import { useToast } from "@presentation/composables/useToast";
 
@@ -28,7 +29,10 @@ const isRemoveConfirmOpen = ref(false);
 
 const today = computed(() => DateOnly.today());
 const cards = computed(() =>
-  store.entriesOf(SECTION_ID).map((entry) => ({ entry, progress: ChallengeProgress.from(entry, today.value) })),
+  store.entriesOf(SECTION_ID).map((entry) => {
+    const progress = ChallengeProgress.from(entry, today.value);
+    return { entry, progress, status: describeStatus(progress) };
+  }),
 );
 
 const presets = computed(() => {
@@ -38,11 +42,11 @@ const presets = computed(() => {
 
 const formatNumber = (value: number): string => value.toLocaleString("fa-IR");
 
-function statusText(progress: ChallengeProgress): string {
-  if (progress.isCompleted) return "🏆 کامل شد";
-  if (!progress.hasStarted) return "شروع نشده";
-  if (progress.hasEnded) return "مدت چالش تمام شد";
-  return `🔥 ${formatNumber(progress.currentStreak)} روز پیاپی`;
+function describeStatus(progress: ChallengeProgress): { readonly icon: string | null; readonly text: string } {
+  if (progress.isCompleted) return { icon: "trophy", text: "کامل شد" };
+  if (!progress.hasStarted) return { icon: null, text: "شروع نشده" };
+  if (progress.hasEnded) return { icon: null, text: "مدت چالش تمام شد" };
+  return { icon: "flame", text: `${formatNumber(progress.currentStreak)} روز پیاپی` };
 }
 
 async function create(values: Record<string, string>): Promise<void> {
@@ -88,7 +92,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-4">
     <div class="flex items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{{ definition.icon }} {{ definition.title }}</h1>
+      <h1 class="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-slate-100"><AppIcon :name="definition.icon" size="md" /><span>{{ definition.title }}</span></h1>
       <RouterLink :to="{ name: 'hamdel' }" class="rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">همدل ←</RouterLink>
     </div>
     <p class="-mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{{ definition.description }}</p>
@@ -106,12 +110,14 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
       </ul>
     </details>
 
-    <article v-for="{ entry, progress } in cards" :key="entry.id" class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+    <article v-for="{ entry, progress, status } in cards" :key="entry.id" class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <header class="flex items-start justify-between gap-2">
         <div class="flex flex-col gap-0.5">
           <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ entry.valueOf("title") }}</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">
-            از {{ toJalaliLabel(DateOnly.fromIsoString(entry.valueOf("startAt"))) }} · {{ formatNumber(progress.doneCount) }} از {{ formatNumber(progress.length) }} · {{ statusText(progress) }}
+          <p class="flex flex-wrap items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>از {{ toJalaliLabel(DateOnly.fromIsoString(entry.valueOf("startAt"))) }} · {{ formatNumber(progress.doneCount) }} از {{ formatNumber(progress.length) }} ·</span>
+            <AppIcon v-if="status.icon" :name="status.icon" size="xs" />
+            <span>{{ status.text }}</span>
           </p>
         </div>
         <button type="button" class="rounded-lg px-2 py-1 text-xs text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10" @click="askRemove(entry)">حذف</button>
@@ -136,7 +142,8 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
           ]"
           @click="check(entry, day.iso)"
         >
-          {{ day.isDone ? "✓" : formatNumber(day.dayNumber) }}
+          <AppIcon v-if="day.isDone" name="check" size="xs" />
+          <span v-else>{{ formatNumber(day.dayNumber) }}</span>
         </button>
       </div>
     </article>

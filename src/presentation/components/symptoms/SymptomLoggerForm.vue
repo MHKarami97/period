@@ -7,17 +7,18 @@ import { SYMPTOM_TAGS } from "@domain/insights/SymptomTags";
 import { useSymptomStore } from "@application/stores/symptomStore";
 import { useToast } from "@presentation/composables/useToast";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const props = defineProps<{ date: DateOnly }>();
 const symptomStore = useSymptomStore();
 
-const MOOD_OPTIONS: { value: Mood; label: string; emoji: string }[] = [
-  { value: Mood.Happy, label: "شاد", emoji: "😊" },
-  { value: Mood.Calm, label: "آرام", emoji: "😌" },
-  { value: Mood.Sensitive, label: "حساس", emoji: "🥺" },
-  { value: Mood.Sad, label: "غمگین", emoji: "😢" },
-  { value: Mood.Irritated, label: "عصبی", emoji: "😠" },
-  { value: Mood.Anxious, label: "مضطرب", emoji: "😰" },
+const MOOD_OPTIONS: { value: Mood; label: string; icon: string }[] = [
+  { value: Mood.Happy, label: "شاد", icon: "mood-happy" },
+  { value: Mood.Calm, label: "آرام", icon: "mood-calm" },
+  { value: Mood.Sensitive, label: "حساس", icon: "mood-sensitive" },
+  { value: Mood.Sad, label: "غمگین", icon: "mood-sad" },
+  { value: Mood.Irritated, label: "عصبی", icon: "mood-irritated" },
+  { value: Mood.Anxious, label: "مضطرب", icon: "mood-anxious" },
 ];
 
 const FLOW_OPTIONS: { value: FlowLevel; label: string }[] = [
@@ -118,7 +119,7 @@ async function save(): Promise<void> {
           :class="selectedMood === option.value ? 'bg-teal-500/10 ring-1 ring-teal-500 text-teal-600 dark:bg-teal-500/20 dark:ring-teal-400 dark:text-teal-200' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'"
           @click="selectedMood = option.value"
         >
-          <span class="text-lg">{{ option.emoji }}</span>
+          <AppIcon :name="option.icon" size="md" aria-hidden="true" />
           {{ option.label }}
         </button>
       </div>
@@ -148,7 +149,7 @@ async function save(): Promise<void> {
           :class="selectedTags.includes(tag.id) ? 'bg-rose-500/10 text-rose-600 ring-1 ring-rose-400 dark:bg-rose-500/20 dark:text-rose-200' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'"
           @click="toggleTag(tag.id)"
         >
-          <span aria-hidden="true">{{ tag.icon }}</span>
+          <AppIcon :name="tag.icon" size="xs" aria-hidden="true" />
           {{ tag.label }}
         </button>
       </div>

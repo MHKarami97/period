@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { RouterLink, type RouteLocationRaw } from "vue-router";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 type CardTone = "rose" | "teal" | "amber" | "violet" | "sky";
 
@@ -39,7 +40,7 @@ const progressWidth = computed(() => `${Math.min(100, Math.max(0, props.progress
 <template>
   <article class="flex h-full flex-col gap-4 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800 sm:p-5">
     <header class="flex items-center gap-3">
-      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-xl ring-1" :class="style.chip" aria-hidden="true">{{ icon }}</span>
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1" :class="style.chip" aria-hidden="true"><AppIcon :name="icon" size="lg" /></span>
       <div class="min-w-0">
         <h2 class="truncate text-base font-bold text-slate-900 dark:text-slate-100">{{ title }}</h2>
         <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ subtitle }}</p>

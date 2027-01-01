@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useHamyarStore } from "@application/stores/hamyarStore";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 defineProps<{
   guideId: string;
@@ -18,7 +19,7 @@ const hamyarStore = useHamyarStore();
       :class="hamyarStore.isStageRead(guideId, stageId) ? 'bg-emerald-500/15 text-emerald-700 ring-1 ring-emerald-500/30 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'"
       @click="hamyarStore.toggleStageRead(guideId, stageId)"
     >
-      <span aria-hidden="true">{{ hamyarStore.isStageRead(guideId, stageId) ? "✓" : "○" }}</span>
+      <AppIcon :name="hamyarStore.isStageRead(guideId, stageId) ? 'check' : 'circle'" size="xs" aria-hidden="true" />
       {{ hamyarStore.isStageRead(guideId, stageId) ? "خوانده شد" : "علامت‌گذاری به‌عنوان خوانده‌شده" }}
     </button>
     <button
@@ -28,7 +29,7 @@ const hamyarStore = useHamyarStore();
       :class="hamyarStore.isBookmarked(guideId, stageId) ? 'bg-amber-500/15 text-amber-700 ring-1 ring-amber-500/30 dark:text-amber-300' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'"
       @click="hamyarStore.toggleBookmark(guideId, stageId)"
     >
-      <span aria-hidden="true">🔖</span>
+      <AppIcon name="bookmark" size="xs" aria-hidden="true" />
       {{ hamyarStore.isBookmarked(guideId, stageId) ? "در نشانک‌ها" : "نشانک" }}
     </button>
   </div>

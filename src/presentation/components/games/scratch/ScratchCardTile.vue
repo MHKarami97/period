@@ -2,6 +2,7 @@
 import { onBeforeUnmount, ref, watch } from "vue";
 import type { SlotStatus } from "@domain/games/scratchCards/ScratchSheet";
 import { ScratchSurface } from "./ScratchSurface";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const BRUSH_RADIUS_CSS_PX = 20;
 const REVEAL_THRESHOLD = 0.5;
@@ -125,11 +126,11 @@ onBeforeUnmount(detach);
     <button
       v-else-if="status === 'revealed'"
       type="button"
-      class="rounded-xl bg-teal-500/90 px-3 py-2 text-sm font-medium text-white hover:bg-teal-500"
+      class="inline-flex items-center gap-1.5 rounded-xl bg-teal-500/90 px-3 py-2 text-sm font-medium text-white hover:bg-teal-500"
       @click="emit('complete')"
     >
-      انجام شد ✅
+      <AppIcon name="check" size="sm" aria-hidden="true" /> انجام شد
     </button>
-    <p v-else class="text-center text-xs font-medium text-emerald-600 dark:text-emerald-300">✓ انجام شد</p>
+    <p v-else class="inline-flex items-center justify-center gap-1 text-center text-xs font-medium text-emerald-600 dark:text-emerald-300"><AppIcon name="check" size="xs" aria-hidden="true" /> انجام شد</p>
   </div>
 </template>

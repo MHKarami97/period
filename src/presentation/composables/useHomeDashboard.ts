@@ -111,11 +111,11 @@ export function useHomeDashboard() {
     const fa = (value: number): string => value.toLocaleString("fa-IR");
     const label = (day: DateOnly): string => toJalaliLabel(day, "d MMMM");
     return [
-      { icon: "🩸", label: "پریود بعدی", value: label(prediction.nextPeriodStartDate) },
-      { icon: "🥚", label: "تخمک‌گذاری برآوردی", value: label(prediction.ovulationDate) },
-      { icon: "🌸", label: "بازه باروری", value: `${label(prediction.fertileWindowStart)} تا ${label(prediction.fertileWindowEnd)}` },
-      { icon: "🔁", label: "میانگین چرخه", value: `${fa(prediction.predictedCycleLengthInDays)} روز` },
-      { icon: "⏱", label: "مدت پریود", value: `${fa(prediction.predictedPeriodLengthInDays)} روز` },
+      { icon: "drop", label: "پریود بعدی", value: label(prediction.nextPeriodStartDate) },
+      { icon: "egg", label: "تخمک‌گذاری برآوردی", value: label(prediction.ovulationDate) },
+      { icon: "flower", label: "بازه باروری", value: `${label(prediction.fertileWindowStart)} تا ${label(prediction.fertileWindowEnd)}` },
+      { icon: "repeat", label: "میانگین چرخه", value: `${fa(prediction.predictedCycleLengthInDays)} روز` },
+      { icon: "timer", label: "مدت پریود", value: `${fa(prediction.predictedPeriodLengthInDays)} روز` },
     ];
   });
 

@@ -9,6 +9,7 @@ import {
 import CustomCardsEditor from "@presentation/components/games/CustomCardsEditor.vue";
 import type { CardOption } from "@presentation/components/games/customCardTypes";
 import GamePageHeader from "@presentation/components/games/GamePageHeader.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const CATEGORIES = Object.values(ConversationCategory);
 const CATEGORY_OPTIONS: CardOption[] = CATEGORIES.map((value) => ({ value, label: CONVERSATION_CATEGORY_LABELS_FA[value] }));
@@ -52,8 +53,8 @@ function tryAdd(categoryValue: string, text: string): string | null {
 
     <section class="flex flex-col gap-4 p-5 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <div v-if="store.session.currentCard" class="flex flex-col gap-3 rounded-2xl bg-amber-100/70 p-6 text-center dark:bg-amber-500/15">
-        <span v-if="store.session.wasReset" class="text-xs font-medium text-teal-600 dark:text-teal-400">
-          🔄 تمام کارت‌ها یک‌بار نمایش داده شدند؛ دور جدید شروع شد!
+        <span v-if="store.session.wasReset" class="inline-flex items-center justify-center gap-1 text-xs font-medium text-teal-600 dark:text-teal-400">
+          <AppIcon name="rotate" size="xs" aria-hidden="true" /> تمام کارت‌ها یک‌بار نمایش داده شدند؛ دور جدید شروع شد!
         </span>
         <span class="text-xs text-amber-700 dark:text-amber-300">
           {{ CONVERSATION_CATEGORY_LABELS_FA[store.session.currentCard.category] }} · کارت {{ store.session.drawnNumber }}

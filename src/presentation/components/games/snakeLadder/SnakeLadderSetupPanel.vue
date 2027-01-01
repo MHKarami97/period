@@ -10,6 +10,7 @@ import PlayerNamesForm from "../PlayerNamesForm.vue";
 import BoardIcon from "./BoardIcon.vue";
 import SnakeLadderBoardEditor from "./SnakeLadderBoardEditor.vue";
 import type { BoardIconKind } from "./boardIcons";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const GENERATION_FIELDS: ReadonlyArray<{ key: keyof BoardGenerationOptions; label: string; icon: BoardIconKind }> = [
   { key: "snakeCount", label: "تعداد مار", icon: "snake" },
@@ -63,9 +64,9 @@ function restore(): void {
         تعدادها خودکار ذخیره می‌شوند و با دکمه «چیدمان تصادفی جدید» روی تخته اعمال می‌شوند.
       </p>
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <button type="button" :class="SECONDARY_BUTTON" @click="regenerate">🎲 چیدمان تصادفی جدید</button>
-        <button type="button" :class="SECONDARY_BUTTON" @click="save">💾 ذخیره تنظیمات</button>
-        <button type="button" :class="SECONDARY_BUTTON" :disabled="!store.hasSavedSettings" @click="restore">↩ بازگردانی ذخیره‌شده</button>
+        <button type="button" :class="[SECONDARY_BUTTON, 'inline-flex items-center justify-center gap-1.5']" @click="regenerate"><AppIcon name="dice" size="sm" aria-hidden="true" /> چیدمان تصادفی جدید</button>
+        <button type="button" :class="[SECONDARY_BUTTON, 'inline-flex items-center justify-center gap-1.5']" @click="save"><AppIcon name="save" size="sm" aria-hidden="true" /> ذخیره تنظیمات</button>
+        <button type="button" :class="[SECONDARY_BUTTON, 'inline-flex items-center justify-center gap-1.5']" :disabled="!store.hasSavedSettings" @click="restore"><AppIcon name="undo" size="sm" aria-hidden="true" /> بازگردانی ذخیره‌شده</button>
       </div>
     </section>
 

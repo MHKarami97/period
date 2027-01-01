@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const props = defineProps<{
   title: string;
@@ -40,7 +41,7 @@ function submit(): void {
           :aria-label="`حذف ${item}`"
           @click="emit('remove', index)"
         >
-          ✕
+          <AppIcon name="x" size="xs" />
         </button>
       </li>
     </ul>

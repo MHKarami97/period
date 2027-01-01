@@ -27,13 +27,13 @@ export interface CareContext {
 }
 
 const CATEGORY_META: Readonly<Record<CareCategory, { label: string; icon: string }>> = {
-  relief: { label: "تسکین", icon: "🔥" },
-  nutrition: { label: "تغذیه", icon: "🥗" },
-  movement: { label: "حرکت", icon: "🚶" },
-  rest: { label: "استراحت", icon: "😴" },
-  mind: { label: "آرامش ذهن", icon: "🧘" },
-  support: { label: "حمایت", icon: "🤝" },
-  safety: { label: "مراقب باش", icon: "⚠️" },
+  relief: { label: "تسکین", icon: "flame" },
+  nutrition: { label: "تغذیه", icon: "salad" },
+  movement: { label: "حرکت", icon: "walk" },
+  rest: { label: "استراحت", icon: "moon" },
+  mind: { label: "آرامش ذهن", icon: "meditation" },
+  support: { label: "حمایت", icon: "handshake" },
+  safety: { label: "مراقب باش", icon: "warning" },
 };
 
 type RawItem = readonly [CareCategory, string];

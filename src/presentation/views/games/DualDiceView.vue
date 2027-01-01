@@ -5,6 +5,7 @@ import { GameValidationError } from "@domain/games/shared/GameValidationError";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
 import EditableStringList from "@presentation/components/games/EditableStringList.vue";
 import GamePageHeader from "@presentation/components/games/GamePageHeader.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const ROLL_ANIMATION_MS = 500;
 
@@ -59,7 +60,8 @@ onBeforeUnmount(() => {
         >
           <span class="text-xs text-rose-600 dark:text-rose-300">چه کار کنی؟</span>
           <span class="text-base font-semibold text-slate-900 dark:text-slate-100">
-            {{ isRolling ? "🎲" : store.lastResult?.action ?? "؟" }}
+            <AppIcon v-if="isRolling" name="dice" size="lg" aria-hidden="true" />
+            <template v-else>{{ store.lastResult?.action ?? "؟" }}</template>
           </span>
         </div>
         <div
@@ -68,12 +70,13 @@ onBeforeUnmount(() => {
         >
           <span class="text-xs text-sky-600 dark:text-sky-300">کجا؟</span>
           <span class="text-base font-semibold text-slate-900 dark:text-slate-100">
-            {{ isRolling ? "🎲" : store.lastResult?.bodyPart ?? "؟" }}
+            <AppIcon v-if="isRolling" name="dice" size="lg" aria-hidden="true" />
+            <template v-else>{{ store.lastResult?.bodyPart ?? "؟" }}</template>
           </span>
         </div>
       </div>
 
-      <button type="button" class="rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50" :disabled="isRolling" @click="roll">🎲 بنداز</button>
+      <button type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50" :disabled="isRolling" @click="roll"><AppIcon name="dice" size="md" aria-hidden="true" /> بنداز</button>
       <p class="text-center text-xs text-slate-400 dark:text-slate-500">هر کدام در هر لحظه می‌تواند بگوید «آرام‌تر» یا «نه».</p>
     </section>
 

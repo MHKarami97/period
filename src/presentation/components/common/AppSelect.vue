@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
           title="حذف انتخاب"
           @click.stop="clearSelection"
         >
-          ✕
+          <AppIcon name="x" size="xs" />
         </button>
 
         <svg
@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
               class="absolute left-2 flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               @click.stop="searchQuery = ''"
             >
-              ✕
+              <AppIcon name="x" size="xs" />
             </button>
           </div>
         </div>
@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
           >
             <span class="truncate">{{ option.label }}</span>
             <span v-if="option.value === modelValue" class="text-teal-600 dark:text-teal-400 shrink-0">
-              ✓
+              <AppIcon name="check" size="xs" />
             </span>
           </li>
 
@@ -268,8 +268,11 @@ onBeforeUnmount(() => {
             class="mt-1 flex cursor-pointer items-center justify-between rounded-xl bg-teal-500/10 p-2.5 text-xs font-bold text-teal-700 hover:bg-teal-500/20 dark:text-teal-300 dark:hover:bg-teal-500/25 transition"
             @click="selectCustom"
           >
-            <span>➕ افزودن «{{ searchQuery.trim() }}» به عنوان {{ customLabel }} جدید</span>
-            <span>+</span>
+            <span class="inline-flex items-center gap-1.5">
+              <AppIcon name="plus" size="xs" />
+              <span>افزودن «{{ searchQuery.trim() }}» به عنوان {{ customLabel }} جدید</span>
+            </span>
+            <AppIcon name="plus" size="xs" />
           </li>
         </ul>
       </div>

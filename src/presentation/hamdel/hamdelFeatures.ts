@@ -17,7 +17,7 @@ export const HAMDEL_FEATURES: readonly HamdelFeature[] = [
   {
     id: "weekly-plan",
     title: "برنامه‌ی هفتگی محبت",
-    icon: "🗓",
+    icon: "plan",
     description: "برای هر روز هفته‌ی پیش‌رو یک کار کوچک و مشخص، ساخته‌شده از یادداشت‌های خودت.",
     group: "together",
     path: "/app/hamdel/weekly-plan",
@@ -25,7 +25,7 @@ export const HAMDEL_FEATURES: readonly HamdelFeature[] = [
   {
     id: "gift-finder",
     title: "یابنده‌ی ایده‌ی هدیه",
-    icon: "🎁",
+    icon: "gift",
     description: "با بودجه‌ات از اشاره‌ها، لیست آرزوها و علایق او ایده‌ی هدیه پیدا کن.",
     group: "together",
     path: "/app/hamdel/gift-finder",

@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { RouterLink } from "vue-router";
 import type { CycleStatusSummary, CycleStatusTone } from "@domain/home/CycleStatusSummary";
 import type { CareItem } from "@domain/home/PhaseCareAdvisor";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const props = defineProps<{
   greeting: string;
@@ -36,9 +37,9 @@ const fa = (value: number): string => value.toLocaleString("fa-IR");
 
     <div class="relative flex flex-col gap-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <p class="text-sm font-medium text-white/90">{{ greeting }} 👋</p>
+        <p class="inline-flex items-center gap-1.5 text-sm font-medium text-white/90">{{ greeting }} <AppIcon name="wave" size="sm" aria-hidden="true" /></p>
         <div class="flex flex-wrap items-center gap-2">
-          <span v-if="careTarget" class="rounded-full bg-black/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">🤍 در حال مراقبت از: {{ careTarget }}</span>
+          <span v-if="careTarget" class="inline-flex items-center gap-1 rounded-full bg-black/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm"><AppIcon name="heart" size="xs" aria-hidden="true" /> در حال مراقبت از: {{ careTarget }}</span>
           <span v-if="summary?.phaseLabel" class="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur-sm">فاز {{ summary.phaseLabel }}</span>
         </div>
       </div>
@@ -58,7 +59,7 @@ const fa = (value: number): string => value.toLocaleString("fa-IR");
       </div>
 
       <div v-if="tip" class="flex items-start gap-3 rounded-2xl bg-black/15 p-3.5 backdrop-blur-sm sm:p-4">
-        <span class="text-xl leading-7" aria-hidden="true">{{ tip.icon }}</span>
+        <AppIcon :name="tip.icon" size="md" class="mt-0.5" aria-hidden="true" />
         <div class="flex min-w-0 flex-col gap-0.5">
           <span class="text-xs font-bold text-white/80">{{ tipHeading }}</span>
           <p class="text-sm leading-6 sm:text-[15px]">{{ tip.text }}</p>

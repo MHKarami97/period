@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import GuideSection from "@presentation/components/guide/GuideSection.vue";
 import { RELEASES } from "@domain/releases/ReleaseNotes";
 
@@ -7,16 +8,16 @@ const activeCategory = ref<string>("all");
 const searchQuery = ref<string>("");
 
 const categories = [
-  { id: "all", label: "همه موضوعات", icon: "📑" },
-  { id: "start", label: "شروع و خانه", icon: "🏠" },
-  { id: "tracker", label: "همراه (ردیاب)", icon: "🩸" },
-  { id: "insights", label: "آمار و سلامت", icon: "📈" },
-  { id: "hamyar", label: "همیار", icon: "🌱" },
-  { id: "hamdel", label: "همدل", icon: "💞" },
-  { id: "games", label: "هم‌راز", icon: "🎲" },
-  { id: "security", label: "قفل، داده و یادآور", icon: "🛡️" },
-  { id: "settings", label: "تنظیمات و تازه‌ها", icon: "⚙️" },
-  { id: "health", label: "دانشنامه سلامت", icon: "🩺" },
+  { id: "all", label: "همه موضوعات", icon: "document" },
+  { id: "start", label: "شروع و خانه", icon: "home" },
+  { id: "tracker", label: "همراه (ردیاب)", icon: "drop" },
+  { id: "insights", label: "آمار و سلامت", icon: "chart" },
+  { id: "hamyar", label: "همیار", icon: "sprout" },
+  { id: "hamdel", label: "همدل", icon: "heart" },
+  { id: "games", label: "هم‌راز", icon: "dice" },
+  { id: "security", label: "قفل، داده و یادآور", icon: "shield" },
+  { id: "settings", label: "تنظیمات و تازه‌ها", icon: "settings" },
+  { id: "health", label: "دانشنامه سلامت", icon: "stethoscope" },
 ];
 
 const normalRanges = [
@@ -58,7 +59,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     <div class="flex flex-col gap-2">
       <div class="flex items-center gap-3">
         <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-500/10 text-2xl text-teal-600 dark:bg-teal-500/20 dark:text-teal-300">
-          📖
+          <AppIcon name="book" size="xl" />
         </span>
         <div>
           <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">
@@ -112,14 +113,14 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
             : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'"
           @click="activeCategory = cat.id"
         >
-          <span>{{ cat.icon }}</span>
+          <AppIcon :name="cat.icon" size="xs" />
           <span>{{ cat.label }}</span>
         </button>
       </div>
     </div>
 
     <!-- SECTION 1 -->
-    <GuideSection v-show="isVisible('start', 'شروع ناوبری منو نقش خود شریک نصب pwa آفلاین به‌روزرسانی راهنما تنظیمات')" title="۱. شروع سریع و ناوبری" icon="🧭">
+    <GuideSection v-show="isVisible('start', 'شروع ناوبری منو نقش خود شریک نصب pwa آفلاین به‌روزرسانی راهنما تنظیمات')" title="۱. شروع سریع و ناوبری" icon="compass">
       <p>
         ماهک یک برنامه‌ی <strong>آفلاین و محلی (Local-first)</strong> است: داده‌ها در مرورگر همین دستگاه ذخیره می‌شوند و به‌جز دو قابلیت اختیاری (پشتیبان Google Drive و یادآور تلگرام) به هیچ سروری فرستاده نمی‌شوند. می‌توانید آن را روی صفحه‌ی اصلی گوشی نصب کنید و بدون اینترنت استفاده کنید.
       </p>
@@ -129,11 +130,11 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
         <li><strong>«ردیابی شریک»:</strong> می‌توانید یک یا چند نفر (همسر، خواهر، مادر...) اضافه کنید و بین‌شان جابه‌جا شوید. داده‌ی هر نفر جداست، تب «علائم» پنهان است و پیشنهادها لحن حمایت‌گر دارند. در صفحه‌ی خانه نام فرد انتخاب‌شده در چیپ «در حال مراقبت از…» دیده می‌شود.</li>
       </ul>
       <p class="pt-2"><strong>منوی اصلی:</strong> در موبایل پنج دکمه‌ی پایین صفحه است و دکمه‌ی گرد وسط «خانه» است. از راست به چپ: <strong>همراه، هم‌راز، خانه، همدل، همیار</strong>. در دسکتاپ همین بخش‌ها در سایدبار هستند. «راهنما» و «تنظیمات» بالای صفحه (موبایل) یا پایین سایدبار (دسکتاپ) قرار دارند. اگر بخشی را نمی‌خواهید، از تنظیمات ← عمومی ← «نمایش بخش‌ها» مخفی‌اش کنید.</p>
-      <p class="text-xs text-slate-500">💡 اگر روی دکمه‌ی بخشی که در آن هستید بزنید، صفحه نرم به بالا اسکرول می‌شود.</p>
+      <p class="inline-flex items-center gap-1.5 text-xs text-slate-500"><AppIcon name="lightbulb" size="sm" class="shrink-0 text-amber-500 dark:text-amber-300" aria-hidden="true" /> اگر روی دکمه‌ی بخشی که در آن هستید بزنید، صفحه نرم به بالا اسکرول می‌شود.</p>
     </GuideSection>
 
     <!-- SECTION 2 -->
-    <GuideSection v-show="isVisible('start', 'خانه صفحه اول وضعیت امروز یادآور دسترسی سریع کارت چالش همدل هم‌راز همیار پیشنهاد روز الگو')" title="۲. خانه: خلاصه‌ی همه‌چیز در یک نگاه" icon="🏠">
+    <GuideSection v-show="isVisible('start', 'خانه صفحه اول وضعیت امروز یادآور دسترسی سریع کارت چالش همدل هم‌راز همیار پیشنهاد روز الگو')" title="۲. خانه: خلاصه‌ی همه‌چیز در یک نگاه" icon="home">
       <p>صفحه‌ی اول از بخش‌های مختلف خلاصه و پیشنهاد روز می‌سازد و هر کارت دکمه‌ی رفتن به بخش خودش را دارد. پیشنهادها هر روز عوض می‌شوند و در طول یک روز ثابت می‌مانند.</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>کارت وضعیت:</strong> روز چندم پریود، چند روز تا پریود بعدی، بازه‌ی باروری یا تأخیر، نوار پیشرفت چرخه و «راهنمای امروز». رنگ کارت با وضعیت چرخه عوض می‌شود.</li>
@@ -145,11 +146,11 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
         <li><strong>هم‌راز:</strong> بازی، سؤال گفت‌وگو، یک کار کوچک دونفره، سلیقه‌ی پوشش یا غذای مورد علاقه و میان‌بر بازی‌ها.</li>
         <li><strong>همیار:</strong> درصد پیشرفت، پیشنهاد خواندن، نکته‌ی روز، نشانک‌ها و «مسیر من»؛ برای «ارتباط زوجین» کارت جدا.</li>
       </ul>
-      <p class="text-xs text-slate-500">🔒 بازی «پوزیشن‌ها» و کارت‌های دسته‌ی صمیمیت در صفحه‌ی اول نمایش داده نمی‌شوند.</p>
+      <p class="inline-flex items-center gap-1.5 text-xs text-slate-500"><AppIcon name="lock" size="sm" class="shrink-0 text-slate-400" aria-hidden="true" /> بازی «پوزیشن‌ها» و کارت‌های دسته‌ی صمیمیت در صفحه‌ی اول نمایش داده نمی‌شوند.</p>
     </GuideSection>
 
     <!-- SECTION 3 -->
-    <GuideSection v-show="isVisible('tracker', 'همراه داشبورد تقویم ثبت پریود الگوریتم پیش بینی علائم تب راهنمای امروز ویرایش تاریخ برچسب خواب دما')" title="۳. همراه: وضعیت، تقویم و علائم" icon="🩸">
+    <GuideSection v-show="isVisible('tracker', 'همراه داشبورد تقویم ثبت پریود الگوریتم پیش بینی علائم تب راهنمای امروز ویرایش تاریخ برچسب خواب دما')" title="۳. همراه: وضعیت، تقویم و علائم" icon="drop">
       <p>«همراه» شش تب دارد؛ تب «علائم» فقط در حالت «ردیابی برای خود» دیده می‌شود:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>وضعیت:</strong> نمودار دایره‌ای (روز چرخه، فاز، روزشمار)، دکمه‌ی ثبت شروع/پایان پریود و کارت راهنمای امروز. اگر پایان پریود را ظرف ۷ روز ثبت نکنید، روز هفتم به‌صورت خودکار پایان پریود ثبت می‌شود.</li>
@@ -164,7 +165,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     </GuideSection>
 
     <!-- SECTION 4 -->
-    <GuideSection v-show="isVisible('insights', 'آمار تحلیل نمودار طول چرخه نظم نامنظم هشدار الگو علائم دمای پایه خواب pdf گزارش پزشک')" title="۴. آمار و تحلیل (تب «آمار»)" icon="📈">
+    <GuideSection v-show="isVisible('insights', 'آمار تحلیل نمودار طول چرخه نظم نامنظم هشدار الگو علائم دمای پایه خواب pdf گزارش پزشک')" title="۴. آمار و تحلیل (تب «آمار»)" icon="chart">
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>آمار چرخه:</strong> میانگین، کوتاه‌ترین و بلندترین چرخه، میانگین پریود، انحراف معیار و نمودار ستونی چرخه‌های اخیر با نوار بازه‌ی رایج ۲۱ تا ۳۵ روز. حداقل دو پریود لازم است.</li>
         <li><strong>درجه‌ی نظم:</strong> «منظم» (اختلاف تا ۷ روز)، «نوسان طبیعی» (تا ۹ روز) و «نامنظم» (بیشتر از ۹ روز)، بر اساس ۶ چرخه‌ی اخیر و دست‌کم ۳ طول چرخه.</li>
@@ -176,7 +177,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     </GuideSection>
 
     <!-- SECTION 5 -->
-    <GuideSection v-show="isVisible('insights', 'سلامت دفترچه سلامت وقت پزشک ویزیت آزمایش دارو مکمل یادآور اعلان بارداری هفته زایمان حرکات جنین')" title="۵. سلامت، دارو و بارداری" icon="💊">
+    <GuideSection v-show="isVisible('insights', 'سلامت دفترچه سلامت وقت پزشک ویزیت آزمایش دارو مکمل یادآور اعلان بارداری هفته زایمان حرکات جنین')" title="۵. سلامت، دارو و بارداری" icon="pill">
       <p>تب «سلامت» و تب «بارداری» روی گروه «سلامت و درمان» همدل ساخته شده‌اند، پس رمزنگاری با قفل و پشتیبان‌گیری را مثل بقیه‌ی یادداشت‌ها دارند.</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>وقت پزشک:</strong> عنوان، تاریخ، مکان و سؤال‌هایی که باید بپرسید؛ بعد از رفتن تیک بزنید. ویزیت‌های پیش‌رو در تب سلامت دیده می‌شوند.</li>
@@ -186,20 +187,20 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
         <li><strong>بارداری:</strong> با ثبت «باردار هستم» و اولین روز آخرین پریود، تب بارداری هفته، سه‌ماهه، درصد پیشرفت و تاریخ تقریبی زایمان را نشان می‌دهد (قاعده‌ی نگله: ۲۸۰ روز بعد از اولین روز آخرین پریود؛ تقریبی است و سونوگرافی و پزشک مرجع‌اند). با «در حال برنامه‌ریزی» بازه‌ی باروری پیش‌بینی‌شده نمایش داده می‌شود.</li>
         <li><strong>شمارش حرکات جنین:</strong> تعداد حرکات و مدت هر نوبت. اگر الگو تغییر کرد با مراقب سلامت خود تماس بگیرید.</li>
       </ul>
-      <p class="text-xs text-slate-500">ℹ️ چون این بخش‌ها جزو همدل‌اند، در گزارش PDF همدل هم می‌آیند.</p>
+      <p class="inline-flex items-center gap-1.5 text-xs text-slate-500"><AppIcon name="info" size="sm" class="shrink-0" aria-hidden="true" /> چون این بخش‌ها جزو همدل‌اند، در گزارش PDF همدل هم می‌آیند.</p>
     </GuideSection>
 
     <!-- SECTION 6 -->
-    <GuideSection v-show="isVisible('hamyar', 'همیار مراحل زندگی ازدواج بارداری مادری پدری فرزند دوم لانه خالی ارتباط زوجین چک لیست کوییز جستجو پیشرفت نشانک خوانده مسیر من')" title="۶. همیار: راهنماهای علمی مراحل زندگی" icon="🌱">
+    <GuideSection v-show="isVisible('hamyar', 'همیار مراحل زندگی ازدواج بارداری مادری پدری فرزند دوم لانه خالی ارتباط زوجین چک لیست کوییز جستجو پیشرفت نشانک خوانده مسیر من')" title="۶. همیار: راهنماهای علمی مراحل زندگی" icon="sprout">
       <p>همیار شامل <strong>۸ راهنما و ۷۳ مرحله</strong> است، آزاد و بدون رمز. صفحه‌ی همیار دو تب دارد: «مراحل زندگی» و «ارتباط زوجین».</p>
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 text-xs mt-2">
-        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="font-bold text-amber-700 dark:text-amber-300">💍 آشنایی پیش از ازدواج:</span> معیارها، شناخت عاطفی و خط قرمزها (۸ مرحله).</div>
-        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="font-bold text-emerald-700 dark:text-emerald-300">🏡 اوایل ازدواج:</span> زندگی مشترک، مالی، تقسیم وظایف و حل تعارض (۹ مرحله).</div>
-        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="font-bold text-rose-700 dark:text-rose-300">🌸 مادر شدن:</span> از تصمیم تا ماه‌های اول (۱۰ مرحله).</div>
-        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="font-bold text-teal-700 dark:text-teal-300">🌱 پدر شدن:</span> از تصمیم تا بزرگسالی فرزند (۱۱ مرحله).</div>
-        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="font-bold text-sky-700 dark:text-sky-300">👶 فرزند دوم:</span> فاصله‌گذاری، سلامت مادر و آماده‌سازی فرزند اول (۶ مرحله).</div>
-        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="font-bold text-purple-700 dark:text-purple-300">🕊️ لانه‌ی خالی (مادر و پدر):</span> بازتعریف هویت و رابطه بعد از رفتن فرزندان (هر کدام ۸ مرحله).</div>
-        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 sm:col-span-2"><span class="font-bold text-pink-700 dark:text-pink-300">💑 ارتباط زوجین:</span> شناخت تفاوت‌ها، گفت‌وگوی مؤثر و تعامل عاطفی (۱۳ مرحله، در تب جدا).</div>
+        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-300"><AppIcon name="ring" size="xs" aria-hidden="true" /> آشنایی پیش از ازدواج:</span> معیارها، شناخت عاطفی و خط قرمزها (۸ مرحله).</div>
+        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-300"><AppIcon name="home" size="xs" aria-hidden="true" /> اوایل ازدواج:</span> زندگی مشترک، مالی، تقسیم وظایف و حل تعارض (۹ مرحله).</div>
+        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="inline-flex items-center gap-1 font-bold text-rose-700 dark:text-rose-300"><AppIcon name="flower" size="xs" aria-hidden="true" /> مادر شدن:</span> از تصمیم تا ماه‌های اول (۱۰ مرحله).</div>
+        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="inline-flex items-center gap-1 font-bold text-teal-700 dark:text-teal-300"><AppIcon name="sprout" size="xs" aria-hidden="true" /> پدر شدن:</span> از تصمیم تا بزرگسالی فرزند (۱۱ مرحله).</div>
+        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="inline-flex items-center gap-1 font-bold text-sky-700 dark:text-sky-300"><AppIcon name="baby" size="xs" aria-hidden="true" /> فرزند دوم:</span> فاصله‌گذاری، سلامت مادر و آماده‌سازی فرزند اول (۶ مرحله).</div>
+        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60"><span class="inline-flex items-center gap-1 font-bold text-purple-700 dark:text-purple-300"><AppIcon name="bird" size="xs" aria-hidden="true" /> لانه‌ی خالی (مادر و پدر):</span> بازتعریف هویت و رابطه بعد از رفتن فرزندان (هر کدام ۸ مرحله).</div>
+        <div class="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/60 sm:col-span-2"><span class="inline-flex items-center gap-1 font-bold text-pink-700 dark:text-pink-300"><AppIcon name="couple" size="xs" aria-hidden="true" /> ارتباط زوجین:</span> شناخت تفاوت‌ها، گفت‌وگوی مؤثر و تعامل عاطفی (۱۳ مرحله، در تب جدا).</div>
       </div>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>جستجوی سراسری</strong> با فیلتر نوع محتوا (چک‌لیست، باور غلط، پرچم قرمز...).</li>
@@ -212,7 +213,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     </GuideSection>
 
     <!-- SECTION 7 -->
-    <GuideSection v-show="isVisible('hamdel', 'همدل دفترچه شناخت علایق تاریخ مهم مناسبت یادآور تماس هدیه اشاره قول مهلت برنامه هفتگی یابنده ایده هدیه بودجه چالش خاطرات عکس ملاقات آمار pdf جستجو')" title="۷. همدل: دفترچه‌ی شناخت و همراهی با شریک" icon="💞">
+    <GuideSection v-show="isVisible('hamdel', 'همدل دفترچه شناخت علایق تاریخ مهم مناسبت یادآور تماس هدیه اشاره قول مهلت برنامه هفتگی یابنده ایده هدیه بودجه چالش خاطرات عکس ملاقات آمار pdf جستجو')" title="۷. همدل: دفترچه‌ی شناخت و همراهی با شریک" icon="heart">
       <p>همدل دفترچه‌ی شخصی شماست تا چیزهایی را که درباره‌ی همسر یا شریکتان می‌دانید یادداشت کنید و در زمان درست به کار ببرید. داده‌ها برای هر فرد جداست و با قفل برنامه رمزنگاری می‌شوند. بخش‌ها در شش گروه‌اند:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>شناخت او:</strong> علایق، چیزهایی که دوست ندارد، نکات و اندازه‌ها، غذاها و رستوران‌ها، خانواده و دوستان.</li>
@@ -237,7 +238,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     </GuideSection>
 
     <!-- SECTION 8 -->
-    <GuideSection v-show="isVisible('games', 'هم‌راز بازی ها پوزیشن مار و پله تاس جرئت حقیقت دو سوالی کارت های گفت و گو خراشیدنی چالش روزانه هفتگی امتیاز مناسبتی رمز')" title="۸. هم‌راز: بازی‌ها و چالش‌های دونفره" icon="🎲">
+    <GuideSection v-show="isVisible('games', 'هم‌راز بازی ها پوزیشن مار و پله تاس جرئت حقیقت دو سوالی کارت های گفت و گو خراشیدنی چالش روزانه هفتگی امتیاز مناسبتی رمز')" title="۸. هم‌راز: بازی‌ها و چالش‌های دونفره" icon="dice">
       <p>این بازی‌ها بدون رمز در دسترس‌اند:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>پیشنهاد و چالش‌های روزانه و هفتگی:</strong> برنامه‌ی هفتگی از شنبه با یک چالش برای هر روز؛ تعویض چالش، ثبت روز آف، ثبت نتیجه (انجام شد / رد شد / آف) با یادداشت، چالش دلخواه، فیلتر زمانی و مرور هفته‌های قبل. <strong>روزهای پیاپی و امتیاز</strong> (۱۰ امتیاز برای هر چالش انجام‌شده به‌علاوه‌ی امتیاز رکورد) در خانه دیده می‌شود؛ روز آف زنجیره را نمی‌شکند.</li>
@@ -249,11 +250,11 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
         <li><strong>کارت‌های خراشیدنی:</strong> ورقی از ایده‌های قرار و ماجراجویی؛ با انگشت بخراشید، انجام دهید و علامت بزنید.</li>
       </ul>
       <p class="pt-2"><strong>بخش‌های قفل‌دار:</strong> «مار و پله‌ی زناشویی» و «کاتالوگ پوزیشن‌ها» (رمزگذاری‌شده، با جستجو، فیلتر، انتخاب تصادفی و تایمر) فقط بعد از وارد کردن «رمز بخش هم‌راز» در تنظیمات ← امنیت و قفل نمایش داده می‌شوند. «پاک کردن رمز» دوباره مخفی‌شان می‌کند.</p>
-      <p class="text-xs text-slate-500">💡 رمز هم‌راز با «قفل برنامه» فرق دارد؛ اولی فقط نمایش بخش‌های قفل‌دار را کنترل می‌کند و دومی داده‌های همدل (و سلامت) را رمزنگاری می‌کند.</p>
+      <p class="inline-flex items-center gap-1.5 text-xs text-slate-500"><AppIcon name="lightbulb" size="sm" class="shrink-0 text-amber-500 dark:text-amber-300" aria-hidden="true" /> رمز هم‌راز با «قفل برنامه» فرق دارد؛ اولی فقط نمایش بخش‌های قفل‌دار را کنترل می‌کند و دومی داده‌های همدل (و سلامت) را رمزنگاری می‌کند.</p>
     </GuideSection>
 
     <!-- SECTION 9 -->
-    <GuideSection v-show="isVisible('security', 'قفل برنامه رمزنگاری aes رمز عبور قفل خودکار اثرانگشت passkey رمزنگاری مجدد حریم خصوصی')" title="۹. قفل و حریم خصوصی" icon="🔒">
+    <GuideSection v-show="isVisible('security', 'قفل برنامه رمزنگاری aes رمز عبور قفل خودکار اثرانگشت passkey رمزنگاری مجدد حریم خصوصی')" title="۹. قفل و حریم خصوصی" icon="lock">
       <p>در تنظیمات ← «امنیت و قفل» می‌توانید قفل برنامه را با یک رمز فعال کنید. با فعال بودن قفل، یادداشت‌ها و عکس‌های همدل (از جمله دفترچه‌ی سلامت) با <strong>AES-256-GCM</strong> رمزنگاری می‌شوند و بدون رمز خوانده نمی‌شوند.</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>قفل خودکار:</strong> هنگام خروج از برنامه، یا بعد از ۱، ۵، ۱۵ یا ۳۰ دقیقه دوری (پیش‌فرض ۵ دقیقه) و دکمه‌ی «همین حالا قفل کن».</li>
@@ -264,7 +265,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     </GuideSection>
 
     <!-- SECTION 10 -->
-    <GuideSection v-show="isVisible('security', 'پشتیبان بکاپ خروجی json بازیابی pdf گزارش google drive گوگل درایو ابری همگام سازی رمزنگاری تضاد بازگردانی')" title="۱۰. داده‌ها و پشتیبان‌گیری" icon="☁️">
+    <GuideSection v-show="isVisible('security', 'پشتیبان بکاپ خروجی json بازیابی pdf گزارش google drive گوگل درایو ابری همگام سازی رمزنگاری تضاد بازگردانی')" title="۱۰. داده‌ها و پشتیبان‌گیری" icon="cloud">
       <p>در تنظیمات ← «داده و پشتیبان» دو راه نگهداری از اطلاعات دارید:</p>
       <p class="pt-1"><strong>الف) مدیریت داده‌ها (دستی):</strong></p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
@@ -281,11 +282,11 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
         <li>پیش از هر بازیابی ابری یک نسخه‌ی محلی گرفته می‌شود و می‌توانید «بازگردانی» کنید.</li>
         <li>در صورت خطای همگام‌سازی (فقط وقتی آنلاین هستید) نوار هشدار پایین صفحه می‌آید که قابل خاموش کردن است.</li>
       </ul>
-      <p class="text-xs text-slate-500">💡 همه‌ی داده‌های جدید (برچسب علائم، خواب، دما و بخش‌های سلامت) در بکاپ‌ها هستند. فقط تیک دوزهای دارو و تنظیمات نمایش (منو و ویجت‌ها) روی همین دستگاه می‌مانند.</p>
+      <p class="inline-flex items-center gap-1.5 text-xs text-slate-500"><AppIcon name="lightbulb" size="sm" class="shrink-0 text-amber-500 dark:text-amber-300" aria-hidden="true" /> همه‌ی داده‌های جدید (برچسب علائم، خواب، دما و بخش‌های سلامت) در بکاپ‌ها هستند. فقط تیک دوزهای دارو و تنظیمات نمایش (منو و ویجت‌ها) روی همین دستگاه می‌مانند.</p>
     </GuideSection>
 
     <!-- SECTION 11 -->
-    <GuideSection v-show="isVisible('security', 'یادآور تلگرام ربات بات ساعت ۶ صبح پریود تاریخ تماس')" title="۱۱. یادآور در تلگرام" icon="🔔">
+    <GuideSection v-show="isVisible('security', 'یادآور تلگرام ربات بات ساعت ۶ صبح پریود تاریخ تماس')" title="۱۱. یادآور در تلگرام" icon="bell">
       <p>در تنظیمات ← «یادآور» می‌توانید یادآور تلگرام را فعال کنید. یادآورها <strong>ساعت ۶ صبح</strong> ارسال می‌شوند:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li>پریود: یک روز قبل از شروع، روز شروع و روز پایان.</li>
@@ -295,7 +296,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     </GuideSection>
 
     <!-- SECTION 12 -->
-    <GuideSection v-show="isVisible('settings', 'تنظیمات تب نام نمایشی تم تیره روشن نمایش بخش ها مخفی منو ویجت خروج پاک کردن کامل اطلاعات درباره')" title="۱۲. نقشه‌ی تنظیمات" icon="⚙️">
+    <GuideSection v-show="isVisible('settings', 'تنظیمات تب نام نمایشی تم تیره روشن نمایش بخش ها مخفی منو ویجت خروج پاک کردن کامل اطلاعات درباره')" title="۱۲. نقشه‌ی تنظیمات" icon="settings">
       <p>تنظیمات پنج تب دارد که از بالای صفحه انتخاب می‌شوند:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm">
         <li><strong>عمومی:</strong> نام نمایشی (فقط برای پیام‌های داخلی)، تم روشن/تیره و <strong>نمایش بخش‌ها</strong>: همدل، همیار و هم‌راز را از منو، و هر ویجت صفحه‌ی خانه را (یادآورها، دسترسی سریع، همراه، چالش، همدل، هم‌راز، دو کارت همیار) مخفی کنید. داده‌ها پاک نمی‌شوند و «بازنشانی» همه را برمی‌گرداند.</li>
@@ -307,7 +308,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     </GuideSection>
 
     <!-- SECTION 13 -->
-    <GuideSection v-show="isVisible('settings', 'تازه ها به روزرسانی آپدیت نسخه جدید تغییرات چه چیزی جدید است whats new')" title="۱۳. به‌روزرسانی و تازه‌های برنامه" icon="✨">
+    <GuideSection v-show="isVisible('settings', 'تازه ها به روزرسانی آپدیت نسخه جدید تغییرات چه چیزی جدید است whats new')" title="۱۳. به‌روزرسانی و تازه‌های برنامه" icon="sparkles">
       <p>
         وقتی نسخه‌ی جدیدی منتشر شود، پیامی پایین صفحه می‌آید: «نسخه جدید آماده است». با «رفتن به نسخه جدید» برنامه بارگذاری مجدد می‌شود (و با «بعداً» همان نسخه‌ی فعلی ادامه می‌دهد؛ برنامه هر ساعت خودش وجود نسخه‌ی جدید را بررسی می‌کند).
       </p>
@@ -318,7 +319,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
         <div v-for="release in RELEASES" :key="release.id" class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
           <p class="mb-1.5 text-xs font-bold text-teal-700 dark:text-teal-300">{{ release.title }}</p>
           <ul class="space-y-1 text-xs sm:text-sm">
-            <li v-for="item in release.highlights" :key="item.title"><span aria-hidden="true">{{ item.icon }}</span> <strong>{{ item.title }}:</strong> {{ item.text }}</li>
+            <li v-for="item in release.highlights" :key="item.title"><AppIcon :name="item.icon" size="xs" class="-my-0.5 inline-block align-middle" aria-hidden="true" /> <strong>{{ item.title }}:</strong> {{ item.text }}</li>
           </ul>
         </div>
       </div>
@@ -328,7 +329,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     <GuideSection
       v-show="isVisible('health', 'چرخه قاعدگی فازها لوتئال فولیکولار تخمک گذاری طبیعی')"
       title="۱۴. چرخه قاعدگی طبیعی چیست"
-      icon="🦩"
+      icon="bird"
     >
       <p>چرخه قاعدگی از روز اول یک پریود تا روز اول پریود بعدی محاسبه می‌شود و شامل ۴ فاز است:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm mt-2">
@@ -358,14 +359,14 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     <GuideSection
       v-show="isVisible('health', 'هشدار پزشک اورژانس خونریزی شدید درد خطر لخته')"
       title="۱۵. چه زمانی باید نگران بود (برای خانم‌ها)"
-      icon="⚠️"
+      icon="warning"
     >
       <p>موارد زیر «غیرعادی» تلقی می‌شوند و بهتر است برای بررسی به پزشک زنان مراجعه کنید:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm mt-2">
         <li v-for="sign in dangerSigns" :key="sign">{{ sign }}</li>
       </ul>
 
-      <p class="mt-4 font-bold text-rose-600 dark:text-rose-400">🚨 این موارد نیاز به مراجعه فوری و اورژانسی دارند:</p>
+      <p class="mt-4 inline-flex items-center gap-1.5 font-bold text-rose-600 dark:text-rose-400"><AppIcon name="siren" size="sm" class="shrink-0" aria-hidden="true" /> این موارد نیاز به مراجعه فوری و اورژانسی دارند:</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm text-rose-600 dark:text-rose-300">
         <li v-for="sign in emergencySigns" :key="sign">{{ sign }}</li>
       </ul>
@@ -375,7 +376,7 @@ function isVisible(sectionCategory: string, textContent: string): boolean {
     <GuideSection
       v-show="isVisible('health', 'راهنما برای شریک مرد همراهی صبوری همسر pms')"
       title="۱۶. راهنما برای شریک (مرد)"
-      icon="🤝"
+      icon="handshake"
     >
       <p>درک این نکته که نوسانات خلقی و جسمی در فازهای قاعدگی و لوتئال ریشه زیستی و هورمونی دارند، نه انتخاب شخصی، اولین قدم است.</p>
       <ul class="list-inside list-disc space-y-1 text-xs sm:text-sm mt-2">

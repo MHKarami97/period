@@ -13,6 +13,7 @@ import HomeSuggestionList from "@presentation/components/home/HomeSuggestionList
 import HomeTipCard from "@presentation/components/home/HomeTipCard.vue";
 import HomeTodayReminders from "@presentation/components/home/HomeTodayReminders.vue";
 import ProfileSwitcher from "@presentation/components/shared/ProfileSwitcher.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const appModeStore = useAppModeStore();
 const preferences = useDisplayPreferencesStore();
@@ -88,7 +89,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         class="md:col-span-2"
         title="همراه"
         :subtitle="appModeStore.isPartnerMode ? 'پیش‌بینی‌ها و راهنمای امروز برای حمایت' : 'پیش‌بینی‌ها و راهنمای امروز برای خودت'"
-        icon="🩸"
+        icon="drop"
         tone="rose"
         :to="{ name: 'companion', query: { tab: 'stats' } }"
         cta-label="آمار و تحلیل کامل"
@@ -96,7 +97,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <dl class="grid grid-cols-2 gap-2 self-start">
             <div v-for="fact in cycleFacts" :key="fact.label" class="flex flex-col gap-0.5 rounded-2xl bg-slate-50 p-3 ring-1 ring-slate-200/70 dark:bg-slate-800/60 dark:ring-slate-700/60" :class="fact.label === 'بازه باروری' ? 'col-span-2' : ''">
-              <dt class="text-[11px] font-bold text-slate-500 dark:text-slate-400"><span aria-hidden="true">{{ fact.icon }}</span> {{ fact.label }}</dt>
+              <dt class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 dark:text-slate-400"><AppIcon :name="fact.icon" size="xs" class="text-rose-500 dark:text-rose-300" aria-hidden="true" /> {{ fact.label }}</dt>
               <dd class="text-sm font-bold text-slate-900 dark:text-slate-100">{{ fact.value }}</dd>
             </div>
             <p v-if="symptomLine" class="col-span-2 text-xs text-slate-500 dark:text-slate-400">{{ symptomLine }}</p>
@@ -108,10 +109,10 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         </div>
         <ul v-if="insights.length > 0 || statsAlert" class="flex flex-col gap-1.5">
           <li v-for="insight in insights" :key="insight.id" class="flex items-start gap-2 rounded-xl bg-violet-50 px-3 py-2 text-xs leading-5 text-violet-900 ring-1 ring-violet-200/70 dark:bg-violet-500/10 dark:text-violet-100 dark:ring-violet-500/25">
-            <span aria-hidden="true">{{ insight.icon }}</span>{{ insight.text }}
+            <AppIcon :name="insight.icon" size="sm" class="mt-0.5 shrink-0 text-violet-600 dark:text-violet-300" aria-hidden="true" /><span>{{ insight.text }}</span>
           </li>
           <li v-if="statsAlert" class="flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 ring-1 ring-amber-200/80 dark:bg-amber-500/10 dark:text-amber-100 dark:ring-amber-500/25">
-            <span aria-hidden="true">⚠️</span>{{ statsAlert.text }}
+            <AppIcon name="warning" size="sm" class="mt-0.5 shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" /><span>{{ statsAlert.text }}</span>
           </li>
         </ul>
       </HomeSectionCard>
@@ -121,7 +122,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         class="md:col-span-2"
         title="چالش امروز"
         subtitle="چالش‌های روزانه و هفتگی دونفره"
-        icon="🎯"
+        icon="target"
         tone="amber"
         :to="{ name: 'game-daily-challenges' }"
         :cta-label="challenge.kind === 'no-plan' ? 'ساخت برنامه‌ی هفته' : 'رفتن به چالش‌ها'"
@@ -129,44 +130,45 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         :progress-label="weekLabel"
       >
         <div v-if="score.completedTotal > 0" class="flex flex-wrap gap-2 text-xs">
-          <span class="rounded-full bg-orange-100 px-2.5 py-1 font-bold text-orange-800 dark:bg-orange-500/20 dark:text-orange-300">🔥 {{ formatNumber(score.streak) }} روز پیاپی</span>
-          <span class="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">⭐ {{ formatNumber(score.points) }} امتیاز</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-1 font-bold text-orange-800 dark:bg-orange-500/20 dark:text-orange-300"><AppIcon name="flame" size="xs" aria-hidden="true" /> {{ formatNumber(score.streak) }} روز پیاپی</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"><AppIcon name="star" size="xs" class="text-amber-500 dark:text-amber-300" aria-hidden="true" /> {{ formatNumber(score.points) }} امتیاز</span>
           <span class="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">رکورد {{ formatNumber(score.bestStreak) }} روز</span>
         </div>
         <p v-if="challenge.kind === 'no-plan'" class="text-sm leading-6 text-slate-600 dark:text-slate-300">برنامه‌ی این هفته هنوز ساخته نشده است. با یک لمس برای هر روز یک چالش دونفره بگیرید.</p>
         <p v-else-if="challenge.kind === 'no-today'" class="text-sm leading-6 text-slate-600 dark:text-slate-300">برای امروز چالشی در برنامه نیست.</p>
-        <p v-else-if="challenge.kind === 'off'" class="text-sm leading-6 text-slate-600 dark:text-slate-300">🏖 امروز روز آف است: {{ challenge.reason }}</p>
+        <p v-else-if="challenge.kind === 'off'" class="inline-flex items-center gap-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300"><AppIcon name="beach" size="sm" class="text-amber-500 dark:text-amber-300" aria-hidden="true" /> امروز روز آف است: {{ challenge.reason }}</p>
         <template v-else>
           <div class="rounded-2xl bg-amber-50 p-3.5 ring-1 ring-amber-200/70 dark:bg-amber-500/10 dark:ring-amber-500/20">
-            <p v-if="challenge.kind === 'pending'" class="mb-1 text-xs font-bold text-amber-700 dark:text-amber-300">⏰ امروز یادتان نرود انجام بدهید</p>
-            <p v-else-if="challenge.kind === 'completed'" class="mb-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">✅ انجام شد؛ دستتان درد نکند</p>
+            <p v-if="challenge.kind === 'pending'" class="mb-1 inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-300"><AppIcon name="alarm" size="xs" aria-hidden="true" /> امروز یادتان نرود انجام بدهید</p>
+            <p v-else-if="challenge.kind === 'completed'" class="mb-1 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-300"><AppIcon name="check" size="xs" aria-hidden="true" /> انجام شد؛ دستتان درد نکند</p>
             <p v-else class="mb-1 text-xs font-bold text-slate-500 dark:text-slate-400">این چالش رد شد</p>
             <p class="text-sm font-bold leading-6 text-slate-900 dark:text-slate-100">{{ challenge.title }}</p>
             <p v-if="challenge.description" class="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">{{ challenge.description }}</p>
           </div>
-          <button v-if="challenge.kind === 'pending'" type="button" class="self-start rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-600 active:scale-95" @click="markChallengeDone">
-            انجامش دادیم ✓
+          <button v-if="challenge.kind === 'pending'" type="button" class="inline-flex items-center gap-1.5 self-start rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-600 active:scale-95" @click="markChallengeDone">
+            <AppIcon name="check" size="xs" aria-hidden="true" /> انجامش دادیم
           </button>
         </template>
         <ol v-if="weekDots.length > 0" class="flex items-center justify-between gap-1" aria-label="وضعیت چالش‌های هفته">
           <li v-for="dot in weekDots" :key="dot.date" class="flex flex-1 flex-col items-center gap-1">
             <span class="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold" :class="[DOT_CLASSES[dot.status] ?? DOT_CLASSES.pending, dot.isToday ? 'ring-2 ring-amber-500' : '']">
-              {{ dot.status === "completed" ? "✓" : dot.status === "off" ? "☾" : dot.status === "skipped" ? "×" : "·" }}
+              <AppIcon :name="dot.status === 'completed' ? 'check' : dot.status === 'off' ? 'moon' : dot.status === 'skipped' ? 'x' : 'dot'" size="xs" aria-hidden="true" />
             </span>
             <span class="text-[10px] text-slate-500 dark:text-slate-400">{{ dot.label }}</span>
           </li>
         </ol>
         <div class="flex flex-col gap-1.5 rounded-2xl bg-violet-50 p-3 ring-1 ring-violet-200/70 dark:bg-violet-500/10 dark:ring-violet-500/25">
-          <p class="text-[11px] font-bold text-violet-700 dark:text-violet-300">✨ چالش مناسبتی: {{ seasonal.occasion }}</p>
+          <p class="inline-flex items-center gap-1 text-[11px] font-bold text-violet-700 dark:text-violet-300"><AppIcon name="sparkles" size="xs" aria-hidden="true" /> چالش مناسبتی: {{ seasonal.occasion }}</p>
           <p class="text-sm font-bold text-slate-900 dark:text-slate-100">{{ seasonal.title }}</p>
           <p class="text-xs leading-5 text-slate-600 dark:text-slate-300">{{ seasonal.description }}</p>
-          <button type="button" class="self-start rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-violet-700 active:scale-95 disabled:opacity-60" :disabled="seasonalAdded" @click="addSeasonalChallenge">
-            {{ seasonalAdded ? "به فهرست چالش‌ها اضافه شد ✓" : "افزودن به فهرست چالش‌ها" }}
+          <button type="button" class="inline-flex items-center gap-1.5 self-start rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-violet-700 active:scale-95 disabled:opacity-60" :disabled="seasonalAdded" @click="addSeasonalChallenge">
+            <AppIcon v-if="seasonalAdded" name="check" size="xs" aria-hidden="true" />
+            {{ seasonalAdded ? "به فهرست چالش‌ها اضافه شد" : "افزودن به فهرست چالش‌ها" }}
           </button>
         </div>
       </HomeSectionCard>
 
-      <HomeSectionCard v-if="preferences.isWidgetVisible('hamdel')" title="همدل" subtitle="دفترچه‌ی شناخت او" icon="💞" tone="rose" :to="{ name: 'hamdel' }" cta-label="رفتن به همدل">
+      <HomeSectionCard v-if="preferences.isWidgetVisible('hamdel')" title="همدل" subtitle="دفترچه‌ی شناخت او" icon="heart" tone="rose" :to="{ name: 'hamdel' }" cta-label="رفتن به همدل">
         <div class="flex flex-wrap gap-2 text-xs">
           <span class="rounded-full bg-slate-100 px-2.5 py-1 font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">{{ formatNumber(hamdelStats.totalEntries) }} یادداشت</span>
           <span v-if="hamdelStats.openPromises > 0" class="rounded-full bg-amber-100 px-2.5 py-1 font-medium text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">{{ formatNumber(hamdelStats.openPromises) }} قول باز</span>
@@ -176,7 +178,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
 
         <ul v-if="upcomingOccasions.length > 0" class="flex flex-col gap-1.5">
           <li v-for="occasion in upcomingOccasions" :key="occasion.id" class="flex items-center justify-between gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs ring-1 ring-rose-200/70 dark:bg-rose-500/10 dark:ring-rose-500/25">
-            <span class="truncate font-bold text-rose-900 dark:text-rose-100">📅 {{ occasion.title }}</span>
+            <span class="inline-flex min-w-0 items-center gap-1.5 truncate font-bold text-rose-900 dark:text-rose-100"><AppIcon name="calendar" size="xs" class="shrink-0" aria-hidden="true" /> <span class="truncate">{{ occasion.title }}</span></span>
             <span class="shrink-0 text-rose-700 dark:text-rose-300">{{ occasion.label }}</span>
           </li>
         </ul>
@@ -184,12 +186,12 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         <p class="text-xs font-bold text-slate-500 dark:text-slate-400">امروز با این کار خوشحالش کن</p>
         <HomeSuggestionList :suggestions="partnerSuggestions" />
         <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-          <RouterLink :to="{ name: 'hamdel-weekly-plan' }" class="rounded-full bg-rose-50 px-2.5 py-1 text-rose-800 ring-1 ring-rose-200/70 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-200 dark:ring-rose-500/25">🗓 برنامه‌ی هفتگی</RouterLink>
-          <RouterLink :to="{ name: 'hamdel-gift-finder' }" class="rounded-full bg-rose-50 px-2.5 py-1 text-rose-800 ring-1 ring-rose-200/70 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-200 dark:ring-rose-500/25">🎁 ایده‌ی هدیه</RouterLink>
+          <RouterLink :to="{ name: 'hamdel-weekly-plan' }" class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-rose-800 ring-1 ring-rose-200/70 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="plan" size="xs" aria-hidden="true" /> برنامه‌ی هفتگی</RouterLink>
+          <RouterLink :to="{ name: 'hamdel-gift-finder' }" class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-rose-800 ring-1 ring-rose-200/70 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-200 dark:ring-rose-500/25"><AppIcon name="gift" size="xs" aria-hidden="true" /> ایده‌ی هدیه</RouterLink>
         </div>
       </HomeSectionCard>
 
-      <HomeSectionCard v-if="preferences.isWidgetVisible('play')" title="همراز" subtitle="بازی و گفت‌وگوی دونفره" icon="🎲" tone="violet" :to="{ name: 'games' }" cta-label="رفتن به همراز">
+      <HomeSectionCard v-if="preferences.isWidgetVisible('play')" title="همراز" subtitle="بازی و گفت‌وگوی دونفره" icon="dice" tone="violet" :to="{ name: 'games' }" cta-label="رفتن به همراز">
         <p class="text-xs font-bold text-slate-500 dark:text-slate-400">پیشنهاد امروز برای شما دو نفر</p>
         <HomeSuggestionList :suggestions="playSuggestions" />
         <div v-if="visibleGames.length > 0" class="flex flex-wrap gap-1.5">
@@ -199,7 +201,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
             :to="{ name: game.routeName }"
             class="inline-flex max-w-full items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-800 ring-1 ring-violet-200/70 transition hover:bg-violet-100 active:scale-95 dark:bg-violet-500/10 dark:text-violet-200 dark:ring-violet-500/25"
           >
-            <span aria-hidden="true">{{ game.icon }}</span>
+            <AppIcon :name="game.icon" size="xs" aria-hidden="true" />
             <span class="max-w-[160px] truncate">{{ game.title }}</span>
           </RouterLink>
         </div>
@@ -209,7 +211,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         v-if="preferences.isWidgetVisible('hamyarLife')"
         title="همیار · مراحل زندگی"
         subtitle="راهنماهای علمی هر مرحله"
-        icon="🌱"
+        icon="sprout"
         tone="teal"
         :to="{ name: 'hamyar' }"
         cta-label="رفتن به همیار"
@@ -221,20 +223,20 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
           :to="{ name: 'hamyar-guide', params: { guideId: lifeStagesSummary.recommended.id } }"
           class="flex items-center gap-3 rounded-2xl bg-teal-50 p-3 ring-1 ring-teal-200/70 transition hover:bg-teal-100/70 active:scale-[0.99] dark:bg-teal-500/10 dark:ring-teal-500/20"
         >
-          <span class="text-2xl" aria-hidden="true">{{ lifeStagesSummary.recommended.icon }}</span>
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/70 text-teal-600 dark:bg-teal-500/20 dark:text-teal-200" aria-hidden="true"><AppIcon :name="lifeStagesSummary.recommended.icon" size="lg" /></span>
           <span class="flex min-w-0 flex-col">
             <span class="text-[11px] font-bold text-teal-700 dark:text-teal-300">{{ lifeStagesSummary.recommendation === "continue" ? "ادامه بده" : "پیشنهاد خواندن" }}</span>
             <span class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ lifeStagesSummary.recommended.title }}</span>
           </span>
         </RouterLink>
-        <p v-else-if="lifeStagesSummary.totalItems > 0" class="text-sm text-emerald-700 dark:text-emerald-300">همه‌ی راهنماها را کامل کرده‌اید 🎉</p>
+        <p v-else-if="lifeStagesSummary.totalItems > 0" class="inline-flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-300"><AppIcon name="party" size="sm" aria-hidden="true" /> همه‌ی راهنماها را کامل کرده‌اید</p>
 
         <HomeTipCard :tip="visibleLifeTip" />
 
         <ul v-if="bookmarks.length > 0" class="flex flex-col gap-1">
           <li v-for="bookmark in bookmarks" :key="bookmark.key">
             <RouterLink :to="{ name: 'hamyar-guide', params: { guideId: bookmark.guideId }, query: { stage: bookmark.stageId } }" class="flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 ring-1 ring-amber-200/70 dark:bg-amber-500/10 dark:text-amber-100 dark:ring-amber-500/25">
-              <span aria-hidden="true">🔖</span>
+              <AppIcon name="bookmark" size="sm" class="shrink-0" aria-hidden="true" />
               <span class="min-w-0 flex-1 truncate font-bold">{{ bookmark.title }}</span>
               <span class="shrink-0 opacity-70">{{ bookmark.guideTitle }}</span>
             </RouterLink>
@@ -242,11 +244,11 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         </ul>
 
         <details class="rounded-2xl bg-slate-50 p-3 text-xs ring-1 ring-slate-200/70 dark:bg-slate-800/60 dark:ring-slate-700/60">
-          <summary class="cursor-pointer font-bold text-slate-700 dark:text-slate-200">🧭 مسیر من (راهنماهایی که دنبال می‌کنم)</summary>
+          <summary class="inline-flex cursor-pointer items-center gap-1.5 font-bold text-slate-700 dark:text-slate-200"><AppIcon name="compass" size="sm" class="text-teal-600 dark:text-teal-400" aria-hidden="true" /> مسیر من (راهنماهایی که دنبال می‌کنم)</summary>
           <div class="mt-2 flex flex-col gap-1.5">
             <label v-for="guide in lifeGuides" :key="guide.id" class="flex cursor-pointer items-center gap-2 text-slate-700 dark:text-slate-200">
               <input type="checkbox" class="h-4 w-4 accent-teal-500" :checked="isInMyPath(guide.id)" @change="togglePathGuide(guide.id)" />
-              <span aria-hidden="true">{{ guide.icon }}</span>{{ guide.title }}
+              <AppIcon :name="guide.icon" size="sm" class="shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" /><span>{{ guide.title }}</span>
             </label>
             <p class="text-[11px] leading-5 text-slate-500 dark:text-slate-400">نکته‌ی روز فقط از راهنماهای انتخاب‌شده می‌آید؛ اگر چیزی انتخاب نکنید از همه‌ی راهنماها می‌آید.</p>
           </div>
@@ -257,7 +259,7 @@ const weekPercent = computed(() => (challengeWeek.value.total === 0 ? 0 : Math.r
         v-if="preferences.isWidgetVisible('hamyarCouple')"
         title="همیار · ارتباط زوجین"
         subtitle="مهارت‌های گفت‌وگو و صمیمیت"
-        icon="💑"
+        icon="couple"
         tone="sky"
         :to="{ name: 'hamyar', query: { tab: 'couple' } }"
         cta-label="ادامه‌ی راهنما"

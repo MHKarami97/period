@@ -4,6 +4,7 @@ import { useAccessStore } from "@application/stores/accessStore";
 import { usePositionsStore } from "@application/stores/positionsStore";
 import type { Position } from "@domain/positions/Position";
 import { useInfiniteScroll } from "@presentation/composables/useInfiniteScroll";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import PositionCard from "@presentation/components/positions/PositionCard.vue";
 import PositionDetailDialog from "@presentation/components/positions/PositionDetailDialog.vue";
 import GamePageHeader from "@presentation/components/games/GamePageHeader.vue";
@@ -113,20 +114,22 @@ onBeforeUnmount(() => {
             </button>
             <button
               type="button"
-              class="rounded-lg bg-rose-500/90 px-3 py-2 text-sm font-medium text-white transition hover:bg-rose-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-rose-500/90 px-3 py-2 text-sm font-medium text-white transition hover:bg-rose-500 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               :disabled="store.randomCandidates.length === 0"
               @click="openRandomPosition"
             >
-              🎲 پوزیشن تصادفی
+              <AppIcon name="dice" size="sm" />
+              <span>پوزیشن تصادفی</span>
             </button>
             <button
               type="button"
-              class="rounded-lg px-3 py-2 text-sm transition"
+              class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition"
               :class="isRandomSettingsOpen || store.randomExclusions.count > 0 || store.autoAdvance.enabled ? 'bg-rose-500/10 text-rose-600 ring-1 ring-rose-400 dark:bg-rose-500/20 dark:text-rose-300' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'"
               :aria-expanded="isRandomSettingsOpen"
               @click="isRandomSettingsOpen = !isRandomSettingsOpen"
             >
-              ⚙️ تنظیمات تصادفی
+              <AppIcon name="settings" size="sm" aria-hidden="true" />
+              <span>تنظیمات تصادفی</span>
             </button>
           </div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">

@@ -4,6 +4,7 @@ import { FACET_KEYS, FACET_LABELS_FA, toDisplayLabel } from "@domain/positions/f
 import type { Position } from "@domain/positions/Position";
 import { useCountdown } from "@presentation/composables/useCountdown";
 import PositionImage from "./PositionImage.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const props = defineProps<{
   position: Position | null;
@@ -80,10 +81,10 @@ onBeforeUnmount(() => {
           <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100" dir="auto">{{ position.title }}</h2>
           <button
             type="button"
-            class="rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+            class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
             @click="emit('close')"
           >
-            بستن ✕
+            بستن <AppIcon name="x" size="sm" aria-hidden="true" />
           </button>
         </header>
 
@@ -119,16 +120,17 @@ onBeforeUnmount(() => {
               />
             </div>
             <span class="w-12 text-center tabular-nums" dir="ltr">{{ isPaused ? "--:--" : countdownLabel }}</span>
-            <button type="button" class="rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" @click="togglePause">
-              {{ isPaused ? "▶ ادامه" : "⏸ توقف" }}
+            <button type="button" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800" @click="togglePause">
+              <AppIcon :name="isPaused ? 'play' : 'pause'" size="xs" aria-hidden="true" />
+              {{ isPaused ? "ادامه" : "توقف" }}
             </button>
           </div>
           <button
             type="button"
-            class="w-full rounded-xl bg-rose-500/90 px-4 py-2.5 text-sm font-medium text-white hover:bg-rose-500"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-500/90 px-4 py-2.5 text-sm font-medium text-white hover:bg-rose-500"
             @click="emit('random')"
           >
-            🎲 یک پوزیشن تصادفی دیگر
+            <AppIcon name="dice" size="sm" aria-hidden="true" /> یک پوزیشن تصادفی دیگر
           </button>
         </footer>
       </article>

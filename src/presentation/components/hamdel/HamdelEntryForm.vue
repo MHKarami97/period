@@ -6,6 +6,7 @@ import { buildDefaultValues } from "@domain/hamdel/hamdelDefaults";
 import { addCustomCategory } from "@domain/hamdel/customCategories";
 import JalaliDatePicker from "@presentation/components/shared/JalaliDatePicker.vue";
 import AppSelect from "@presentation/components/common/AppSelect.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import { useJalali } from "@presentation/composables/useJalali";
 
 const props = defineProps<{
@@ -163,7 +164,7 @@ function submit(): void {
             class="shrink-0 rounded-lg px-2 py-1.5 text-xs text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800"
             @click="cancelNewCategory(field)"
           >
-            ✕
+            <AppIcon name="x" size="xs" />
           </button>
         </div>
       </div>
@@ -187,7 +188,7 @@ function submit(): void {
           :aria-label="`حذف ${toJalaliLabel(dateOf(field))}`"
           @click="values[field.key] = ''"
         >
-          ✕
+          <AppIcon name="x" size="xs" />
         </button>
       </div>
     </component>

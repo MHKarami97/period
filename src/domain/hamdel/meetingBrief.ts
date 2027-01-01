@@ -11,10 +11,10 @@ export interface MeetingContext {
 }
 
 export const MEETING_CONTEXTS: readonly MeetingContext[] = [
-  { id: "party", label: "مهمانی", icon: "🎉" },
-  { id: "trip", label: "سفر", icon: "🧳" },
-  { id: "special", label: "قرار یا موقعیت خاص", icon: "🌹" },
-  { id: "family", label: "دیدار خانوادگی", icon: "🏡" },
+  { id: "party", label: "مهمانی", icon: "party" },
+  { id: "trip", label: "سفر", icon: "luggage" },
+  { id: "special", label: "قرار یا موقعیت خاص", icon: "rose" },
+  { id: "family", label: "دیدار خانوادگی", icon: "home" },
 ];
 
 export interface BriefGroup {
@@ -37,40 +37,40 @@ interface BriefRule {
   readonly limit?: number;
 }
 
-const DISLIKES: BriefRule = { section: "dislikes", title: "از این‌ها دوری کن", icon: "🚫" };
-const STRESS: BriefRule = { section: "stress", title: "چیزهایی که استرسش می‌دهد", icon: "⚡" };
-const CALMING: BriefRule = { section: "calming", title: "اگر ناراحت یا مضطرب شد", icon: "🕊" };
-const OPEN_PROMISES: BriefRule = { section: "promises", title: "قول‌های باز", icon: "🤝", skip: { field: "status", values: ["done", "cancelled"] } };
-const RECENT_SADNESS: BriefRule = { section: "sadness", title: "ناراحتی‌های ماه اخیر", icon: "😔", withinDays: 30, limit: 5 };
+const DISLIKES: BriefRule = { section: "dislikes", title: "از این‌ها دوری کن", icon: "ban" };
+const STRESS: BriefRule = { section: "stress", title: "چیزهایی که استرسش می‌دهد", icon: "bolt" };
+const CALMING: BriefRule = { section: "calming", title: "اگر ناراحت یا مضطرب شد", icon: "bird" };
+const OPEN_PROMISES: BriefRule = { section: "promises", title: "قول‌های باز", icon: "handshake", skip: { field: "status", values: ["done", "cancelled"] } };
+const RECENT_SADNESS: BriefRule = { section: "sadness", title: "ناراحتی‌های ماه اخیر", icon: "mood-sad", withinDays: 30, limit: 5 };
 
 const RULES: Readonly<Record<MeetingContextId, readonly BriefRule[]>> = {
   party: [
     DISLIKES,
     STRESS,
     CALMING,
-    { section: "interests", title: "سلیقه‌ی او (غذا و موسیقی)", icon: "🎯", only: { field: "category", values: ["food", "music"] } },
-    { section: "family", title: "درباره‌ی دوستان و آشنایان", icon: "👥", only: { field: "relation", values: ["friend", "colleague", "family"] } },
+    { section: "interests", title: "سلیقه‌ی او (غذا و موسیقی)", icon: "target", only: { field: "category", values: ["food", "music"] } },
+    { section: "family", title: "درباره‌ی دوستان و آشنایان", icon: "users", only: { field: "relation", values: ["friend", "colleague", "family"] } },
     RECENT_SADNESS,
   ],
   trip: [
     DISLIKES,
     STRESS,
     CALMING,
-    { section: "dreams", title: "آرزوهای سفر", icon: "🌠", only: { field: "type", values: ["travel"] }, skip: { field: "status", values: ["done"] } },
-    { section: "foods", title: "غذا و رستوران‌های مورد علاقه", icon: "🍽", limit: 8 },
-    { section: "measurements", title: "اندازه‌ها (برای خرید در مسیر)", icon: "📏" },
+    { section: "dreams", title: "آرزوهای سفر", icon: "star", only: { field: "type", values: ["travel"] }, skip: { field: "status", values: ["done"] } },
+    { section: "foods", title: "غذا و رستوران‌های مورد علاقه", icon: "dinner", limit: 8 },
+    { section: "measurements", title: "اندازه‌ها (برای خرید در مسیر)", icon: "ruler" },
     OPEN_PROMISES,
   ],
   special: [
-    { section: "interests", title: "گل، رنگ و سلیقه‌ی او", icon: "🌹", only: { field: "category", values: ["flower", "color", "food", "music", "movie"] } },
+    { section: "interests", title: "گل، رنگ و سلیقه‌ی او", icon: "rose", only: { field: "category", values: ["flower", "color", "food", "music", "movie"] } },
     DISLIKES,
-    { section: "hints", title: "چیزهایی که اشاره کرده", icon: "💡", skip: { field: "status", values: ["bought", "skipped"] } },
-    { section: "reactions", title: "قرارها و هدیه‌هایی که عاشقشان شد", icon: "😍", only: { field: "reaction", values: ["loved"] }, limit: 5 },
+    { section: "hints", title: "چیزهایی که اشاره کرده", icon: "lightbulb", skip: { field: "status", values: ["bought", "skipped"] } },
+    { section: "reactions", title: "قرارها و هدیه‌هایی که عاشقشان شد", icon: "heart", only: { field: "reaction", values: ["loved"] }, limit: 5 },
     CALMING,
     OPEN_PROMISES,
   ],
   family: [
-    { section: "family", title: "نکات درباره‌ی خانواده و دوستان", icon: "👨‍👩‍👧" },
+    { section: "family", title: "نکات درباره‌ی خانواده و دوستان", icon: "family" },
     DISLIKES,
     STRESS,
     CALMING,
@@ -119,7 +119,7 @@ export function buildMeetingBrief(context: MeetingContextId, entries: readonly H
   const groups: BriefGroup[] = [];
   const ownNotes = ordered.filter((entry) => entry.section === "occasionNotes" && entry.valueOf("context") === context);
   if (ownNotes.length > 0) {
-    groups.push({ key: "occasionNotes", title: "یادداشت‌های خودت برای این موقعیت", icon: "🧭", lines: ownNotes.map(describe) });
+    groups.push({ key: "occasionNotes", title: "یادداشت‌های خودت برای این موقعیت", icon: "compass", lines: ownNotes.map(describe) });
   }
 
   for (const rule of RULES[context]) {
@@ -135,6 +135,6 @@ export function buildMeetingBrief(context: MeetingContextId, entries: readonly H
 }
 
 export function briefToPlainText(contextLabel: string, groups: readonly BriefGroup[]): string {
-  const body = groups.map((group) => `${group.icon} ${group.title}\n${group.lines.map((line) => `- ${line}`).join("\n")}`);
+  const body = groups.map((group) => `${group.title}\n${group.lines.map((line) => `- ${line}`).join("\n")}`);
   return [`نکته‌های قبل از ${contextLabel}`, ...body].join("\n\n");
 }

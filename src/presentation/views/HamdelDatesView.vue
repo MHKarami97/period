@@ -12,6 +12,7 @@ import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { jalaliYearlyCalendar } from "@infrastructure/calendar/JalaliYearlyCalendar";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
 import HamdelEntryForm from "@presentation/components/hamdel/HamdelEntryForm.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import { useJalali } from "@presentation/composables/useJalali";
 import { useToast } from "@presentation/composables/useToast";
 
@@ -125,7 +126,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-4">
     <div class="flex items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{{ definition.icon }} {{ definition.title }}</h1>
+      <h1 class="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-slate-100"><AppIcon :name="definition.icon" size="md" /><span>{{ definition.title }}</span></h1>
       <RouterLink :to="{ name: 'hamdel' }" class="rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">همدل ←</RouterLink>
     </div>
     <p class="-mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{{ definition.description }}</p>
@@ -156,7 +157,10 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
       >
         <span class="text-xs text-slate-500 dark:text-slate-400">{{ labelOf(typeOptions, item.entry.valueOf("type")) }}</span>
         <h2 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ item.entry.valueOf("title") }}</h2>
-        <span class="text-2xl font-bold text-rose-500">{{ item.daysLeft === 0 ? "🎉" : formatNumber(item.daysLeft ?? 0) }}</span>
+        <span class="flex h-8 items-center justify-center text-2xl font-bold text-rose-500">
+          <AppIcon v-if="item.daysLeft === 0" name="party" size="lg" />
+          <span v-else>{{ formatNumber(item.daysLeft ?? 0) }}</span>
+        </span>
         <span class="text-xs text-slate-500 dark:text-slate-400">{{ item.daysLeft === 0 ? "امروز است!" : "روز مانده" }}</span>
         <span class="text-[11px] text-slate-400 dark:text-slate-500">{{ item.target ? toJalaliLabel(item.target, "d MMMM yyyy") : "" }}</span>
       </article>
@@ -208,14 +212,14 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
         <div class="flex flex-wrap gap-1">
           <span class="rounded-full bg-teal-500/10 px-2 py-0.5 text-[11px] text-teal-700 dark:bg-teal-500/20 dark:text-teal-300">{{ labelOf(typeOptions, item.entry.valueOf("type")) }}</span>
           <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">{{ item.entry.valueOf("repeat") === "once" ? "یک‌بار" : "هر سال" }}</span>
-          <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300">🔔 {{ labelOf(remindOptions, item.entry.valueOf("remind")) }}</span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600 dark:bg-slate-800 dark:text-slate-300"><AppIcon name="bell" size="xs" />{{ labelOf(remindOptions, item.entry.valueOf("remind")) }}</span>
         </div>
         <p v-if="item.entry.valueOf('note')" class="whitespace-pre-line text-xs leading-6 text-slate-600 dark:text-slate-300">{{ item.entry.valueOf("note") }}</p>
       </article>
     </section>
     <p v-else class="py-6 text-center text-sm text-slate-400 dark:text-slate-500">هنوز تاریخی ثبت نشده؛ تولد یا سالگرد را اضافه کن.</p>
 
-    <RouterLink to="/app/hamdel/calls" class="rounded-xl bg-slate-100 px-4 py-3 text-center text-sm text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">📞 یادآور تماس یا پیام برای روزهای خاص</RouterLink>
+    <RouterLink to="/app/hamdel/calls" class="flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 py-3 text-center text-sm text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200"><AppIcon name="phone" size="sm" /> یادآور تماس یا پیام برای روزهای خاص</RouterLink>
 
     <ConfirmDialog v-model="isRemoveConfirmOpen" title="حذف این تاریخ؟" message="یادآورهای آن هم از تلگرام حذف می‌شوند." confirm-label="حذف" danger @confirm="confirmRemove" />
   </div>

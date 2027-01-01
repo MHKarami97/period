@@ -186,7 +186,10 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-6">
     <header class="flex flex-col gap-1">
-      <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">💞 همدل</h1>
+      <h1 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
+        <AppIcon name="heart" size="md" />
+        <span>همدل</span>
+      </h1>
     </header>
 
     <!-- 1. GLOBAL SEARCH & FILTER SECTION (IN TOP PART) -->
@@ -209,7 +212,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
           title="پاک کردن جست‌وجو"
           @click="clearSearch"
         >
-          ✕
+          <AppIcon name="x" size="xs" />
         </button>
       </div>
 
@@ -270,7 +273,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
         >
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 rounded-lg bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
-              <span>{{ item.sectionIcon }}</span>
+              <AppIcon :name="item.sectionIcon" size="xs" />
               <span>{{ item.sectionTitle }}</span>
             </span>
             <span v-if="item.badge" class="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -316,7 +319,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
             :to="card.path"
             class="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800 dark:hover:ring-rose-400/60"
           >
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-xl dark:bg-rose-500/20">{{ card.icon }}</span>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-xl text-rose-500 dark:bg-rose-500/20 dark:text-rose-300"><AppIcon :name="card.icon" size="md" /></span>
             <span class="flex min-w-0 flex-col gap-0.5">
               <span class="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {{ card.title }}
@@ -338,7 +341,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
       >
         <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
           <span class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/15 text-lg sm:text-xl text-teal-600 dark:bg-teal-500/25 dark:text-teal-300">
-            📊
+            <AppIcon name="chart" size="lg" />
           </span>
           <div class="min-w-0 flex-1">
             <h3 class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -363,7 +366,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
       <div class="flex flex-col gap-3 pt-1">
         <div class="flex items-center gap-3">
           <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-xl text-rose-600 dark:bg-rose-500/25 dark:text-rose-300">
-            📄
+            <AppIcon name="document" size="lg" />
           </span>
           <div class="min-w-0">
             <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">

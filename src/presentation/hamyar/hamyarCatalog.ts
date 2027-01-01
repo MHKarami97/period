@@ -21,7 +21,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "ارتباط و صمیمیت",
     category: "marriage",
     categoryLabel: "پیش از ازدواج و ازدواج",
-    icon: "💑",
+    icon: "couple",
     jsonFile: "mahak_couple_communication_guide.json",
     summary: "شناخت تفاوت‌های روانی زن و مرد، راهنمای ویژه آقایان و خانم‌ها، راهنمای افراد با تجربه ارتباطی کم با جنس مخالف، مهارت‌های گفت‌وگو، بایدها و نبایدها و زبان‌های ابراز محبت.",
     colorClass: {
@@ -39,7 +39,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "پیش از ازدواج",
     category: "marriage",
     categoryLabel: "پیش از ازدواج و ازدواج",
-    icon: "💍",
+    icon: "ring",
     jsonFile: "mahak_premarital_acquaintance_guide.json",
     summary: "شناخت خود، معیارهای انتخاب همسر، چارچوب و مراحل آشنایی، نحوه تعامل و خط قرمزهای مهم پیش از تصمیم نهایی.",
     colorClass: {
@@ -57,7 +57,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "اوایل زندگی مشترک",
     category: "marriage",
     categoryLabel: "پیش از ازدواج و ازدواج",
-    icon: "🏡",
+    icon: "home",
     jsonFile: "mahak_early_marriage_guide.json",
     summary: "گذار به زندگی مشترک، الگوی طبیعی رضایت زناشویی، مهارت‌های گفت‌وگو، مدیریت مالی مشترک، تقسیم کار و مرزبندی با خانواده‌ها.",
     colorClass: {
@@ -75,7 +75,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "مادران و بارداری",
     category: "pregnancy",
     categoryLabel: "بارداری و نوزاد",
-    icon: "🌸",
+    icon: "flower",
     jsonFile: "mahak_motherhood_guide.json",
     summary: "آمادگی جسمی و روانی زن، فازهای سه‌گانه بارداری، زایمان، ریکاوری، سلامت روان پس از زایمان، شیردهی و مراقبت نوزاد.",
     colorClass: {
@@ -93,7 +93,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "پدران و رشد فرزند",
     category: "parenting",
     categoryLabel: "والدگری و رشد فرزند",
-    icon: "🌱",
+    icon: "sprout",
     jsonFile: "mahak_parenting_guide.json",
     summary: "نقش حیاتی پدر از دوران بارداری و زایمان همسر تا نوزادی، کودکی، نوجوانی و همراهی در مسیر استقلال فرزند.",
     colorClass: {
@@ -111,7 +111,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "توسعه خانواده",
     category: "pregnancy",
     categoryLabel: "بارداری و نوزاد",
-    icon: "👶",
+    icon: "baby",
     jsonFile: "mahak_second_child_guide.json",
     summary: "بررسی آمادگی زوجین، فاصله‌گذاری علمی بین دو کودک، آماده‌سازی روانی فرزند اول، پیشگیری از حسادت و تقسیم کار خانوادگی.",
     colorClass: {
@@ -129,7 +129,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "مادران میانسال",
     category: "emptynest",
     categoryLabel: "میانسالی و لانه خالی",
-    icon: "🕊️",
+    icon: "bird",
     jsonFile: "mahak_mother_empty_nest_guide.json",
     summary: "پذیرش احساسات طبیعی گذار لانه خالی، بازیابی هویت و اهداف فردی، رابطه با فرزند مستقل و همسرش، تغییرات یائسگی و مادربزرگی.",
     colorClass: {
@@ -147,7 +147,7 @@ export const HAMYAR_CATALOG: readonly HamyarGuideMeta[] = [
     tag: "پدران میانسال",
     category: "emptynest",
     categoryLabel: "میانسالی و لانه خالی",
-    icon: "🍃",
+    icon: "leaf",
     jsonFile: "mahak_father_empty_nest_guide.json",
     summary: "تجربه پدرانه پس از استقلال فرزندان، چالش‌های بازنشستگی و هویت شغلی، سلامت جسم و روان میانسالی، رابطه عاطفی زوجین و پدربزرگی.",
     colorClass: {

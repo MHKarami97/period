@@ -6,18 +6,18 @@ export interface SymptomTag {
 
 /** Predefined tags for the symptom logger; ids are stored, so never rename an existing id. */
 export const SYMPTOM_TAGS: readonly SymptomTag[] = [
-  { id: "cramps", label: "گرفتگی شکم", icon: "⚡" },
-  { id: "headache", label: "سردرد", icon: "🤕" },
-  { id: "bloating", label: "نفخ", icon: "🎈" },
-  { id: "breast-tenderness", label: "حساسیت سینه", icon: "💗" },
-  { id: "backache", label: "کمردرد", icon: "🦴" },
-  { id: "acne", label: "جوش", icon: "🔴" },
-  { id: "nausea", label: "تهوع", icon: "🤢" },
-  { id: "fatigue", label: "خستگی", icon: "🥱" },
-  { id: "cravings", label: "هوس غذایی", icon: "🍫" },
-  { id: "insomnia", label: "بی‌خوابی", icon: "🌙" },
-  { id: "dizziness", label: "سرگیجه", icon: "💫" },
-  { id: "low-mood", label: "دلتنگی و غم", icon: "☁️" },
+  { id: "cramps", label: "گرفتگی شکم", icon: "bolt" },
+  { id: "headache", label: "سردرد", icon: "headache" },
+  { id: "bloating", label: "نفخ", icon: "balloon" },
+  { id: "breast-tenderness", label: "حساسیت سینه", icon: "heart" },
+  { id: "backache", label: "کمردرد", icon: "bone" },
+  { id: "acne", label: "جوش", icon: "dot" },
+  { id: "nausea", label: "تهوع", icon: "nausea" },
+  { id: "fatigue", label: "خستگی", icon: "bed" },
+  { id: "cravings", label: "هوس غذایی", icon: "candy" },
+  { id: "insomnia", label: "بی‌خوابی", icon: "moon" },
+  { id: "dizziness", label: "سرگیجه", icon: "dizzy" },
+  { id: "low-mood", label: "دلتنگی و غم", icon: "cloud" },
 ];
 
 export function tagLabel(id: string): string {

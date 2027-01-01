@@ -66,12 +66,12 @@ export class CouplePlaySuggestionBuilder {
     if (!card || !input.questionRouteName) {
       return null;
     }
-    return { id: `question:${card.id}`, icon: "💬", text: `این سؤال را از او بپرس: «${card.text}»`, to: { name: input.questionRouteName } };
+    return { id: `question:${card.id}`, icon: "chat", text: `این سؤال را از او بپرس: «${card.text}»`, to: { name: input.questionRouteName } };
   }
 
   private static quickIdea(rotation: DailyRotation): DailySuggestion | null {
     const idea = rotation.pick(QUICK_IDEAS, 3);
-    return idea ? { id: `idea:${idea}`, icon: "✨", text: idea, to: { name: "games" } } : null;
+    return idea ? { id: `idea:${idea}`, icon: "sparkles", text: idea, to: { name: "games" } } : null;
   }
 
   private static outfit(input: CouplePlayInput, rotation: DailyRotation): DailySuggestion | null {
@@ -80,7 +80,7 @@ export class CouplePlaySuggestionBuilder {
     return like
       ? {
           id: `outfit:${like.id}`,
-          icon: "👗",
+          icon: "dress",
           text: `سلیقه‌ی او: «${like.valueOf("value")}» - امروز همین سبک را برای قرارتان امتحان کن.`,
           to: { name: "hamdel-section", params: { section: "interests" } },
         }
@@ -96,7 +96,7 @@ export class CouplePlaySuggestionBuilder {
     const name = meal.section === "foods" ? meal.valueOf("name") : meal.valueOf("value");
     return {
       id: `meal:${meal.id}`,
-      icon: "🍽",
+      icon: "dinner",
       text: `او «${name}» را دوست دارد - امشب همین را سر میز بگذار.`,
       to: { name: "hamdel-section", params: { section: meal.section } },
     };

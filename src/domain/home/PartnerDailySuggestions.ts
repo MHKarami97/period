@@ -7,7 +7,7 @@ import type { DailySuggestion } from "./DailySuggestion";
 
 const OCCASION_LOOKAHEAD_DAYS = 30;
 const DEFAULT_LIMIT = 4;
-const OCCASION_ICONS: Readonly<Record<string, string>> = { birthday: "🎂", anniversary: "💍", meeting: "💫" };
+const OCCASION_ICONS: Readonly<Record<string, string>> = { birthday: "cake", anniversary: "ring", meeting: "dizzy" };
 
 class SuggestionContext {
   private readonly bySection = new Map<string, HamdelEntry[]>();
@@ -87,7 +87,7 @@ class UpcomingOccasionRule implements SuggestionRule {
         ? `امروز «${title}» است؛ یک پیام یا هدیه‌ی کوچک آماده کن.`
         : `${describeDaysLeft(next.daysLeft)} تا «${title}» مانده؛ از همین حالا برنامه یا هدیه‌اش را آماده کن.`;
     const idea = giftIdea ? ` ایده‌ی هدیه‌ات: «${giftIdea.valueOf("title")}».` : "";
-    return { id: `dates:${next.entry.id}`, icon: OCCASION_ICONS[type] ?? "📅", text: `${lead}${idea}`, to: { name: "hamdel-dates" } };
+    return { id: `dates:${next.entry.id}`, icon: OCCASION_ICONS[type] ?? "calendar", text: `${lead}${idea}`, to: { name: "hamdel-dates" } };
   }
 }
 
@@ -104,7 +104,7 @@ class PendingCallRule implements SuggestionRule {
     const when = due.daysLeft === 0 ? "امروز" : "فردا";
     return {
       id: `calls:${due.entry.id}`,
-      icon: "📞",
+      icon: "phone",
       text: `${when} «${due.entry.valueOf("title")}» است؛ فراموش نکن به او زنگ بزنی یا پیام بدهی.`,
       to: { name: "hamdel-section", params: { section: "calls" } },
     };
@@ -121,7 +121,7 @@ export class PartnerDailySuggestionBuilder {
     new PendingCallRule(),
     new SectionPickRule({
       section: "calming",
-      icon: "🕊",
+      icon: "bird",
       salt: 0,
       when: (context) => context.needsExtraCare,
       sentence: (entry) => `این روزها بیشتر مراقبش باش؛ طبق یادداشتت این به آرام شدنش کمک می‌کند: «${entry.valueOf("way")}».`,
@@ -131,71 +131,71 @@ export class PartnerDailySuggestionBuilder {
   private static readonly ROTATING_RULES: readonly SuggestionRule[] = [
     new SectionPickRule({
       section: "hints",
-      icon: "💡",
+      icon: "lightbulb",
       salt: 1,
       accept: (entry) => entry.valueOf("status") === "noted",
       sentence: (entry) => `او اشاره کرده: «${entry.valueOf("hint")}» - می‌توانی برایش تهیه‌اش کنی.`,
     }),
     new SectionPickRule({
       section: "gifts",
-      icon: "🎁",
+      icon: "gift",
       salt: 2,
       accept: (entry) => entry.valueOf("status") === "idea",
       sentence: (entry) => `ایده‌ای که برای هدیه ثبت کرده‌ای: «${entry.valueOf("title")}».`,
     }),
     new SectionPickRule({
       section: "foods",
-      icon: "🍽",
+      icon: "dinner",
       salt: 3,
       sentence: (entry) => `او «${entry.valueOf("name")}» را دوست دارد - امروز همین را برایش درست کن یا سفارش بده.`,
     }),
     new SectionPickRule({
       section: "messages",
-      icon: "💌",
+      icon: "love-letter",
       salt: 4,
       accept: (entry) => entry.valueOf("status") === "idea",
       sentence: (entry) => `این پیام را برایش بفرست: «${entry.valueOf("text")}»`,
     }),
     new SectionPickRule({
       section: "promises",
-      icon: "🤝",
+      icon: "handshake",
       salt: 5,
       accept: (entry) => entry.valueOf("status") === "open",
       sentence: (entry) => `قولی که داده‌ای هنوز باز است: «${entry.valueOf("promise")}».`,
     }),
     new SectionPickRule({
       section: "happiness",
-      icon: "😊",
+      icon: "mood-happy",
       salt: 6,
       sentence: (entry) => `یادت هست «${entry.valueOf("title")}» او را خوشحال کرد؟ امروز یک نمونه‌ی مشابه بساز.`,
     }),
     new SectionPickRule({
       section: "dislikes",
-      icon: "🚫",
+      icon: "ban",
       salt: 7,
       sentence: (entry) => `امروز از این دوری کن: «${entry.valueOf("value")}».`,
     }),
     new SectionPickRule({
       section: "stress",
-      icon: "⚡",
+      icon: "bolt",
       salt: 8,
       sentence: (entry) => `از چیزی که استرسش می‌دهد مراقب باش: «${entry.valueOf("trigger")}».`,
     }),
     new SectionPickRule({
       section: "dreams",
-      icon: "🌠",
+      icon: "star",
       salt: 9,
       sentence: (entry) => `درباره‌ی رویا یا هدفش بپرس: «${entry.valueOf("title")}» - الان به کجا رسیده؟`,
     }),
     new SectionPickRule({
       section: "wishlist",
-      icon: "🪄",
+      icon: "wand",
       salt: 10,
       sentence: (entry) => `از لیست آرزوهای مشترک: «${entry.valueOf("title")}» - امروز یک قدم کوچک برایش بردار.`,
     }),
     new SectionPickRule({
       section: "memories",
-      icon: "📸",
+      icon: "camera",
       salt: 11,
       sentence: (entry) => `خاطره‌ی «${entry.valueOf("title")}» را امشب با هم مرور کنید.`,
     }),
@@ -223,7 +223,7 @@ export class PartnerDailySuggestionBuilder {
   private static fallback(): DailySuggestion {
     return {
       id: "fallback",
-      icon: "📝",
+      icon: "note",
       text: "علایق، اشاره‌ها و تاریخ‌های مهم او را در «همدل» ثبت کن تا هر روز پیشنهاد شخصی بگیری.",
       to: { name: "hamdel" },
     };

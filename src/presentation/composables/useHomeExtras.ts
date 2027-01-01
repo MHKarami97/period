@@ -56,7 +56,7 @@ export function useHomeExtras() {
     const medicationReminders = dueNow.value.slice(0, MAX_MEDICATION_REMINDERS).map(
       (slot): TodayReminder => ({
         id: `med:${slot.key}`,
-        icon: "💊",
+        icon: "pill",
         tone: "sky",
         text: `دارو: ${slot.name} (ساعت ${slot.time.replace(/\d/g, (digit) => Number(digit).toLocaleString("fa-IR"))}) هنوز تیک نخورده.`,
         to: { name: "companion", query: { tab: "health" } },
@@ -70,7 +70,7 @@ export function useHomeExtras() {
       .map(
         (entry): TodayReminder => ({
           id: `promise:${entry.id}`,
-          icon: "🤝",
+          icon: "handshake",
           tone: "amber",
           text: `مهلت قول «${entry.valueOf("promise")}» رسیده است.`,
           to: { name: "hamdel-section", params: { section: "promises" } },

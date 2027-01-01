@@ -2,6 +2,7 @@
 import { computed, defineAsyncComponent } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAppModeStore } from "@application/stores/appModeStore";
+import CompanionTabIcon from "@presentation/components/common/CompanionTabIcon.vue";
 import DashboardView from "@presentation/views/DashboardView.vue";
 
 type CompanionTab = "overview" | "history" | "calendar" | "symptoms" | "stats" | "health" | "pregnancy";
@@ -9,18 +10,17 @@ type CompanionTab = "overview" | "history" | "calendar" | "symptoms" | "stats" |
 interface TabDefinition {
   readonly id: CompanionTab;
   readonly label: string;
-  readonly icon: string;
   readonly selfOnly: boolean;
 }
 
 const TABS: readonly TabDefinition[] = [
-  { id: "overview", label: "وضعیت", icon: "🩸", selfOnly: false },
-  { id: "history", label: "تاریخچه", icon: "🗂️", selfOnly: false },
-  { id: "calendar", label: "تقویم", icon: "📅", selfOnly: false },
-  { id: "symptoms", label: "علائم", icon: "✍️", selfOnly: true },
-  { id: "stats", label: "آمار", icon: "📈", selfOnly: false },
-  { id: "health", label: "سلامت", icon: "💊", selfOnly: false },
-  { id: "pregnancy", label: "بارداری", icon: "🤰", selfOnly: false },
+  { id: "overview", label: "وضعیت", selfOnly: false },
+  { id: "history", label: "تاریخچه", selfOnly: false },
+  { id: "calendar", label: "تقویم", selfOnly: false },
+  { id: "symptoms", label: "علائم", selfOnly: true },
+  { id: "stats", label: "آمار", selfOnly: false },
+  { id: "health", label: "سلامت", selfOnly: false },
+  { id: "pregnancy", label: "بارداری", selfOnly: false },
 ];
 
 const CycleHistoryList = defineAsyncComponent(() => import("@presentation/components/dashboard/CycleHistoryList.vue"));
@@ -60,7 +60,7 @@ function selectTab(tab: CompanionTab): void {
         type="button"
         role="tab"
         :aria-selected="activeTab === tab.id"
-        class="flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.98] sm:flex-1 sm:text-sm"
+        class="group flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-bold transition-all duration-200 active:scale-[0.98] sm:flex-1 sm:px-3.5 sm:text-sm"
         :class="
           activeTab === tab.id
             ? 'bg-white text-rose-600 shadow-sm ring-1 ring-slate-200/60 dark:bg-slate-800 dark:text-rose-300 dark:ring-slate-700'
@@ -68,7 +68,17 @@ function selectTab(tab: CompanionTab): void {
         "
         @click="selectTab(tab.id)"
       >
-        <span aria-hidden="true">{{ tab.icon }}</span>
+        <span
+          aria-hidden="true"
+          class="flex h-6 w-6 items-center justify-center rounded-lg transition-colors duration-200 sm:h-7 sm:w-7"
+          :class="
+            activeTab === tab.id
+              ? 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300'
+              : 'text-slate-400 group-hover:bg-slate-200/60 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:bg-slate-800 dark:group-hover:text-slate-300'
+          "
+        >
+          <CompanionTabIcon :name="tab.id" :active="activeTab === tab.id" />
+        </span>
         <span>{{ tab.label }}</span>
       </button>
     </div>

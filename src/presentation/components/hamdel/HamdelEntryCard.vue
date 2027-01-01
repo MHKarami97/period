@@ -4,6 +4,7 @@ import { DateOnly } from "@domain/valueObjects/DateOnly";
 import type { HamdelEntry } from "@domain/hamdel/HamdelEntry";
 import type { HamdelFieldDefinition, HamdelSectionDefinition } from "@domain/hamdel/HamdelSectionDefinition";
 import { useJalali } from "@presentation/composables/useJalali";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const props = defineProps<{ entry: HamdelEntry; definition: HamdelSectionDefinition }>();
 const emit = defineEmits<{
@@ -90,7 +91,9 @@ const nextFlowLabel = computed(() => {
       :class="isDone ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'"
       @click="emit('toggle', entry)"
     >
-      {{ isDone ? `✓ ${definition.toggle.doneLabel}` : `○ ${definition.toggle.openLabel}` }}
+      <AppIcon v-if="isDone" name="check" size="xs" class="inline-block align-[-2px]" />
+      <span v-else aria-hidden="true">○</span>
+      {{ isDone ? definition.toggle.doneLabel : definition.toggle.openLabel }}
     </button>
 
     <button

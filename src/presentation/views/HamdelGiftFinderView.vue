@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import { useHamdelStore } from "@application/stores/hamdelStore";
 import { GiftIdeaFinder, parseAmount, type GiftSource } from "@domain/home/GiftIdeaFinder";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const hamdelStore = useHamdelStore();
 const budgetInput = ref("");
@@ -19,7 +20,10 @@ const formatCost = (cost: number): string => `${cost.toLocaleString("fa-IR")} ت
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-4">
     <div class="flex items-center justify-between gap-2">
-      <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">🎁 یابنده‌ی ایده‌ی هدیه</h1>
+      <h1 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
+        <AppIcon name="gift" size="md" />
+        <span>یابنده‌ی ایده‌ی هدیه</span>
+      </h1>
       <RouterLink :to="{ name: 'hamdel' }" class="text-xs font-semibold text-teal-600 hover:underline dark:text-teal-300">همدل ←</RouterLink>
     </div>
 
@@ -35,7 +39,7 @@ const formatCost = (cost: number): string => `${cost.toLocaleString("fa-IR")} ت
     <ul v-else class="flex flex-col gap-2">
       <li v-for="idea in ideas" :key="idea.id">
         <RouterLink :to="{ name: 'hamdel-section', params: { section: SOURCE_PATHS[idea.source] } }" class="flex items-start gap-3 rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
-          <span class="text-xl leading-7" aria-hidden="true">{{ idea.icon }}</span>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300" aria-hidden="true"><AppIcon :name="idea.icon" size="md" /></span>
           <span class="flex min-w-0 flex-1 flex-col gap-0.5">
             <span class="text-sm leading-6 text-slate-800 dark:text-slate-100">{{ idea.text }}</span>
             <span class="text-[11px] text-slate-500 dark:text-slate-400">{{ SOURCE_LABELS[idea.source] }}<template v-if="idea.cost !== null"> · {{ formatCost(idea.cost) }}</template></span>

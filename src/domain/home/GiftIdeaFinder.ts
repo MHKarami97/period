@@ -30,14 +30,14 @@ export class GiftIdeaFinder {
     for (const entry of entries) {
       const status = entry.valueOf("status");
       if (entry.section === "hints" && status === "noted") {
-        ideas.push({ id: entry.id, source: "hint", icon: "💡", text: `او اشاره کرده بود: «${entry.valueOf("hint")}»`, cost: null });
+        ideas.push({ id: entry.id, source: "hint", icon: "lightbulb", text: `او اشاره کرده بود: «${entry.valueOf("hint")}»`, cost: null });
       } else if (entry.section === "wishlist" && !FINISHED_STATUSES.has(status)) {
         const cost = parseAmount(entry.valueOf("cost"));
-        if (within(cost)) ideas.push({ id: entry.id, source: "wishlist", icon: "🪄", text: `از لیست آرزوهای مشترک: «${entry.valueOf("title")}»`, cost });
+        if (within(cost)) ideas.push({ id: entry.id, source: "wishlist", icon: "wand", text: `از لیست آرزوهای مشترک: «${entry.valueOf("title")}»`, cost });
       } else if (entry.section === "gifts" && status === "idea") {
-        ideas.push({ id: entry.id, source: "gift", icon: "🎁", text: `ایده‌ی ثبت‌شده‌ی شما: «${entry.valueOf("title")}»`, cost: null });
+        ideas.push({ id: entry.id, source: "gift", icon: "gift", text: `ایده‌ی ثبت‌شده‌ی شما: «${entry.valueOf("title")}»`, cost: null });
       } else if (entry.section === "interests" && GIFT_INTEREST_CATEGORIES.has(entry.valueOf("category"))) {
-        ideas.push({ id: entry.id, source: "interest", icon: "🎯", text: `هدیه‌ای در راستای علاقه‌اش: «${entry.valueOf("value")}»`, cost: null });
+        ideas.push({ id: entry.id, source: "interest", icon: "target", text: `هدیه‌ای در راستای علاقه‌اش: «${entry.valueOf("value")}»`, cost: null });
       }
     }
 

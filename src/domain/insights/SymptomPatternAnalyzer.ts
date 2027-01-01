@@ -93,11 +93,11 @@ export class SymptomPatternAnalyzer {
       const ovulation = (item: Placed): boolean => item.cycleDay !== null && item.cycleDay >= OVULATION_FROM_DAY && item.cycleDay <= OVULATION_TO_DAY;
 
       if (share(premenstrual) >= PATTERN_SHARE) {
-        result.push({ id: `pms-${tag}`, icon: "🌙", text: `«${label}» معمولاً در ۷ روز قبل از پریود ثبت شده (${count(premenstrual)}).` });
+        result.push({ id: `pms-${tag}`, icon: "moon", text: `«${label}» معمولاً در ۷ روز قبل از پریود ثبت شده (${count(premenstrual)}).` });
       } else if (share(period) >= PATTERN_SHARE) {
-        result.push({ id: `period-${tag}`, icon: "🩸", text: `«${label}» بیشتر در روزهای اول پریود ثبت شده (${count(period)}).` });
+        result.push({ id: `period-${tag}`, icon: "drop", text: `«${label}» بیشتر در روزهای اول پریود ثبت شده (${count(period)}).` });
       } else if (share(ovulation) >= PATTERN_SHARE) {
-        result.push({ id: `ovulation-${tag}`, icon: "🥚", text: `«${label}» بیشتر نزدیک تخمک‌گذاری (روز ۱۲ تا ۱۶ چرخه) ثبت شده (${count(ovulation)}).` });
+        result.push({ id: `ovulation-${tag}`, icon: "egg", text: `«${label}» بیشتر نزدیک تخمک‌گذاری (روز ۱۲ تا ۱۶ چرخه) ثبت شده (${count(ovulation)}).` });
       }
     }
 
@@ -105,7 +105,7 @@ export class SymptomPatternAnalyzer {
     if (severe.length >= MIN_OCCURRENCES) {
       const days = severe.map((item) => item.cycleDay as number).sort((left, right) => left - right);
       const median = days[Math.floor(days.length / 2)];
-      result.push({ id: "pain-median", icon: "⚠️", text: `درد شدید (۳ یا ۴) معمولاً حوالی روز ${median.toLocaleString("fa-IR")} چرخه ثبت شده است.` });
+      result.push({ id: "pain-median", icon: "warning", text: `درد شدید (۳ یا ۴) معمولاً حوالی روز ${median.toLocaleString("fa-IR")} چرخه ثبت شده است.` });
     }
     return result.slice(0, MAX_INSIGHTS);
   }

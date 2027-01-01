@@ -133,10 +133,11 @@ const filteredStages = computed(() => {
       <div class="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
         <div class="flex items-start gap-4">
           <span
-            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"
+            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl"
             :class="[guideMeta.colorClass.bg, guideMeta.colorClass.text]"
+            aria-hidden="true"
           >
-            {{ guideMeta.icon }}
+            <AppIcon :name="guideMeta.icon" size="xl" />
           </span>
 
           <div class="flex flex-1 flex-col gap-1">
@@ -164,7 +165,7 @@ const filteredStages = computed(() => {
 
         <!-- Medical/Legal disclaimer note -->
         <div v-if="guideData.disclaimer" class="mt-2 rounded-xl bg-amber-500/10 p-3 text-xs leading-5 text-amber-900 dark:text-amber-200 border-r-2 border-amber-500">
-          ⚖️ <strong>سلب مسئولیت آموزشی:</strong> {{ guideData.disclaimer }}
+          <AppIcon name="balance" size="sm" class="-mt-0.5 inline-block shrink-0" aria-hidden="true" /> <strong>سلب مسئولیت آموزشی:</strong> {{ guideData.disclaimer }}
         </div>
       </div>
 

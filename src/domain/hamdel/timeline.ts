@@ -10,11 +10,11 @@ export interface TimelineSource {
 }
 
 export const TIMELINE_SOURCES: readonly TimelineSource[] = [
-  { section: "diary", label: "دفترچه", icon: "📖", textField: "text", enabledByDefault: true },
-  { section: "memories", label: "خاطرات مهم", icon: "📜", textField: "details", enabledByDefault: true },
-  { section: "happiness", label: "خوشحالی‌ها", icon: "😊", textField: "details", enabledByDefault: true },
-  { section: "sadness", label: "ناراحتی‌ها", icon: "😔", textField: "details", enabledByDefault: false },
-  { section: "reactions", label: "هدیه و قرار", icon: "💬", textField: "note", enabledByDefault: false },
+  { section: "diary", label: "دفترچه", icon: "book", textField: "text", enabledByDefault: true },
+  { section: "memories", label: "خاطرات مهم", icon: "scroll", textField: "details", enabledByDefault: true },
+  { section: "happiness", label: "خوشحالی‌ها", icon: "mood-happy", textField: "details", enabledByDefault: true },
+  { section: "sadness", label: "ناراحتی‌ها", icon: "mood-sad", textField: "details", enabledByDefault: false },
+  { section: "reactions", label: "هدیه و قرار", icon: "chat", textField: "note", enabledByDefault: false },
 ];
 
 export interface TimelineItem {

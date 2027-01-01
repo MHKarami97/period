@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { useThemeStore, type ThemeMode } from "@application/stores/themeStore";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const themeStore = useThemeStore();
 
 const OPTIONS: { value: ThemeMode; label: string; icon: string }[] = [
-  { value: "light", label: "روشن", icon: "☀" },
-  { value: "dark", label: "تیره", icon: "☾" },
+  { value: "light", label: "روشن", icon: "sun" },
+  { value: "dark", label: "تیره", icon: "moon" },
 ];
 </script>
 
@@ -25,7 +26,9 @@ const OPTIONS: { value: ThemeMode; label: string; icon: string }[] = [
         "
         @click="themeStore.setTheme(option.value)"
       >
-        <span class="text-lg">{{ option.icon }}</span>
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg">
+          <AppIcon :name="option.icon" size="md" />
+        </span>
         {{ option.label }}
       </button>
     </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { HamdelPhotoService } from "@application/hamdel/HamdelPhotoService";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 interface PhotoView {
   readonly id: string;
@@ -54,7 +55,7 @@ onBeforeUnmount(() => {
         aria-label="حذف عکس"
         @click="remove(photo.id)"
       >
-        ✕
+        <AppIcon name="x" size="xs" />
       </button>
     </div>
   </div>
@@ -62,7 +63,7 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <div v-if="openedIndex !== null && photos[openedIndex]" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" @click="openedIndex = null">
       <img :src="photos[openedIndex].url" alt="عکس خاطره" class="max-h-full max-w-full rounded-xl object-contain" />
-      <button type="button" class="absolute end-4 top-4 rounded-full bg-white/20 px-3 py-1 text-sm text-white" aria-label="بستن" @click.stop="openedIndex = null">✕</button>
+      <button type="button" class="absolute end-4 top-4 rounded-full bg-white/20 px-3 py-1 text-sm text-white" aria-label="بستن" @click.stop="openedIndex = null"><AppIcon name="x" size="sm" /></button>
     </div>
   </Teleport>
 </template>

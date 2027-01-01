@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
 import type { ReminderTone, TodayReminder } from "@domain/home/TodayReminders";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 defineProps<{
   reminders: readonly TodayReminder[];
@@ -25,7 +26,7 @@ const TONES: Readonly<Record<ReminderTone, string>> = {
         class="flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-sm font-medium ring-1 transition active:scale-[0.99]"
         :class="TONES[reminder.tone]"
       >
-        <span aria-hidden="true">{{ reminder.icon }}</span>
+        <AppIcon :name="reminder.icon" size="sm" aria-hidden="true" />
         <span>{{ reminder.text }}</span>
       </RouterLink>
     </div>

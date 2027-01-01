@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { useTwoQuestionStore } from "@application/stores/twoQuestionStore";
 import { useCountdown } from "@presentation/composables/useCountdown";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const VIBRATION_PATTERN_MS = [200, 100, 200];
 
@@ -40,14 +41,14 @@ function restart(): void {
         مرحله {{ store.session.stepNumber }} از {{ store.session.totalSteps }}
       </p>
 
-      <div v-if="store.session.wasReset" class="rounded-xl bg-teal-500/10 p-2 text-center text-xs font-medium text-teal-600 dark:bg-teal-500/20 dark:text-teal-300">
-        🔄 تمام سوالات یک‌بار نمایش داده شدند؛ دور جدید سوالات شروع شد!
+      <div v-if="store.session.wasReset" class="inline-flex w-full items-center justify-center gap-1 rounded-xl bg-teal-500/10 p-2 text-center text-xs font-medium text-teal-600 dark:bg-teal-500/20 dark:text-teal-300">
+        <AppIcon name="rotate" size="xs" aria-hidden="true" /> تمام سوالات یک‌بار نمایش داده شدند؛ دور جدید سوالات شروع شد!
       </div>
 
       <template v-if="store.phase === 'question'">
         <p class="text-center text-base leading-8 text-slate-900 dark:text-slate-100">{{ store.session.currentStep.questionText }}</p>
         <p class="text-center text-xs text-slate-500 dark:text-slate-400">اول با هم صحبت کنید، بعد تایمر را شروع کنید.</p>
-        <button type="button" class="rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50" @click="beginTouch">جواب داده شد؛ شروع تایمر ⏱</button>
+        <button type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50" @click="beginTouch">جواب داده شد؛ شروع تایمر <AppIcon name="timer" size="md" aria-hidden="true" /></button>
       </template>
 
       <template v-else>
@@ -58,7 +59,7 @@ function restart(): void {
           <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" dir="ltr">
             <div class="h-full rounded-full bg-rose-500 transition-[width] duration-200" :style="{ width: `${progressRatio * 100}%` }" />
           </div>
-          <p v-if="isTimerFinished" class="text-sm font-medium text-teal-600 dark:text-teal-300" aria-live="polite">⏰ زمان تمام شد</p>
+          <p v-if="isTimerFinished" class="inline-flex items-center gap-1 text-sm font-medium text-teal-600 dark:text-teal-300" aria-live="polite"><AppIcon name="alarm" size="sm" aria-hidden="true" /> زمان تمام شد</p>
         </div>
 
         <button
@@ -72,7 +73,7 @@ function restart(): void {
     </section>
 
     <section v-else class="flex flex-col items-center gap-4 p-6 text-center rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-      <h2 class="text-lg font-semibold text-slate-900 dark:text-slate-100">💞 بازی تمام شد</h2>
+      <h2 class="inline-flex items-center gap-2 text-lg font-semibold text-slate-900 dark:text-slate-100"><AppIcon name="heart" size="md" class="text-rose-500 dark:text-rose-400" aria-hidden="true" /> بازی تمام شد</h2>
       <p class="text-sm text-slate-600 dark:text-slate-300">هر دو نقش را تجربه کردید. بعدش چند دقیقه درباره‌ی حستان حرف بزنید.</p>
       <div class="grid w-full grid-cols-2 gap-3">
         <button type="button" class="rounded-xl bg-slate-100 px-4 py-2.5 text-sm text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700" @click="store.quit()">بازگشت به تنظیمات</button>

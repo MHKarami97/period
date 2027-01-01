@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { useTruthOrDareStore } from "@application/stores/truthOrDareStore";
 import { CARD_TYPE_LABELS_FA, CardType, INTENSITY_LABELS_FA } from "@domain/games/truthOrDare/TruthOrDareCard";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const store = useTruthOrDareStore();
 const isQuitConfirmOpen = ref(false);
@@ -17,11 +18,11 @@ const isQuitConfirmOpen = ref(false);
         <p class="text-center text-sm text-slate-500 dark:text-slate-400">یکی را انتخاب کن:</p>
         <div class="grid grid-cols-2 gap-3">
           <button type="button" class="flex flex-col items-center justify-center gap-1 rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50" @click="store.draw(CardType.Truth)">
-            <span>🗣 حقیقت</span>
+            <span class="inline-flex items-center gap-1.5"><AppIcon name="megaphone" size="sm" aria-hidden="true" /> حقیقت</span>
             <span class="text-xs opacity-80">{{ store.remainingTruthCount }} باقیمانده</span>
           </button>
           <button type="button" class="flex flex-col items-center justify-center gap-1 rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50" @click="store.draw(CardType.Dare)">
-            <span>🔥 جرئت</span>
+            <span class="inline-flex items-center gap-1.5"><AppIcon name="flame" size="sm" aria-hidden="true" /> جرئت</span>
             <span class="text-xs opacity-80">{{ store.remainingDareCount }} باقیمانده</span>
           </button>
         </div>
@@ -29,8 +30,8 @@ const isQuitConfirmOpen = ref(false);
 
       <template v-else>
         <div class="flex flex-col gap-3 rounded-2xl bg-amber-100/70 p-5 text-center dark:bg-amber-500/15">
-          <span v-if="store.game.wasReset" class="text-xs font-medium text-teal-600 dark:text-teal-400">
-            🔄 تمام کارت‌های این بخش تمام شده بود؛ دور جدید کارت‌ها شروع شد!
+          <span v-if="store.game.wasReset" class="inline-flex items-center justify-center gap-1 text-xs font-medium text-teal-600 dark:text-teal-400">
+            <AppIcon name="rotate" size="xs" aria-hidden="true" /> تمام کارت‌های این بخش تمام شده بود؛ دور جدید کارت‌ها شروع شد!
           </span>
           <span class="text-xs text-amber-700 dark:text-amber-300">
             {{ CARD_TYPE_LABELS_FA[store.game.drawnCard.type] }} · {{ INTENSITY_LABELS_FA[store.game.drawnCard.intensity] }}
@@ -39,8 +40,8 @@ const isQuitConfirmOpen = ref(false);
         </div>
         <div class="grid grid-cols-2 gap-3">
           <button type="button" class="rounded-xl bg-slate-100 px-4 py-2.5 text-sm text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700" @click="store.finishTurn()">رد کردن</button>
-          <button type="button" class="rounded-xl bg-teal-500/90 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-500" @click="store.finishTurn()">
-            انجام شد ✅
+          <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-500/90 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-500" @click="store.finishTurn()">
+            <AppIcon name="check" size="sm" aria-hidden="true" /> انجام شد
           </button>
         </div>
       </template>

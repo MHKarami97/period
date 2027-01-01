@@ -22,10 +22,10 @@ export interface TipSource {
 }
 
 const KIND_META: Readonly<Record<HamyarTipKind, { label: string; icon: string }>> = {
-  checklist: { label: "یک کار کوچک برای امروز", icon: "✅" },
-  myth: { label: "باور غلط و واقعیت", icon: "💡" },
-  question: { label: "یک سؤال برای گفت‌وگو", icon: "💬" },
-  knowledge: { label: "بدانید", icon: "📖" },
+  checklist: { label: "یک کار کوچک برای امروز", icon: "check" },
+  myth: { label: "باور غلط و واقعیت", icon: "lightbulb" },
+  question: { label: "یک سؤال برای گفت‌وگو", icon: "chat" },
+  knowledge: { label: "بدانید", icon: "book" },
 };
 
 const MAX_TEXT_LENGTH = 240;

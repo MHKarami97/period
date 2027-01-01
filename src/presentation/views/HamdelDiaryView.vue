@@ -13,6 +13,7 @@ import { DateOnly } from "@domain/valueObjects/DateOnly";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
 import HamdelEntryForm from "@presentation/components/hamdel/HamdelEntryForm.vue";
 import HamdelPhotoStrip from "@presentation/components/hamdel/HamdelPhotoStrip.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import { useJalali } from "@presentation/composables/useJalali";
 import { useToast } from "@presentation/composables/useToast";
 
@@ -153,7 +154,7 @@ onBeforeUnmount(clearPending);
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-4">
     <div class="flex items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{{ definition.icon }} {{ definition.title }}</h1>
+      <h1 class="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-slate-100"><AppIcon :name="definition.icon" size="md" /><span>{{ definition.title }}</span></h1>
       <RouterLink :to="{ name: 'hamdel' }" class="rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">همدل ←</RouterLink>
     </div>
     <p class="-mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{{ definition.description }}</p>
@@ -165,11 +166,12 @@ onBeforeUnmount(clearPending);
         <div v-if="pendingPhotos.length > 0" class="flex flex-wrap gap-2">
           <div v-for="(photo, index) in pendingPhotos" :key="photo.url" class="relative">
             <img :src="photo.url" alt="پیش‌نمایش عکس" class="h-20 w-20 rounded-xl object-cover" />
-            <button type="button" class="absolute -end-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-rose-600 text-xs text-white" aria-label="حذف عکس" @click="removePending(index)">✕</button>
+            <button type="button" class="absolute -end-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-rose-600 text-xs text-white" aria-label="حذف عکس" @click="removePending(index)"><AppIcon name="x" size="xs" /></button>
           </div>
         </div>
         <label class="inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">
-          📷 افزودن عکس
+          <AppIcon name="camera" size="sm" />
+          افزودن عکس
           <input type="file" accept="image/*" multiple class="sr-only" @change="onFilesPicked" />
         </label>
       </section>
@@ -195,7 +197,7 @@ onBeforeUnmount(clearPending);
         :class="enabledSections.has(source.section) ? 'bg-teal-500/15 text-teal-700 ring-1 ring-teal-500 dark:text-teal-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'"
         @click="toggleSource(source.section)"
       >
-        {{ source.icon }} {{ source.label }}
+        <AppIcon :name="source.icon" size="xs" class="inline-block align-[-2px]" /> {{ source.label }}
       </button>
     </div>
 
@@ -206,7 +208,7 @@ onBeforeUnmount(clearPending);
           <span class="absolute -start-[1.4rem] top-5 h-3 w-3 rounded-full bg-rose-400" aria-hidden="true" />
           <header class="flex items-start justify-between gap-2">
             <div class="flex flex-col gap-0.5">
-              <span class="text-[11px] text-slate-400 dark:text-slate-500">{{ toJalaliLabel(DateOnly.fromIsoString(item.dateIso), "d MMMM yyyy") }} · {{ item.source.icon }} {{ item.source.label }}<template v-if="item.source.section === 'diary' && moodLabel(item.entry)"> · {{ moodLabel(item.entry) }}</template></span>
+              <span class="text-[11px] text-slate-400 dark:text-slate-500">{{ toJalaliLabel(DateOnly.fromIsoString(item.dateIso), "d MMMM yyyy") }} · <AppIcon :name="item.source.icon" size="xs" class="inline-block align-[-2px]" /> {{ item.source.label }}<template v-if="item.source.section === 'diary' && moodLabel(item.entry)"> · {{ moodLabel(item.entry) }}</template></span>
               <h3 class="text-sm font-semibold leading-6 text-slate-900 dark:text-slate-100">{{ item.title }}</h3>
             </div>
             <div v-if="item.source.section === 'diary'" class="flex shrink-0 gap-1">

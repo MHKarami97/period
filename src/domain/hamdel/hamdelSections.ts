@@ -9,7 +9,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "interests",
     title: "علایق",
-    icon: "🎯",
+    icon: "target",
     description: "غذا، نوشیدنی، رنگ، گل، موسیقی، فیلم، کتاب، عطر، تفریح و هر چیزی که دوست دارد.",
     group: "profile",
     titleField: "value",
@@ -63,7 +63,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "dislikes",
     title: "چیزهایی که دوست ندارد",
-    icon: "🚫",
+    icon: "ban",
     description: "غذاها، رفتارها، بوها، صداها و موقعیت‌هایی که بهتر است از آن‌ها دوری شود.",
     group: "profile",
     titleField: "value",
@@ -105,7 +105,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "measurements",
     title: "نکات و اندازه‌ها",
-    icon: "📏",
+    icon: "ruler",
     description: "سایز پا، قد، دور کمر، سایز لباس، مانتو و انگشتر و هر اندازه‌ی کاربردی.",
     group: "profile",
     titleField: "label",
@@ -127,7 +127,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "foods",
     title: "غذاها و رستوران‌ها",
-    icon: "🍽",
+    icon: "dinner",
     description: "فهرست غذاها، رستوران‌ها، کافه‌ها، نوشیدنی‌ها و دسرهای مورد علاقه‌اش.",
     group: "profile",
     titleField: "name",
@@ -170,7 +170,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "family",
     title: "خانواده و دوستان",
-    icon: "👨‍👩‍👧",
+    icon: "family",
     description: "ترجیحات او درباره‌ی اطرافیان و نکاتی که باید درباره‌ی هرکدام بدانی.",
     group: "profile",
     titleField: "person",
@@ -198,7 +198,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "sadness",
     title: "ناراحتی‌ها",
-    icon: "😔",
+    icon: "mood-sad",
     description: "هر وقت ناراحت شد، تاریخ و علتش را ثبت کن تا الگوها را بشناسی.",
     group: "feelings",
     titleField: "title",
@@ -215,7 +215,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "happiness",
     title: "خوشحالی‌ها",
-    icon: "😊",
+    icon: "mood-happy",
     description: "لحظه‌های شادی او با تاریخ و توضیح؛ تا بدانی چه چیزی خوشحالش می‌کند.",
     group: "feelings",
     titleField: "title",
@@ -241,7 +241,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "stress",
     title: "محرک‌های استرس",
-    icon: "⚡",
+    icon: "bolt",
     description: "موقعیت‌ها و چیزهایی که او را مضطرب یا عصبی می‌کنند.",
     group: "feelings",
     titleField: "trigger",
@@ -263,7 +263,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "calming",
     title: "راه‌های آرام‌کردن او",
-    icon: "🕊",
+    icon: "bird",
     description: "کارهایی که وقتی ناراحت یا مضطرب است، به او آرامش می‌دهند.",
     group: "feelings",
     titleField: "way",
@@ -288,7 +288,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "dreams",
     title: "رویاها و اهداف",
-    icon: "🌠",
+    icon: "star",
     description: "سفر، شغل، یادگیری، مسکن و هر هدفی که برایش مهم است.",
     group: "story",
     titleField: "title",
@@ -328,7 +328,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "memories",
     title: "تاریخچه و خاطرات مهم",
-    icon: "📜",
+    icon: "scroll",
     description: "نقطه‌های عطف رابطه و خاطره‌هایی که نباید فراموش شوند.",
     group: "story",
     titleField: "title",
@@ -342,7 +342,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "reactions",
     title: "واکنش بعد از هدیه یا قرار",
-    icon: "💬",
+    icon: "chat",
     description: "هر هدیه یا قرار چه واکنشی داشت؟ دفعه‌ی بعد بهتر انتخاب می‌کنی.",
     group: "interactions",
     titleField: "what",
@@ -373,7 +373,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "promises",
     title: "قول‌هایی که داده‌ام",
-    icon: "🤝",
+    icon: "handshake",
     description: "قول‌هایت را ثبت کن و بعد از انجام، تیک بزن.",
     group: "interactions",
     titleField: "promise",
@@ -400,7 +400,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "hints",
     title: "اشاره‌ها (کاش داشتم...)",
-    icon: "💡",
+    icon: "lightbulb",
     description: "چیزهایی که اخیراً به آن‌ها اشاره کرده؛ بهترین منبع ایده‌ی هدیه.",
     group: "interactions",
     titleField: "hint",
@@ -424,7 +424,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "gifts",
     title: "فهرست هدیه‌ها",
-    icon: "🎁",
+    icon: "gift",
     description: "از ایده تا خرید و دادن؛ با واکنش او به هر هدیه.",
     group: "together",
     titleField: "title",
@@ -465,7 +465,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "wishlist",
     title: "لیست آرزوهای مشترک",
-    icon: "⭐",
+    icon: "star",
     description: "چیزها، سفرها و تجربه‌هایی که هر دو دلتان می‌خواهد.",
     group: "together",
     titleField: "title",
@@ -502,7 +502,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "messages",
     title: "ایده‌های پیام محبت‌آمیز",
-    icon: "💌",
+    icon: "love-letter",
     description: "پیام‌های کوتاه آماده یا خودت بنویس؛ بعد از گفتن، تیک بزن.",
     group: "together",
     titleField: "text",
@@ -546,7 +546,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "challenges",
     title: "چالش‌های کوچک",
-    icon: "🏁",
+    icon: "flag-finish",
     description: "چالش‌های هفتگی یا دوهفته‌ای مثل «هر روز یک تعریف»، با تیک روزانه.",
     group: "together",
     titleField: "title",
@@ -572,7 +572,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "occasionNotes",
     title: "نکات و آمادگی قبل از ملاقات",
-    icon: "🧭",
+    icon: "compass",
     description: "تلفیق هوشمند نکات کلیدی (خطوط قرمز، آرام‌کننده‌ها) با یادداشت‌های شخصی برای مهمانی، سفر و قرار خاص.",
     group: "together",
     titleField: "title",
@@ -588,7 +588,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "diary",
     title: "دفترچه‌ی خاطرات",
-    icon: "📖",
+    icon: "book",
     description: "خاطره‌ها و عکس‌ها در یک تایم‌لاین مشترک.",
     group: "together",
     titleField: "title",
@@ -605,7 +605,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "dates",
     title: "تقویم تاریخ‌های مهم",
-    icon: "📅",
+    icon: "calendar",
     description: "تولد، سالگرد، روز آشنایی و هر تاریخ مهم؛ با شمارش معکوس و یادآور تلگرام.",
     group: "interactions",
     titleField: "title",
@@ -624,7 +624,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "calls",
     title: "یادآور تماس یا پیام",
-    icon: "📞",
+    icon: "phone",
     description: "روزهای خاص (امتحان، مصاحبه، عمل، سفر...) که باید به او زنگ بزنی یا پیام بدهی.",
     group: "interactions",
     titleField: "title",
@@ -643,7 +643,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "appointments",
     title: "وقت پزشک و ویزیت",
-    icon: "🩺",
+    icon: "stethoscope",
     description: "وقت پزشک، سونوگرافی و ویزیت‌ها با تاریخ و توضیح؛ بعد از رفتن تیک بزن.",
     group: "health",
     titleField: "title",
@@ -662,7 +662,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "labs",
     title: "آزمایش‌ها",
-    icon: "🧪",
+    icon: "test-tube",
     description: "نتیجه‌ی آزمایش و سونوگرافی‌ها؛ برای مراجعه‌ی بعدی به پزشک همه‌چیز یک‌جاست.",
     group: "health",
     titleField: "title",
@@ -679,7 +679,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "medications",
     title: "داروها و مکمل‌ها",
-    icon: "💊",
+    icon: "pill",
     description: "نام، دوز و ساعت مصرف؛ در «همراه ← سلامت» دوزهای امروز را تیک می‌زنی و هنگام باز بودن برنامه یادآوری می‌گیری.",
     group: "health",
     titleField: "name",
@@ -697,7 +697,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "pregnancy",
     title: "بارداری و برنامه‌ریزی",
-    icon: "🤰",
+    icon: "pregnancy",
     description: "تاریخ اولین روز آخرین پریود را ثبت کن تا هفته‌ی بارداری و تاریخ تقریبی زایمان در «همراه ← بارداری» نشان داده شود.",
     group: "health",
     titleField: "title",
@@ -716,7 +716,7 @@ export const HAMDEL_SECTIONS: readonly HamdelSectionDefinition[] = [
   {
     id: "fetalMovement",
     title: "شمارش حرکات جنین",
-    icon: "👶",
+    icon: "baby",
     description: "تعداد حرکات و مدت شمارش در هر نوبت؛ اگر الگو تغییر کرد با مراقب سلامت خود تماس بگیر.",
     group: "health",
     titleField: "count",

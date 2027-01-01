@@ -24,7 +24,7 @@ const greeting = computed<string>(() => {
     return trackedName ? `وضعیت ${trackedName}` : "وضعیت";
   }
   const name = userProfileStore.displayName;
-  return name ? `سلام ${name} 👋` : "سلام 👋";
+  return name ? `سلام ${name}` : "سلام";
 });
 
 const hasUsableScope = computed(() => !appModeStore.isPartnerMode || profileStore.activeProfileId !== null);
@@ -45,7 +45,10 @@ watch(
 
 <template>
   <div class="flex flex-col gap-4">
-    <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{{ greeting }}</h1>
+    <h1 class="inline-flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-slate-100">
+      {{ greeting }}
+      <AppIcon v-if="!appModeStore.isPartnerMode" name="wave" size="md" class="text-amber-500 dark:text-amber-300" aria-hidden="true" />
+    </h1>
 
     <ProfileSwitcher v-if="appModeStore.isPartnerMode" />
 

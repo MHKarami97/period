@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { useSnakeLadderStore } from "@application/stores/snakeLadderStore";
 import type { TurnResult } from "@domain/games/snakeLadder/SnakeLadderGame";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import GameModal from "@presentation/components/games/GameModal.vue";
 import BoardIcon from "./BoardIcon.vue";
 import PlayerPawn from "./PlayerPawn.vue";
@@ -33,7 +34,7 @@ const winnerMessage = computed(() =>
 
 const statusText = computed(() => {
   if (store.isAnimating && store.currentPlayer && store.rolledDice !== null) {
-    return `${store.currentPlayer.name}: تاس ${store.rolledDice} 🎲 …`;
+    return `${store.currentPlayer.name}: تاس ${store.rolledDice} …`;
   }
   return store.lastTurn ? describeTurn(store.lastTurn) : null;
 });
@@ -64,11 +65,12 @@ function describeTurn(turn: TurnResult): string {
 
       <button
         type="button"
-        class="w-full rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-500/90 px-4 py-3 font-medium text-white transition hover:bg-rose-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="!store.canRoll"
         @click="store.rollDice()"
       >
-        {{ store.isAnimating ? "در حال حرکت…" : "🎲 انداختن تاس" }}
+        <AppIcon v-if="!store.isAnimating" name="dice" size="md" aria-hidden="true" />
+        {{ store.isAnimating ? "در حال حرکت…" : "انداختن تاس" }}
       </button>
 
       <p v-if="statusText" class="flex items-start gap-1.5 text-sm text-slate-600 dark:text-slate-300" aria-live="polite">
@@ -107,7 +109,7 @@ function describeTurn(turn: TurnResult): string {
 
     <GameModal
       v-if="store.winner"
-      :title="`🏆 ${store.winner.name} برنده شد`"
+      :title="`${store.winner.name} برنده شد`"
       :message="winnerMessage"
       primary-label="بازی دوباره"
       secondary-label="بازگشت به تنظیمات"

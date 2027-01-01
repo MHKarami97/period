@@ -7,6 +7,7 @@ import { SymptomPatternAnalyzer } from "@domain/insights/SymptomPatternAnalyzer"
 import { tagLabel } from "@domain/insights/SymptomTags";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { useJalali } from "@presentation/composables/useJalali";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const cycleStore = useCycleStore();
 const symptomStore = useSymptomStore();
@@ -119,7 +120,7 @@ const temperatureLine = computed(() => {
           class="rounded-2xl p-3 text-sm leading-6 ring-1"
           :class="alert.severity === 'warning' ? 'bg-amber-50 text-amber-900 ring-amber-200/80 dark:bg-amber-500/10 dark:text-amber-100 dark:ring-amber-500/25' : 'bg-sky-50 text-sky-900 ring-sky-200/80 dark:bg-sky-500/10 dark:text-sky-100 dark:ring-sky-500/25'"
         >
-          {{ alert.severity === "warning" ? "⚠️" : "ℹ️" }} {{ alert.text }}
+          <AppIcon :name="alert.severity === 'warning' ? 'warning' : 'info'" size="sm" class="mt-0.5 shrink-0" aria-hidden="true" /> <span>{{ alert.text }}</span>
         </li>
       </ul>
       <p class="text-[11px] leading-5 text-slate-400 dark:text-slate-500">این‌ها غربالگری ساده‌ی داده‌های خودتان‌اند، نه تشخیص پزشکی.</p>
@@ -129,7 +130,7 @@ const temperatureLine = computed(() => {
       <h2 class="text-base font-medium text-slate-900 dark:text-slate-100">الگوهای علائم</h2>
       <ul v-if="analysis.insights.length > 0" class="flex flex-col gap-2">
         <li v-for="insight in analysis.insights" :key="insight.id" class="flex items-start gap-2 rounded-2xl bg-slate-50 p-3 text-sm leading-6 text-slate-700 ring-1 ring-slate-200/70 dark:bg-slate-800/60 dark:text-slate-200 dark:ring-slate-700/60">
-          <span aria-hidden="true">{{ insight.icon }}</span>
+          <AppIcon :name="insight.icon" size="sm" class="mt-0.5 shrink-0" aria-hidden="true" />
           <span>{{ insight.text }}</span>
         </li>
       </ul>
@@ -140,7 +141,7 @@ const temperatureLine = computed(() => {
           {{ tagLabel(item.tag) }} · {{ item.count.toLocaleString("fa-IR") }}
         </span>
       </div>
-      <p v-if="analysis.averageSleep !== null" class="text-xs text-slate-500 dark:text-slate-400">😴 میانگین خواب ۱۴ روز اخیر: {{ fa(analysis.averageSleep, "ساعت") }}</p>
+      <p v-if="analysis.averageSleep !== null" class="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400"><AppIcon name="moon" size="xs" aria-hidden="true" /> میانگین خواب ۱۴ روز اخیر: {{ fa(analysis.averageSleep, "ساعت") }}</p>
     </section>
 
     <section v-if="temperatureLine" class="flex flex-col gap-2 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">

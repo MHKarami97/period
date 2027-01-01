@@ -6,6 +6,7 @@ import { HamdelWeeklyPlan } from "@domain/home/HamdelWeeklyPlan";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { jalaliYearlyCalendar } from "@infrastructure/calendar/JalaliYearlyCalendar";
 import { useJalali } from "@presentation/composables/useJalali";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const STORAGE_KEY = "mahak:weekly-plan-done:v1";
 
@@ -46,7 +47,10 @@ function toggle(date: DateOnly, id: string): void {
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-4">
     <div class="flex items-center justify-between gap-2">
-      <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">🗓 برنامه‌ی هفتگی محبت</h1>
+      <h1 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
+        <AppIcon name="plan" size="md" />
+        <span>برنامه‌ی هفتگی محبت</span>
+      </h1>
       <RouterLink :to="{ name: 'hamdel' }" class="text-xs font-semibold text-teal-600 hover:underline dark:text-teal-300">همدل ←</RouterLink>
     </div>
     <p class="text-sm leading-6 text-slate-500 dark:text-slate-400">برای هر روز یک کار کوچک از یادداشت‌های خودت. {{ doneCount.toLocaleString("fa-IR") }} از ۷ کار انجام شده است.</p>
@@ -58,7 +62,10 @@ function toggle(date: DateOnly, id: string): void {
           <RouterLink :to="item.suggestion.to" class="flex min-w-0 flex-1 flex-col gap-0.5">
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">{{ toJalaliLabel(item.date, "EEEE d MMMM") }}{{ item.date.isSameDay(today) ? " · امروز" : "" }}</span>
             <span class="text-sm leading-6 text-slate-800 dark:text-slate-100" :class="done.has(keyOf(item.date, item.suggestion.id)) ? 'line-through opacity-60' : ''">
-              <span aria-hidden="true">{{ item.suggestion.icon }}</span> {{ item.suggestion.text }}
+              <span class="inline-flex items-center gap-1.5">
+                <AppIcon :name="item.suggestion.icon" size="sm" class="shrink-0 text-rose-500 dark:text-rose-300" aria-hidden="true" />
+                <span>{{ item.suggestion.text }}</span>
+              </span>
             </span>
           </RouterLink>
         </div>

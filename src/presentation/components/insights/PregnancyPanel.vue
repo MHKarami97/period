@@ -7,6 +7,7 @@ import { PregnancyCalculator } from "@domain/health/PregnancyProgress";
 import { CyclePredictionService } from "@domain/services/CyclePredictionService";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { useJalali } from "@presentation/composables/useJalali";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const hamdelStore = useHamdelStore();
 const cycleStore = useCycleStore();
@@ -66,15 +67,15 @@ const TRIMESTER_LABELS: Readonly<Record<1 | 2 | 3, string>> = { 1: "سه‌ما�
 
     <section class="grid grid-cols-1 gap-2 sm:grid-cols-2">
       <RouterLink :to="{ name: 'hamdel-section', params: { section: 'pregnancy' } }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
-        <span class="text-2xl" aria-hidden="true">🤰</span>
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300" aria-hidden="true"><AppIcon name="pregnancy" size="lg" /></span>
         <span class="text-sm font-bold text-slate-800 dark:text-slate-100">ثبت یا ویرایش بارداری</span>
       </RouterLink>
       <RouterLink :to="{ name: 'hamdel-section', params: { section: 'fetalMovement' } }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800">
-        <span class="text-2xl" aria-hidden="true">👶</span>
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300" aria-hidden="true"><AppIcon name="baby" size="lg" /></span>
         <span class="text-sm font-bold text-slate-800 dark:text-slate-100">شمارش حرکات جنین</span>
       </RouterLink>
       <RouterLink :to="{ name: 'hamyar-guide', params: { guideId: 'motherhood' } }" class="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 transition hover:ring-rose-300 active:scale-[0.99] dark:bg-slate-900 dark:ring-slate-800 sm:col-span-2">
-        <span class="text-2xl" aria-hidden="true">🌸</span>
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300" aria-hidden="true"><AppIcon name="flower" size="lg" /></span>
         <span class="text-sm font-bold text-slate-800 dark:text-slate-100">راهنمای «مادر شدن» در همیار</span>
       </RouterLink>
     </section>

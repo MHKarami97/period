@@ -11,6 +11,7 @@ import { jalaliYearlyCalendar } from "@infrastructure/calendar/JalaliYearlyCalen
 import { HamdelReportService } from "@infrastructure/pdf/HamdelReportService";
 import DistributionBars from "@presentation/components/hamdel/DistributionBars.vue";
 import TrendBars from "@presentation/components/hamdel/TrendBars.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import { useToast } from "@presentation/composables/useToast";
 
 const GRANULARITY_OPTIONS: readonly { id: TrendGranularity; label: string }[] = [
@@ -61,7 +62,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-4">
     <div class="flex items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">📊 آمار و گزارش PDF</h1>
+      <h1 class="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-slate-100"><AppIcon name="chart" size="md" /><span>آمار و گزارش PDF</span></h1>
       <RouterLink :to="{ name: 'hamdel' }" class="rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">همدل ←</RouterLink>
     </div>
 
@@ -150,7 +151,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
         <ul class="flex flex-wrap gap-2">
           <li v-for="item in filledSections" :key="item.section">
             <RouterLink :to="`/app/hamdel/${item.section}`" class="flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">
-              {{ item.icon }} {{ item.title }} <span class="text-slate-400">{{ formatNumber(item.count) }}</span>
+              <AppIcon :name="item.icon" size="xs" /> <span>{{ item.title }}</span> <span class="text-slate-400">{{ formatNumber(item.count) }}</span>
             </RouterLink>
           </li>
         </ul>

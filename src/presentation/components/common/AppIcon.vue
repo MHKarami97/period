@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { LUCIDE_ICON_PATHS } from "./iconPaths";
+
 const props = withDefaults(
   defineProps<{
     name: string;
@@ -10,6 +13,8 @@ const props = withDefaults(
     filled: false,
   },
 );
+
+const lucidePaths = computed(() => LUCIDE_ICON_PATHS[props.name] ?? null);
 
 const sizeClasses = {
   xs: "h-3.5 w-3.5",
@@ -31,9 +36,14 @@ const sizeClasses = {
     :class="[sizeClasses[props.size], 'shrink-0 transition-transform duration-200']"
     aria-hidden="true"
   >
+    <!-- Vendored Lucide geometry (see iconPaths.ts) -->
+    <g v-if="lucidePaths">
+      <path v-for="(d, index) in lucidePaths" :key="index" :d="d" />
+    </g>
+
     <!-- 1. GAMES -->
     <!-- Daily Challenges: Target with Dart -->
-    <g v-if="name === 'daily-challenges' || name === 'target'">
+    <g v-else-if="name === 'daily-challenges' || name === 'target'">
       <circle cx="12" cy="12" r="10" />
       <circle cx="12" cy="12" r="6" />
       <circle cx="12" cy="12" r="2" :fill="filled ? 'currentColor' : 'none'" />
@@ -365,6 +375,93 @@ const sizeClasses = {
     <g v-else-if="name === 'search'">
       <circle cx="11" cy="11" r="7" />
       <path d="M21 21l-4.35-4.35" />
+    </g>
+
+    <!-- Pregnancy: Stroller -->
+    <g v-else-if="name === 'pregnancy' || name === 'stroller'">
+      <circle cx="8" cy="19" r="2" />
+      <circle cx="18" cy="19" r="2" />
+      <path d="M3 5h3l2.5 9h9.5a2 2 0 002-1.5l1.5-6.5H7.5" />
+      <path d="M12 8a2.5 2.5 0 012.5 2.5" />
+    </g>
+
+    <!-- Bandage / Symptoms -->
+    <g v-else-if="name === 'bandage' || name === 'symptoms'">
+      <path d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7z" />
+      <path d="M8.5 8.5l7 7" />
+    </g>
+
+    <!-- Meditation / Mindfulness -->
+    <g v-else-if="name === 'meditation'">
+      <circle cx="12" cy="4.5" r="2.5" />
+      <path d="M12 8.5v4" />
+      <path d="M8 12.5l4 2 4-2" />
+      <path d="M6 18c1.8 1.6 3.9 2.4 6 2.4s4.2-.8 6-2.4" />
+    </g>
+
+    <!-- Headache / Migraine -->
+    <g v-else-if="name === 'headache'">
+      <path d="M12 3.5A7 7 0 0119 10.5c0 2.5-1.2 4.3-2.8 5.5V19H9.8v-3c-1.6-1.2-2.8-3-2.8-5.5A7 7 0 0112 3.5z" />
+      <path d="M8.5 9h7" />
+    </g>
+
+    <!-- Nausea -->
+    <g v-else-if="name === 'nausea'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9 10h.01M15 10h.01" />
+      <path d="M8 15.5c1.3-1.6 2.3-1.6 4 0s2.7 1.6 4 0" />
+    </g>
+
+    <!-- Moods -->
+    <g v-else-if="name === 'mood-happy'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 10h.01M15.5 10h.01" />
+      <path d="M7.8 14.2c1.2 1.9 2.7 2.8 4.2 2.8s3-.9 4.2-2.8" />
+    </g>
+
+    <g v-else-if="name === 'mood-calm'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 9.5h.01M15.5 9.5h.01" />
+      <path d="M8.5 15h7" />
+    </g>
+
+    <g v-else-if="name === 'mood-sensitive'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 11h.01M15.5 11h.01" />
+      <path d="M7.4 7.6c1 .8 2.1 1.2 3.2 1.2M16.6 7.6c-1 .8-2.1 1.2-3.2 1.2" />
+      <path d="M9 16c1-.9 3-.9 5 0" />
+    </g>
+
+    <g v-else-if="name === 'mood-sad'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 10h.01M15.5 10h.01" />
+      <path d="M7.3 7.5c1.1 1 2.2 1.5 3.4 1.5M16.7 7.5c-1.1 1-2.2 1.5-3.4 1.5" />
+      <path d="M8.5 16.6c1.2-1.5 2.4-2.2 3.5-2.2s2.3.7 3.5 2.2" />
+    </g>
+
+    <g v-else-if="name === 'mood-irritated'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M7.6 8.2l3 1.4M16.4 8.2l-3 1.4" />
+      <path d="M9.5 11.4h.01M14.5 11.4h.01" />
+      <path d="M9 15.6h6" />
+    </g>
+
+    <g v-else-if="name === 'mood-anxious'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M7.6 7.6c1 .9 2 1.3 3 1.3M16.4 7.6c-1 .9-2 1.3-3 1.3" />
+      <path d="M9 11.4h.01M15 11.4h.01" />
+      <path d="M8.6 15.6c1-1 2-.6 3.4.2s2.4 1.2 3.4.2" />
+      <path d="M19.3 6.2c.9 1.2 1.2 2 1.2 2.4a1.2 1.2 0 01-2.4 0c0-.4.3-1.2 1.2-2.4z" />
+    </g>
+
+    <g v-else-if="name === 'info'">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5" />
+      <path d="M12 8h.01" />
+    </g>
+
+    <g v-else-if="name === 'circle'">
+      <circle cx="12" cy="12" r="9" />
     </g>
 
     <!-- Fallback / Star -->

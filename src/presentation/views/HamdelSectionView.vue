@@ -9,6 +9,7 @@ import { HamdelValidationError } from "@domain/hamdel/HamdelValidationError";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
 import HamdelEntryCard from "@presentation/components/hamdel/HamdelEntryCard.vue";
 import HamdelEntryForm from "@presentation/components/hamdel/HamdelEntryForm.vue";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import { useToast } from "@presentation/composables/useToast";
 
 const route = useRoute();
@@ -138,7 +139,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
 <template>
   <div v-if="definition" class="mx-auto flex w-full max-w-3xl flex-col gap-4">
     <div class="flex items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{{ definition.icon }} {{ definition.title }}</h1>
+      <h1 class="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-slate-100"><AppIcon :name="definition.icon" size="md" /><span>{{ definition.title }}</span></h1>
       <RouterLink :to="{ name: 'hamdel' }" class="rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">همدل ←</RouterLink>
     </div>
     <p class="-mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{{ definition.description }}</p>
@@ -173,7 +174,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
         @click="isPresetsOpen = !isPresetsOpen"
       >
         <div class="flex items-center gap-2">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-500/15 text-sm text-teal-700 dark:bg-teal-500/25 dark:text-teal-300">💡</span>
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-500/15 text-sm text-teal-700 dark:bg-teal-500/25 dark:text-teal-300"><AppIcon name="lightbulb" size="sm" /></span>
           <span>ایده‌ها و پیشنهادات آماده</span>
           <span class="rounded-full bg-teal-500/15 px-2 py-0.5 text-xs font-semibold text-teal-700 dark:bg-teal-500/25 dark:text-teal-300">
             {{ availablePresets.length.toLocaleString("fa-IR") }} مورد
@@ -206,7 +207,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
             class="absolute left-2.5 flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
             @click="presetSearchText = ''"
           >
-            ✕
+            <AppIcon name="x" size="xs" />
           </button>
         </div>
 
@@ -251,7 +252,7 @@ watch(() => profileStore.activeProfileId, () => void store.ensureLoaded());
           class="absolute left-2.5 flex h-4 w-4 items-center justify-center rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
           @click="searchText = ''"
         >
-          ✕
+          <AppIcon name="x" size="xs" />
         </button>
       </div>
       <div v-if="filterField" class="flex flex-wrap gap-2">

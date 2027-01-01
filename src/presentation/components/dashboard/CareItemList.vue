@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CareItem } from "@domain/home/PhaseCareAdvisor";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 defineProps<{
   items: readonly CareItem[];
@@ -18,7 +19,7 @@ defineProps<{
           : 'bg-slate-50 ring-slate-200/70 dark:bg-slate-800/60 dark:ring-slate-700/60'
       "
     >
-      <span class="mt-0.5 text-lg leading-6" aria-hidden="true">{{ item.icon }}</span>
+      <AppIcon :name="item.icon" size="sm" class="mt-0.5" aria-hidden="true" />
       <span class="flex min-w-0 flex-1 flex-col gap-0.5">
         <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">{{ item.categoryLabel }}</span>
         <span class="text-sm leading-6 text-slate-800 dark:text-slate-100">{{ item.text }}</span>

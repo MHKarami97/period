@@ -5,6 +5,7 @@ import { useHamdelStore } from "@application/stores/hamdelStore";
 import { DateOnly } from "@domain/valueObjects/DateOnly";
 import { requestNotificationPermission, useMedicationReminders } from "@presentation/composables/useMedicationReminders";
 import { useJalali } from "@presentation/composables/useJalali";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const hamdelStore = useHamdelStore();
 const { toJalaliLabel } = useJalali();
@@ -15,10 +16,10 @@ const permission = ref<NotificationPermission | "unsupported">(typeof Notificati
 onMounted(() => void hamdelStore.ensureLoaded());
 
 const SECTIONS = [
-  { id: "appointments", label: "وقت پزشک", icon: "🩺" },
-  { id: "labs", label: "آزمایش‌ها", icon: "🧪" },
-  { id: "medications", label: "داروها", icon: "💊" },
-  { id: "pregnancy", label: "بارداری", icon: "🤰" },
+  { id: "appointments", label: "وقت پزشک", icon: "stethoscope" },
+  { id: "labs", label: "آزمایش‌ها", icon: "test-tube" },
+  { id: "medications", label: "داروها", icon: "pill" },
+  { id: "pregnancy", label: "بارداری", icon: "pregnancy" },
 ] as const;
 
 const upcomingAppointments = computed(() => {
@@ -62,7 +63,7 @@ async function askPermission(): Promise<void> {
       </ul>
 
       <div v-if="permission !== 'unsupported'" class="flex flex-col gap-1.5 rounded-2xl bg-sky-50 p-3 text-xs leading-5 text-sky-900 ring-1 ring-sky-200/80 dark:bg-sky-500/10 dark:text-sky-100 dark:ring-sky-500/25">
-        <template v-if="permission === 'granted'">🔔 اعلان دارو فعال است. فقط وقتی برنامه باز یا در پس‌زمینه‌ی دستگاه زنده باشد کار می‌کند (سرور اعلان ندارد).</template>
+        <template v-if="permission === 'granted'"><AppIcon name="bell" size="xs" class="-mt-0.5 inline-block" aria-hidden="true" /> اعلان دارو فعال است. فقط وقتی برنامه باز یا در پس‌زمینه‌ی دستگاه زنده باشد کار می‌کند (سرور اعلان ندارد).</template>
         <template v-else-if="permission === 'denied'">اعلان برای این برنامه در مرورگر بسته شده؛ از تنظیمات مرورگر یا دستگاه باید باز شود.</template>
         <template v-else>
           <span>برای یادآوری ساعت مصرف، اجازه‌ی اعلان بده. اعلان فقط وقتی برنامه باز یا در پس‌زمینه زنده است نمایش داده می‌شود.</span>
@@ -76,7 +77,7 @@ async function askPermission(): Promise<void> {
       <p v-if="upcomingAppointments.length === 0" class="text-sm text-slate-500 dark:text-slate-400">ویزیتی ثبت نشده است.</p>
       <ul v-else class="flex flex-col gap-2">
         <li v-for="entry in upcomingAppointments" :key="entry.id" class="flex items-center justify-between gap-2 rounded-2xl bg-slate-50 p-3 text-sm ring-1 ring-slate-200/70 dark:bg-slate-800/60 dark:ring-slate-700/60">
-          <span class="truncate font-bold text-slate-900 dark:text-slate-100">🩺 {{ entry.valueOf("title") }}</span>
+          <span class="inline-flex min-w-0 items-center gap-1.5 truncate font-bold text-slate-900 dark:text-slate-100"><AppIcon name="stethoscope" size="sm" class="shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" /> <span class="truncate">{{ entry.valueOf("title") }}</span></span>
           <span class="shrink-0 text-xs text-slate-500 dark:text-slate-400">{{ toJalaliLabel(DateOnly.fromIsoString(entry.valueOf("date"))) }}</span>
         </li>
       </ul>
@@ -91,7 +92,7 @@ async function askPermission(): Promise<void> {
           :to="{ name: 'hamdel-section', params: { section: section.id } }"
           class="flex flex-col items-center gap-1 rounded-2xl bg-slate-50 p-3 text-center ring-1 ring-slate-200/70 transition hover:ring-teal-400 active:scale-95 dark:bg-slate-800/60 dark:ring-slate-700/60"
         >
-          <span class="text-2xl" aria-hidden="true">{{ section.icon }}</span>
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-500/10 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300" aria-hidden="true"><AppIcon :name="section.icon" size="lg" /></span>
           <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ section.label }}</span>
           <span class="text-[11px] text-slate-400">{{ hamdelStore.countOf(section.id).toLocaleString("fa-IR") }} مورد</span>
         </RouterLink>

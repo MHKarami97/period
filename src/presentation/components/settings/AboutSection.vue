@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 import { useReleaseNotesStore } from "@application/stores/releaseNotesStore";
 
 const SITE_URL = "https://mhkarami97.ir";
@@ -13,10 +14,11 @@ const releaseNotes = useReleaseNotesStore();
     </p>
     <button
       type="button"
-      class="w-fit rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+      class="inline-flex w-fit items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
       @click="releaseNotes.startReview()"
     >
-      ✨ تازه‌های برنامه
+      <AppIcon name="sparkles" size="sm" class="text-amber-500 dark:text-amber-400" />
+      <span>تازه‌های برنامه</span>
     </button>
     <a
       :href="SITE_URL"

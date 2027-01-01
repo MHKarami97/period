@@ -8,6 +8,7 @@ import { DateOnly } from "@domain/valueObjects/DateOnly";
 import type { HamdelEntry } from "@domain/hamdel/HamdelEntry";
 import ConfirmDialog from "@presentation/components/shared/ConfirmDialog.vue";
 import { useToast } from "@presentation/composables/useToast";
+import AppIcon from "@presentation/components/common/AppIcon.vue";
 
 const store = useHamdelStore();
 const profileStore = useProfileStore();
@@ -121,7 +122,10 @@ watch(selectedContext, () => closeForm());
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-5">
     <div class="flex items-center justify-between gap-3">
-      <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">🧭 نکات و آمادگی قبل از ملاقات</h1>
+      <h1 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-slate-100">
+        <AppIcon name="compass" size="md" />
+        <span>نکات و آمادگی قبل از ملاقات</span>
+      </h1>
       <RouterLink :to="{ name: 'hamdel' }" class="rounded-lg px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">همدل ←</RouterLink>
     </div>
     <p class="-mt-3 text-xs leading-6 text-slate-500 dark:text-slate-400">
@@ -140,7 +144,7 @@ watch(selectedContext, () => closeForm());
         :class="item.id === selectedContext ? 'bg-teal-500/15 text-teal-700 ring-2 ring-teal-500 dark:text-teal-300' : 'bg-white text-slate-600 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800'"
         @click="selectedContext = item.id"
       >
-        <span class="text-2xl">{{ item.icon }}</span>
+        <AppIcon :name="item.icon" size="lg" />
         <span class="font-bold">{{ item.label }}</span>
       </button>
     </div>
@@ -149,7 +153,8 @@ watch(selectedContext, () => closeForm());
     <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-          <span>📝 یادداشت‌های اختصاصی شما برای {{ context.label }}</span>
+          <AppIcon name="note" size="sm" />
+          <span>یادداشت‌های اختصاصی شما برای {{ context.label }}</span>
           <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-normal text-slate-500 dark:bg-slate-800 dark:text-slate-400">
             {{ ownNotes.length.toLocaleString("fa-IR") }}
           </span>
@@ -221,8 +226,9 @@ watch(selectedContext, () => closeForm());
 
     <!-- 2. SMART GUIDANCE / BRIEF GROUPS -->
     <div class="flex items-center justify-between gap-2 pt-1">
-      <h2 class="text-sm font-bold text-slate-800 dark:text-slate-200">
-        💡 راهنمای هوشمند سیستم برای {{ context.label }}
+      <h2 class="flex items-center gap-1.5 text-sm font-bold text-slate-800 dark:text-slate-200">
+        <AppIcon name="lightbulb" size="sm" />
+        <span>راهنمای هوشمند سیستم برای {{ context.label }}</span>
       </h2>
       <button
         v-if="groups.length > 0"
@@ -235,7 +241,7 @@ watch(selectedContext, () => closeForm());
     </div>
 
     <section v-for="group in groups" :key="group.key" class="flex flex-col gap-2 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-      <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">{{ group.icon }} {{ group.title }}</h3>
+      <h3 class="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100"><AppIcon :name="group.icon" size="sm" /><span>{{ group.title }}</span></h3>
       <ul class="flex list-disc flex-col gap-1 ps-5 text-sm leading-7 text-slate-700 dark:text-slate-200">
         <li v-for="line in group.lines" :key="line">{{ line }}</li>
       </ul>
