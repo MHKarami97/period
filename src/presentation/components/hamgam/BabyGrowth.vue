@@ -73,7 +73,7 @@ const chartPoints = computed<readonly ChartPoint[]>(() =>
       return {
         ageMonths,
         value,
-        label: `${toJalaliLabel(DateOnly.fromIsoString(record.dateIso))} (${ageMonths.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} Ã™â€¦Ã˜Â§Ã™â€¡ÃšÂ¯Ã›Å’)`,
+        label: `${toJalaliLabel(DateOnly.fromIsoString(record.dateIso))} (${ageMonths.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} ماهگی)`,
       };
     })
     .filter((point): point is ChartPoint => point !== null && isWithinGrowthAge(point.ageMonths)),
@@ -128,7 +128,7 @@ const latestAgeLabel = computed<string>(() => {
   const latest = latestForSelected.value;
   if (!latest) return "";
   const months = ageInMonthsAt(latest.dateIso);
-  return `${months.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} Ã™â€¦Ã˜Â§Ã™â€¡ÃšÂ¯Ã›Å’`;
+  return `${months.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} ماهگی`;
 });
 
 const fa = (value: number, digits = 1): string => value.toLocaleString("fa-IR", { maximumFractionDigits: digits });
@@ -169,10 +169,10 @@ async function submit(): Promise<void> {
       },
       editingId.value ?? undefined,
     );
-    showToast(editingId.value ? "Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã˜Â¨Ã™â€¡Ã¢â‚¬Å’Ã˜Â±Ã™Ë†Ã˜Â²Ã˜Â±Ã˜Â³Ã˜Â§Ã™â€ Ã›Å’ Ã˜Â´Ã˜Â¯." : "Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã˜Â«Ã˜Â¨Ã˜Âª Ã˜Â´Ã˜Â¯.");
+    showToast(editingId.value ? "اندازه‌گیری به‌روزرسانی شد." : "اندازه‌گیری ثبت شد.");
     resetForm();
   } catch (error) {
-    formError.value = error instanceof Error ? error.message : "Ã˜Â«Ã˜Â¨Ã˜Âª Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã˜Â§Ã™â€ Ã˜Â¬Ã˜Â§Ã™â€¦ Ã™â€ Ã˜Â´Ã˜Â¯.";
+    formError.value = error instanceof Error ? error.message : "ثبت اندازه‌گیری انجام نشد.";
   } finally {
     isSaving.value = false;
   }
@@ -184,9 +184,9 @@ async function confirmDelete(): Promise<void> {
   try {
     await hamgamStore.removeMeasurement(id);
     if (editingId.value === id) resetForm();
-    showToast("Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã˜Â­Ã˜Â°Ã™Â Ã˜Â´Ã˜Â¯.");
+    showToast("اندازه‌گیری حذف شد.");
   } catch {
-    showToast("Ã˜Â­Ã˜Â°Ã™Â Ã˜Â§Ã™â€ Ã˜Â¬Ã˜Â§Ã™â€¦ Ã™â€ Ã˜Â´Ã˜Â¯Ã˜â€º Ã˜Â¯Ã™Ë†Ã˜Â¨Ã˜Â§Ã˜Â±Ã™â€¡ Ã˜ÂªÃ™â€žÃ˜Â§Ã˜Â´ ÃšÂ©Ã™â€ Ã›Å’Ã˜Â¯.");
+    showToast("حذف انجام نشد؛ دوباره تلاش کنید.");
   } finally {
     deleteId.value = null;
   }
@@ -201,61 +201,61 @@ watch(
 <template>
   <div class="flex flex-col gap-4">
     <!-- Measurement form -->
-    <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="Ã˜Â«Ã˜Â¨Ã˜Âª Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã™â€ Ã™Ë†Ã˜Â²Ã˜Â§Ã˜Â¯">
+    <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="ثبت اندازه‌گیری نوزاد">
       <div class="flex items-center justify-between gap-2">
         <h2 class="inline-flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
           <AppIcon name="ruler" size="md" class="text-teal-500 dark:text-teal-300" aria-hidden="true" />
-          {{ editingId ? "Ã™Ë†Ã›Å’Ã˜Â±Ã˜Â§Ã›Å’Ã˜Â´ Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’" : "Ã˜Â«Ã˜Â¨Ã˜Âª Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã˜Â¬Ã˜Â¯Ã›Å’Ã˜Â¯" }}
+          {{ editingId ? "ویرایش اندازه‌گیری" : "ثبت اندازه‌گیری جدید" }}
         </h2>
-        <button v-if="editingId" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400" @click="resetForm">Ã˜Â§Ã™â€ Ã˜ÂµÃ˜Â±Ã˜Â§Ã™Â</button>
+        <button v-if="editingId" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400" @click="resetForm">انصراف</button>
       </div>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div class="flex flex-col gap-1.5">
-          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Ã˜ÂªÃ˜Â§Ã˜Â±Ã›Å’Ã˜Â® Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’</span>
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">تاریخ اندازه‌گیری</span>
           <JalaliDatePicker v-model="formDate" />
         </div>
         <p class="flex items-end text-[11px] leading-5 text-slate-500 dark:text-slate-400">
-          Ã˜Â³Ã™â€  ÃšÂ©Ã™Ë†Ã˜Â¯ÃšÂ© Ã˜Â¯Ã˜Â± Ã˜Â§Ã›Å’Ã™â€  Ã˜ÂªÃ˜Â§Ã˜Â±Ã›Å’Ã˜Â®: {{ formDate.isBefore(DateOnly.fromIsoString(baby.birthDateIso)) ? "Ã™â€šÃ˜Â¨Ã™â€ž Ã˜Â§Ã˜Â² Ã˜ÂªÃ™Ë†Ã™â€žÃ˜Â¯" : `${fa(ageInMonthsAt(formDate.toIsoString()))} Ã™â€¦Ã˜Â§Ã™â€¡` }}
+          سن کودک در این تاریخ: {{ formDate.isBefore(DateOnly.fromIsoString(baby.birthDateIso)) ? "قبل از تولد" : `${fa(ageInMonthsAt(formDate.toIsoString()))} ماه` }}
         </p>
       </div>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <label class="flex flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-          Ã™Ë†Ã˜Â²Ã™â€  (ÃšÂ©Ã›Å’Ã™â€žÃ™Ë†ÃšÂ¯Ã˜Â±Ã™â€¦)
-          <input v-model="form.weightKg" type="number" inputmode="decimal" step="0.01" min="0.5" max="60" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="Ã™â€¦Ã˜Â«Ã™â€žÃ˜Â§Ã™â€¹ Ã›ÂµÃ™Â«Ã›Â¸" />
+          وزن (کیلوگرم)
+          <input v-model="form.weightKg" type="number" inputmode="decimal" step="0.01" min="0.5" max="60" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="مثلاً ۵٫۸" />
         </label>
         <label class="flex flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-          Ã™â€šÃ˜Â¯ (Ã˜Â³Ã˜Â§Ã™â€ Ã˜ÂªÃ›Å’Ã¢â‚¬Å’Ã™â€¦Ã˜ÂªÃ˜Â±)
-          <input v-model="form.heightCm" type="number" inputmode="decimal" step="0.1" min="20" max="150" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="Ã™â€¦Ã˜Â«Ã™â€žÃ˜Â§Ã™â€¹ Ã›Â¶Ã›Â°Ã™Â«Ã›Âµ" />
+          قد (سانتی‌متر)
+          <input v-model="form.heightCm" type="number" inputmode="decimal" step="0.1" min="20" max="150" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="مثلاً ۶۰٫۵" />
         </label>
         <label class="flex flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-          Ã˜Â¯Ã™Ë†Ã˜Â± Ã˜Â³Ã˜Â± (Ã˜Â³Ã˜Â§Ã™â€ Ã˜ÂªÃ›Å’Ã¢â‚¬Å’Ã™â€¦Ã˜ÂªÃ˜Â±)
-          <input v-model="form.headCm" type="number" inputmode="decimal" step="0.1" min="15" max="70" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="Ã™â€¦Ã˜Â«Ã™â€žÃ˜Â§Ã™â€¹ Ã›Â³Ã›Â¹" />
+          دور سر (سانتی‌متر)
+          <input v-model="form.headCm" type="number" inputmode="decimal" step="0.1" min="15" max="70" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="مثلاً ۳۹" />
         </label>
       </div>
 
       <label class="flex flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-        Ã›Å’Ã˜Â§Ã˜Â¯Ã˜Â¯Ã˜Â§Ã˜Â´Ã˜Âª (Ã˜Â§Ã˜Â®Ã˜ÂªÃ›Å’Ã˜Â§Ã˜Â±Ã›Å’)
-        <input v-model="form.note" type="text" maxlength="500" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="Ã™â€¦Ã˜Â«Ã™â€žÃ˜Â§Ã™â€¹ Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã˜Â¯Ã˜Â± Ã™Ë†Ã›Å’Ã˜Â²Ã›Å’Ã˜Âª Ã™â€¦Ã˜Â§Ã™â€¡Ã˜Â§Ã™â€ Ã™â€¡ Ã™â€¦Ã˜Â±ÃšÂ©Ã˜Â² Ã˜Â¨Ã™â€¡Ã˜Â¯Ã˜Â§Ã˜Â´Ã˜Âª" />
+        یادداشت (اختیاری)
+        <input v-model="form.note" type="text" maxlength="500" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="مثلاً اندازه‌گیری در ویزیت ماهانه مرکز بهداشت" />
       </label>
 
       <p v-if="formError" class="text-xs text-rose-600 dark:text-rose-300">{{ formError }}</p>
 
       <button type="button" :disabled="isSaving" class="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700 active:scale-[0.99] disabled:opacity-60" @click="submit">
         <AppIcon :name="editingId ? 'save' : 'plus'" size="sm" aria-hidden="true" />
-        {{ editingId ? "Ã˜Â°Ã˜Â®Ã›Å’Ã˜Â±Ã™â€¡ Ã˜ÂªÃ˜ÂºÃ›Å’Ã›Å’Ã˜Â±Ã˜Â§Ã˜Âª" : "Ã˜Â«Ã˜Â¨Ã˜Âª Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’" }}
+        {{ editingId ? "ذخیره تغییرات" : "ثبت اندازه‌گیری" }}
       </button>
     </section>
 
     <!-- Chart + evaluation -->
-    <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="Ã™â€ Ã™â€¦Ã™Ë†Ã˜Â¯Ã˜Â§Ã˜Â± Ã˜Â±Ã˜Â´Ã˜Â¯ Ã™Ë† Ã™â€¦Ã™â€šÃ˜Â§Ã›Å’Ã˜Â³Ã™â€¡ Ã˜Â¨Ã˜Â§ Ã™â€¦Ã˜Â­Ã˜Â¯Ã™Ë†Ã˜Â¯Ã™â€¡ Ã˜Â·Ã˜Â¨Ã›Å’Ã˜Â¹Ã›Å’">
+    <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="نمودار رشد و مقایسه با محدوده طبیعی">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="inline-flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
           <AppIcon name="chart" size="md" class="text-rose-500 dark:text-rose-300" aria-hidden="true" />
-          Ã™â€ Ã™â€¦Ã™Ë†Ã˜Â¯Ã˜Â§Ã˜Â± Ã˜Â±Ã˜Â´Ã˜Â¯ Ã™Ë† Ã™â€¦Ã™â€šÃ˜Â§Ã›Å’Ã˜Â³Ã™â€¡ Ã˜Â¨Ã˜Â§ Ã˜Â§Ã˜Â³Ã˜ÂªÃ˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â±Ã˜Â¯
+          نمودار رشد و مقایسه با استاندارد
         </h2>
-        <div class="flex rounded-lg bg-slate-100 p-0.5 text-[11px] dark:bg-slate-800" role="tablist" aria-label="Ã˜Â§Ã™â€ Ã˜ÂªÃ˜Â®Ã˜Â§Ã˜Â¨ Ã˜Â´Ã˜Â§Ã˜Â®Ã˜Âµ Ã˜Â±Ã˜Â´Ã˜Â¯">
+        <div class="flex rounded-lg bg-slate-100 p-0.5 text-[11px] dark:bg-slate-800" role="tablist" aria-label="انتخاب شاخص رشد">
           <button
             v-for="metric in (['weight', 'height', 'head'] as const)"
             :key="metric"
@@ -266,26 +266,26 @@ watch(
             :class="selectedMetric === metric ? 'bg-white text-teal-700 shadow-sm dark:bg-slate-700 dark:text-teal-200' : 'text-slate-500 dark:text-slate-400'"
             @click="selectedMetric = metric"
           >
-            {{ metric === "weight" ? "Ã™Ë†Ã˜Â²Ã™â€ " : metric === "height" ? "Ã™â€šÃ˜Â¯" : "Ã˜Â¯Ã™Ë†Ã˜Â± Ã˜Â³Ã˜Â±" }}
+            {{ metric === "weight" ? "وزن" : metric === "height" ? "قد" : "دور سر" }}
           </button>
         </div>
       </div>
 
       <div v-if="measurements.length === 0" class="rounded-xl bg-slate-50 p-5 text-center text-xs leading-6 text-slate-500 dark:bg-slate-800/50 dark:text-slate-400">
-        Ã˜Â§Ã™Ë†Ã™â€žÃ›Å’Ã™â€  Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ {{ baby.name }} Ã˜Â±Ã˜Â§ Ã˜Â«Ã˜Â¨Ã˜Âª ÃšÂ©Ã™â€ Ã›Å’Ã˜Â¯ Ã˜ÂªÃ˜Â§ Ã™â€ Ã™â€¦Ã™Ë†Ã˜Â¯Ã˜Â§Ã˜Â± Ã˜Â±Ã˜Â´Ã˜Â¯ Ã™Ë† Ã™â€¦Ã™â€šÃ˜Â§Ã›Å’Ã˜Â³Ã™â€¡ Ã˜Â¨Ã˜Â§ Ã™â€¦Ã˜Â­Ã˜Â¯Ã™Ë†Ã˜Â¯Ã™â€¡ Ã˜Â·Ã˜Â¨Ã›Å’Ã˜Â¹Ã›Å’ WHO Ã™â€ Ã™â€¦Ã˜Â§Ã›Å’Ã˜Â´ Ã˜Â¯Ã˜Â§Ã˜Â¯Ã™â€¡ Ã˜Â´Ã™Ë†Ã˜Â¯.
+        اولین اندازه‌گیری {{ baby.name }} را ثبت کنید تا نمودار رشد و مقایسه با محدوده طبیعی WHO نمایش داده شود.
       </div>
 
       <template v-else>
         <BabyGrowthChart :metric="selectedMetric" :sex="chartSex" :points="chartPoints" />
         <p v-if="chartPoints.length === 0" class="text-[11px] leading-5 text-slate-500 dark:text-slate-400">
-          Ã˜Â¨Ã˜Â±Ã˜Â§Ã›Å’ Ã˜Â§Ã›Å’Ã™â€  Ã˜Â´Ã˜Â§Ã˜Â®Ã˜Âµ Ã˜Â¯Ã˜Â± Ã›Â° Ã˜ÂªÃ˜Â§ Ã›Â²Ã›Â´ Ã™â€¦Ã˜Â§Ã™â€¡ÃšÂ¯Ã›Å’ Ã˜Â¯Ã˜Â§Ã˜Â¯Ã™â€¡Ã¢â‚¬Å’Ã˜Â§Ã›Å’ Ã˜Â«Ã˜Â¨Ã˜Âª Ã™â€ Ã˜Â´Ã˜Â¯Ã™â€¡ Ã˜Â§Ã˜Â³Ã˜ÂªÃ˜â€º Ã™â€ Ã™â€¦Ã™Ë†Ã˜Â¯Ã˜Â§Ã˜Â± Ã˜Â§Ã˜Â³Ã˜ÂªÃ˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â±Ã˜Â¯ WHO Ã™â€¡Ã™â€¦Ãšâ€ Ã™â€ Ã˜Â§Ã™â€  Ã˜Â¨Ã˜Â±Ã˜Â§Ã›Å’ Ã™â€¦Ã™â€šÃ˜Â§Ã›Å’Ã˜Â³Ã™â€¡ Ã™â€ Ã™â€¦Ã˜Â§Ã›Å’Ã˜Â´ Ã˜Â¯Ã˜Â§Ã˜Â¯Ã™â€¡ Ã™â€¦Ã›Å’Ã¢â‚¬Å’Ã˜Â´Ã™Ë†Ã˜Â¯.
+          برای این شاخص در ۰ تا ۲۴ ماهگی داده‌ای ثبت نشده است؛ نمودار استاندارد WHO همچنان برای مقایسه نمایش داده می‌شود.
         </p>
         <p v-if="baby.sex === 'unknown'" class="rounded-xl bg-amber-50 p-2.5 text-[11px] leading-5 text-amber-800 ring-1 ring-amber-200/70 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/25">
-          Ã˜Â¬Ã™â€ Ã˜Â³Ã›Å’Ã˜Âª Ã™â€ Ã™Ë†Ã˜Â²Ã˜Â§Ã˜Â¯ Ã˜Â¯Ã˜Â± Ã™Â¾Ã˜Â±Ã™Ë†Ã™ÂÃ˜Â§Ã›Å’Ã™â€ž Ã‚Â«Ã™â€ Ã˜Â§Ã™â€¦Ã˜Â´Ã˜Â®Ã˜ÂµÃ‚Â» Ã˜Â«Ã˜Â¨Ã˜Âª Ã˜Â´Ã˜Â¯Ã™â€¡ Ã˜Â§Ã˜Â³Ã˜ÂªÃ˜â€º Ã™â€¦Ã™â€šÃ˜Â§Ã›Å’Ã˜Â³Ã™â€¡ Ã˜Â¨Ã˜Â§ Ã˜Â§Ã˜Â³Ã˜ÂªÃ˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â±Ã˜Â¯ Ã™Â¾Ã˜Â³Ã˜Â±Ã˜Â§Ã™â€  Ã˜Â§Ã™â€ Ã˜Â¬Ã˜Â§Ã™â€¦ Ã™â€¦Ã›Å’Ã¢â‚¬Å’Ã˜Â´Ã™Ë†Ã˜Â¯. Ã˜Â¨Ã˜Â±Ã˜Â§Ã›Å’ Ã˜Â¯Ã™â€šÃ˜Âª Ã˜Â¨Ã›Å’Ã˜Â´Ã˜ÂªÃ˜Â± Ã˜Â¬Ã™â€ Ã˜Â³Ã›Å’Ã˜Âª Ã˜Â±Ã˜Â§ Ã˜Â¯Ã˜Â± Ã™Â¾Ã˜Â±Ã™Ë†Ã™ÂÃ˜Â§Ã›Å’Ã™â€ž Ã™â€ Ã™Ë†Ã˜Â²Ã˜Â§Ã˜Â¯ Ã™Ë†Ã›Å’Ã˜Â±Ã˜Â§Ã›Å’Ã˜Â´ ÃšÂ©Ã™â€ Ã›Å’Ã˜Â¯.
+          جنسیت نوزاد در پروفایل «نامشخص» ثبت شده است؛ مقایسه با استاندارد پسران انجام می‌شود. برای دقت بیشتر جنسیت را در پروفایل نوزاد ویرایش کنید.
         </p>
 
         <div v-if="evaluations.length > 0" class="flex flex-col gap-2">
-          <h3 class="text-xs font-bold text-slate-700 dark:text-slate-200">Ã˜Â¢Ã˜Â®Ã˜Â±Ã›Å’Ã™â€  Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ ({{ toJalaliLabel(DateOnly.fromIsoString(latestForSelected!.dateIso)) }} Ã‚Â· {{ latestAgeLabel }})</h3>
+          <h3 class="text-xs font-bold text-slate-700 dark:text-slate-200">آخرین اندازه‌گیری ({{ toJalaliLabel(DateOnly.fromIsoString(latestForSelected!.dateIso)) }} · {{ latestAgeLabel }})</h3>
           <div v-for="row in evaluations" :key="row.metric" class="flex flex-col gap-1.5 rounded-xl p-3 ring-1" :class="row.tone">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span class="inline-flex items-center gap-1.5">
@@ -298,38 +298,38 @@ watch(
           </div>
         </div>
         <p v-else-if="latestForSelected && !isWithinGrowthAge(ageInMonthsAt(latestForSelected.dateIso))" class="rounded-xl bg-slate-50 p-3 text-xs leading-6 text-slate-500 dark:bg-slate-800/50 dark:text-slate-400">
-          Ã˜Â§Ã˜Â³Ã˜ÂªÃ˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â±Ã˜Â¯Ã™â€¡Ã˜Â§Ã›Å’ WHO Ã˜Â¯Ã˜Â± Ã˜Â§Ã›Å’Ã™â€  Ã˜Â¨Ã˜Â®Ã˜Â´ Ã˜Â¨Ã˜Â±Ã˜Â§Ã›Å’ Ã›Â° Ã˜ÂªÃ˜Â§ Ã›Â²Ã›Â´ Ã™â€¦Ã˜Â§Ã™â€¡ÃšÂ¯Ã›Å’ Ã˜Â§Ã˜Â³Ã˜ÂªÃ˜â€º Ã˜Â¨Ã˜Â±Ã˜Â§Ã›Å’ Ã˜Â³Ã™â€  Ã˜Â¨Ã˜Â§Ã™â€žÃ˜Â§Ã˜ÂªÃ˜Â± Ã˜Â¨Ã˜Â§ Ã™Â¾Ã˜Â²Ã˜Â´ÃšÂ© ÃšÂ©Ã™Ë†Ã˜Â¯ÃšÂ© Ã›Å’Ã˜Â§ Ã™â€¦Ã˜Â±ÃšÂ©Ã˜Â² Ã˜Â¨Ã™â€¡Ã˜Â¯Ã˜Â§Ã˜Â´Ã˜Âª Ã™â€¦Ã˜Â´Ã™Ë†Ã˜Â±Ã˜Âª ÃšÂ©Ã™â€ Ã›Å’Ã˜Â¯.
+          استانداردهای WHO در این بخش برای ۰ تا ۲۴ ماهگی است؛ برای سن بالاتر با پزشک کودک یا مرکز بهداشت مشورت کنید.
         </p>
 
         <p class="text-[11px] leading-5 text-slate-400 dark:text-slate-500">
           {{ GROWTH_DISCLAIMER }}
-          <a :href="GROWTH_SOURCE_URL" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-600 dark:hover:text-teal-300">Ã™â€¦Ã™â€ Ã˜Â¨Ã˜Â¹ Ã˜Â³Ã˜Â§Ã˜Â²Ã™â€¦Ã˜Â§Ã™â€  Ã˜Â¬Ã™â€¡Ã˜Â§Ã™â€ Ã›Å’ Ã˜Â¨Ã™â€¡Ã˜Â¯Ã˜Â§Ã˜Â´Ã˜Âª</a>
+          <a :href="GROWTH_SOURCE_URL" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-600 dark:hover:text-teal-300">منبع سازمان جهانی بهداشت</a>
         </p>
       </template>
     </section>
 
     <!-- History -->
-    <section v-if="measurements.length > 0" class="flex flex-col gap-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="Ã˜ÂªÃ˜Â§Ã˜Â±Ã›Å’Ã˜Â®Ãšâ€ Ã™â€¡ Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’Ã¢â‚¬Å’Ã™â€¡Ã˜Â§">
+    <section v-if="measurements.length > 0" class="flex flex-col gap-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="تاریخچه اندازه‌گیری‌ها">
       <h2 class="inline-flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
         <AppIcon name="history" size="md" class="text-teal-500 dark:text-teal-300" aria-hidden="true" />
-        Ã˜ÂªÃ˜Â§Ã˜Â±Ã›Å’Ã˜Â®Ãšâ€ Ã™â€¡ Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’Ã¢â‚¬Å’Ã™â€¡Ã˜Â§
+        تاریخچه اندازه‌گیری‌ها
       </h2>
       <ul class="flex flex-col gap-2">
         <li v-for="record in [...measurements].reverse()" :key="record.id" class="flex items-start justify-between gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
           <div class="flex min-w-0 flex-col gap-1">
-            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ toJalaliLabel(DateOnly.fromIsoString(record.dateIso)) }} <span class="font-normal text-slate-500 dark:text-slate-400">({{ fa(ageInMonthsAt(record.dateIso)) }} Ã™â€¦Ã˜Â§Ã™â€¡ÃšÂ¯Ã›Å’)</span></span>
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ toJalaliLabel(DateOnly.fromIsoString(record.dateIso)) }} <span class="font-normal text-slate-500 dark:text-slate-400">({{ fa(ageInMonthsAt(record.dateIso)) }} ماهگی)</span></span>
             <div class="flex flex-wrap gap-1.5 text-[10px] text-slate-600 dark:text-slate-300">
-              <span v-if="record.weightKg !== null" class="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">Ã™Ë†Ã˜Â²Ã™â€ : {{ fa(record.weightKg, 2) }} ÃšÂ©Ã›Å’Ã™â€žÃ™Ë†ÃšÂ¯Ã˜Â±Ã™â€¦</span>
-              <span v-if="record.heightCm !== null" class="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">Ã™â€šÃ˜Â¯: {{ fa(record.heightCm) }} Ã˜Â³Ã˜Â§Ã™â€ Ã˜ÂªÃ›Å’Ã¢â‚¬Å’Ã™â€¦Ã˜ÂªÃ˜Â±</span>
-              <span v-if="record.headCm !== null" class="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">Ã˜Â¯Ã™Ë†Ã˜Â± Ã˜Â³Ã˜Â±: {{ fa(record.headCm) }} Ã˜Â³Ã˜Â§Ã™â€ Ã˜ÂªÃ›Å’Ã¢â‚¬Å’Ã™â€¦Ã˜ÂªÃ˜Â±</span>
+              <span v-if="record.weightKg !== null" class="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">وزن: {{ fa(record.weightKg, 2) }} کیلوگرم</span>
+              <span v-if="record.heightCm !== null" class="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">قد: {{ fa(record.heightCm) }} سانتی‌متر</span>
+              <span v-if="record.headCm !== null" class="rounded-full bg-white px-2 py-0.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">دور سر: {{ fa(record.headCm) }} سانتی‌متر</span>
             </div>
             <p v-if="record.note" class="text-[11px] leading-5 text-slate-500 dark:text-slate-400">{{ record.note }}</p>
           </div>
           <div class="flex shrink-0 gap-1">
-            <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-white hover:text-teal-600 dark:hover:bg-slate-700" aria-label="Ã™Ë†Ã›Å’Ã˜Â±Ã˜Â§Ã›Å’Ã˜Â´ Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’" @click="startEdit(record)">
+            <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-white hover:text-teal-600 dark:hover:bg-slate-700" aria-label="ویرایش اندازه‌گیری" @click="startEdit(record)">
               <AppIcon name="pencil" size="sm" aria-hidden="true" />
             </button>
-            <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" aria-label="Ã˜Â­Ã˜Â°Ã™Â Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’" @click="deleteId = record.id">
+            <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" aria-label="حذف اندازه‌گیری" @click="deleteId = record.id">
               <AppIcon name="x" size="sm" aria-hidden="true" />
             </button>
           </div>
@@ -339,9 +339,9 @@ watch(
 
     <ConfirmDialog
       :model-value="deleteId !== null"
-      title="Ã˜Â­Ã˜Â°Ã™Â Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’"
-      message="Ã˜Â§Ã›Å’Ã™â€  Ã˜Â§Ã™â€ Ã˜Â¯Ã˜Â§Ã˜Â²Ã™â€¡Ã¢â‚¬Å’ÃšÂ¯Ã›Å’Ã˜Â±Ã›Å’ Ã˜Â¨Ã˜Â±Ã˜Â§Ã›Å’ Ã™â€¡Ã™â€¦Ã›Å’Ã˜Â´Ã™â€¡ Ã˜Â­Ã˜Â°Ã™Â Ã™â€¦Ã›Å’Ã¢â‚¬Å’Ã˜Â´Ã™Ë†Ã˜Â¯."
-      confirm-label="Ã˜Â­Ã˜Â°Ã™Â"
+      title="حذف اندازه‌گیری"
+      message="این اندازه‌گیری برای همیشه حذف می‌شود."
+      confirm-label="حذف"
       danger
       @update:model-value="deleteId = null"
       @confirm="confirmDelete"

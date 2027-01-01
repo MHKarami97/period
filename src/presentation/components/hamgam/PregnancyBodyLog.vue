@@ -25,27 +25,27 @@ interface MoodOption {
 }
 
 const MOOD_OPTIONS: readonly MoodOption[] = [
-  { value: Mood.Happy, label: "Ø´Ø§Ø¯", icon: "mood-happy" },
-  { value: Mood.Calm, label: "Ø¢Ø±Ø§Ù…", icon: "mood-calm" },
-  { value: Mood.Sensitive, label: "Ø­Ø³Ø§Ø³", icon: "mood-sensitive" },
-  { value: Mood.Sad, label: "ØºÙ…Ú¯ÛŒÙ†", icon: "mood-sad" },
-  { value: Mood.Irritated, label: "Ø²ÙˆØ¯Ø±Ù†Ø¬", icon: "mood-irritated" },
-  { value: Mood.Anxious, label: "Ù…Ø¶Ø·Ø±Ø¨", icon: "mood-anxious" },
+  { value: Mood.Happy, label: "شاد", icon: "mood-happy" },
+  { value: Mood.Calm, label: "آرام", icon: "mood-calm" },
+  { value: Mood.Sensitive, label: "حساس", icon: "mood-sensitive" },
+  { value: Mood.Sad, label: "غمگین", icon: "mood-sad" },
+  { value: Mood.Irritated, label: "زودرنج", icon: "mood-irritated" },
+  { value: Mood.Anxious, label: "مضطرب", icon: "mood-anxious" },
 ];
 
 const SYMPTOM_OPTIONS: readonly string[] = [
-  "ØªÙ‡ÙˆØ¹",
-  "Ø§Ø³ØªÙØ±Ø§Øº",
-  "Ø®Ø³ØªÚ¯ÛŒ",
-  "Ø®ÙˆØ§Ø¨â€ŒØ¢Ù„ÙˆØ¯Ú¯ÛŒ",
-  "Ø³Ø±Ø¯Ø±Ø¯ Ø®ÙÛŒÙ",
-  "Ú©Ù…Ø±Ø¯Ø±Ø¯",
-  "Ø³ÙˆØ²Ø´ Ø³Ø± Ø¯Ù„",
-  "ØªÙˆØ±Ù… Ù¾Ø§",
-  "ÛŒØ¨ÙˆØ³Øª",
-  "ØªØºÛŒÛŒØ± Ø§Ø´ØªÙ‡Ø§",
-  "Ø¨ÛŒâ€ŒØ®ÙˆØ§Ø¨ÛŒ",
-  "Ø­Ø³Ø§Ø³ÛŒØª Ø³ÛŒÙ†Ù‡",
+  "تهوع",
+  "استفراغ",
+  "خستگی",
+  "خواب‌آلودگی",
+  "سردرد خفیف",
+  "کمردرد",
+  "سوزش سر دل",
+  "تورم پا",
+  "یبوست",
+  "تغییر اشتها",
+  "بی‌خوابی",
+  "حساسیت سینه",
 ];
 
 // Keep DateOnly outside reactive() so Vue does not unwrap its private timestamp.
@@ -114,10 +114,10 @@ async function submit(): Promise<void> {
       },
       editingId.value ?? undefined,
     );
-    showToast(editingId.value ? "ÛŒØ§Ø¯Ø¯Ø§Ø´Øª Ø­Ø§Ù„ Ø´Ù…Ø§ Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø´Ø¯." : "Ø­Ø§Ù„ Ø§Ù…Ø±ÙˆØ² Ø´Ù…Ø§ Ø«Ø¨Øª Ø´Ø¯.");
+    showToast(editingId.value ? "یادداشت حال شما به‌روزرسانی شد." : "حال امروز شما ثبت شد.");
     resetForm();
   } catch (error) {
-    formError.value = error instanceof Error ? error.message : "Ø«Ø¨Øª Ø§Ù†Ø¬Ø§Ù… Ù†Ø´Ø¯Ø› Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.";
+    formError.value = error instanceof Error ? error.message : "ثبت انجام نشد؛ دوباره تلاش کنید.";
   } finally {
     isSaving.value = false;
   }
@@ -129,9 +129,9 @@ async function confirmDelete(): Promise<void> {
   try {
     await hamgamStore.removeBodyLog(id);
     if (editingId.value === id) resetForm();
-    showToast("ÛŒØ§Ø¯Ø¯Ø§Ø´Øª Ø­Ø°Ù Ø´Ø¯.");
+    showToast("یادداشت حذف شد.");
   } catch {
-    showToast("Ø­Ø°Ù Ø§Ù†Ø¬Ø§Ù… Ù†Ø´Ø¯Ø› Ø¯ÙˆØ¨Ø§Ø±Ù‡ ØªÙ„Ø§Ø´ Ú©Ù†ÛŒØ¯.");
+    showToast("حذف انجام نشد؛ دوباره تلاش کنید.");
   } finally {
     deleteId.value = null;
   }
@@ -140,22 +140,22 @@ async function confirmDelete(): Promise<void> {
 
 <template>
   <div class="flex flex-col gap-4">
-    <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="Ø«Ø¨Øª Ø­Ø§Ù„ Ùˆ Ø®Ù„Ù‚">
+    <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="ثبت حال و خلق">
       <div class="flex items-center justify-between gap-2">
         <h2 class="inline-flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
           <AppIcon name="heart" size="md" class="text-rose-500 dark:text-rose-300" aria-hidden="true" />
-          {{ editingId ? "ÙˆÛŒØ±Ø§ÛŒØ´ ÛŒØ§Ø¯Ø¯Ø§Ø´Øª Ø­Ø§Ù„" : "Ø­Ø§Ù„ Ùˆ Ø®Ù„Ù‚ Ø§Ù…Ø±ÙˆØ²Øª Ú†Ø·ÙˆØ± Ø§Ø³ØªØŸ" }}
+          {{ editingId ? "ویرایش یادداشت حال" : "حال و خلق امروزت چطور است؟" }}
         </h2>
-        <button v-if="editingId" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400" @click="resetForm">Ø§Ù†ØµØ±Ø§Ù Ø§Ø² ÙˆÛŒØ±Ø§ÛŒØ´</button>
+        <button v-if="editingId" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400" @click="resetForm">انصراف از ویرایش</button>
       </div>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div class="flex flex-col gap-1.5">
-          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">ØªØ§Ø±ÛŒØ®</span>
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">تاریخ</span>
           <JalaliDatePicker v-model="formDate" />
         </div>
         <div class="flex flex-col gap-1.5">
-          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Ø®Ù„Ù‚ Ùˆ Ø­Ø§Ù„</span>
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-300">خلق و حال</span>
           <div class="flex flex-wrap gap-1.5">
             <button
               v-for="option in MOOD_OPTIONS"
@@ -173,7 +173,7 @@ async function confirmDelete(): Promise<void> {
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Ø¹Ù„Ø§Ø¦Ù… Ø´Ø§ÛŒØ¹ (Ú†Ù†Ø¯ Ù…ÙˆØ±Ø¯ Ø±Ø§ Ù…ÛŒâ€ŒØªÙˆØ§Ù†ÛŒØ¯ Ø§Ù†ØªØ®Ø§Ø¨ Ú©Ù†ÛŒØ¯)</span>
+        <span class="text-xs font-medium text-slate-600 dark:text-slate-300">علائم شایع (چند مورد را می‌توانید انتخاب کنید)</span>
         <div class="flex flex-wrap gap-1.5">
           <button
             v-for="symptom in SYMPTOM_OPTIONS"
@@ -191,38 +191,38 @@ async function confirmDelete(): Promise<void> {
 
       <div class="grid grid-cols-2 gap-3">
         <label class="flex flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-          ÙˆØ²Ù† (Ú©ÛŒÙ„ÙˆÚ¯Ø±Ù…ØŒ Ø§Ø®ØªÛŒØ§Ø±ÛŒ)
-          <input v-model="form.weightKg" type="number" inputmode="decimal" step="0.1" min="30" max="250" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="Ù…Ø«Ù„Ø§Ù‹ Û¶Û²Ù«Ûµ" />
+          وزن (کیلوگرم، اختیاری)
+          <input v-model="form.weightKg" type="number" inputmode="decimal" step="0.1" min="30" max="250" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="مثلاً ۶۲٫۵" />
         </label>
         <label class="flex flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-          Ø®ÙˆØ§Ø¨ Ø´Ø¨Ø§Ù†Ù‡ (Ø³Ø§Ø¹ØªØŒ Ø§Ø®ØªÛŒØ§Ø±ÛŒ)
-          <input v-model="form.sleepHours" type="number" inputmode="decimal" step="0.5" min="0" max="24" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="Ù…Ø«Ù„Ø§Ù‹ Û·" />
+          خواب شبانه (ساعت، اختیاری)
+          <input v-model="form.sleepHours" type="number" inputmode="decimal" step="0.5" min="0" max="24" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="مثلاً ۷" />
         </label>
       </div>
 
       <label class="flex flex-col gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-        ÛŒØ§Ø¯Ø¯Ø§Ø´Øª (Ø§Ø®ØªÛŒØ§Ø±ÛŒ)
-        <textarea v-model="form.note" rows="2" maxlength="500" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="Ù‡Ø± Ú†ÛŒØ²ÛŒ Ú©Ù‡ Ø¯ÙˆØ³Øª Ø¯Ø§Ø±ÛŒ Ø«Ø¨Øª Ú©Ù†ÛŒØ› Ù…Ø«Ù„Ø§Ù‹ Ø­Ø§Ù„ Ø¨Ø¹Ø¯ Ø§Ø² Ù¾ÛŒØ§Ø¯Ù‡â€ŒØ±ÙˆÛŒ ÛŒØ§ Ø®ÙˆØ§Ø¨"></textarea>
+        یادداشت (اختیاری)
+        <textarea v-model="form.note" rows="2" maxlength="500" class="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 dark:bg-slate-800 dark:text-slate-100" placeholder="هر چیزی که دوست داری ثبت کنی؛ مثلاً حال بعد از پیاده‌روی یا خواب"></textarea>
       </label>
 
       <p v-if="formError" class="text-xs text-rose-600 dark:text-rose-300">{{ formError }}</p>
 
       <button type="button" :disabled="isSaving" class="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-rose-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-rose-600 active:scale-[0.99] disabled:opacity-60" @click="submit">
         <AppIcon :name="editingId ? 'save' : 'plus'" size="sm" aria-hidden="true" />
-        {{ editingId ? "Ø°Ø®ÛŒØ±Ù‡ ØªØºÛŒÛŒØ±Ø§Øª" : "Ø«Ø¨Øª Ø­Ø§Ù„ Ø§Ù…Ø±ÙˆØ²" }}
+        {{ editingId ? "ذخیره تغییرات" : "ثبت حال امروز" }}
       </button>
     </section>
 
     <!-- History -->
-    <section class="flex flex-col gap-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="ØªØ§Ø±ÛŒØ®Ú†Ù‡ Ø­Ø§Ù„ Ùˆ Ø®Ù„Ù‚">
+    <section class="flex flex-col gap-2 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" aria-label="تاریخچه حال و خلق">
       <h2 class="inline-flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
         <AppIcon name="history" size="md" class="text-teal-500 dark:text-teal-300" aria-hidden="true" />
-        ØªØ§Ø±ÛŒØ®Ú†Ù‡ Ø­Ø§Ù„ Ùˆ Ø®Ù„Ù‚
+        تاریخچه حال و خلق
         <span v-if="logs.length > 0" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{{ fa(logs.length) }}</span>
       </h2>
 
       <p v-if="logs.length === 0" class="rounded-xl bg-slate-50 p-4 text-center text-xs leading-6 text-slate-500 dark:bg-slate-800/50 dark:text-slate-400">
-        Ù‡Ù†ÙˆØ² ÛŒØ§Ø¯Ø¯Ø§Ø´ØªÛŒ Ø«Ø¨Øª Ù†Ø´Ø¯Ù‡ Ø§Ø³Øª. Ø«Ø¨Øª Ø±ÙˆØ²Ø§Ù†Ù‡ Ø­Ø§Ù„ Ùˆ Ø®Ù„Ù‚ Ø¨Ù‡ ØªÙˆ Ú©Ù…Ú© Ù…ÛŒâ€ŒÚ©Ù†Ø¯ Ø§Ù„Ú¯ÙˆÙ‡Ø§ÛŒ Ø¨Ø§Ø±Ø¯Ø§Ø±ÛŒ Ø±Ø§ Ø¨Ù‡ØªØ± Ø¨Ø´Ù†Ø§Ø³ÛŒ.
+        هنوز یادداشتی ثبت نشده است. ثبت روزانه حال و خلق به تو کمک می‌کند الگوهای بارداری را بهتر بشناسی.
       </p>
 
       <ul v-else class="flex flex-col gap-2">
@@ -233,14 +233,14 @@ async function confirmDelete(): Promise<void> {
               <span v-if="log.mood" class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-700 dark:bg-rose-500/15 dark:text-rose-200">
                 <AppIcon :name="moodIcon(log.mood)" size="xs" aria-hidden="true" /> {{ moodLabel(log.mood) }}
               </span>
-              <span v-if="log.weightKg !== null" class="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] text-slate-600 dark:bg-slate-700 dark:text-slate-300">ÙˆØ²Ù†: {{ fa(log.weightKg) }} Ú©ÛŒÙ„ÙˆÚ¯Ø±Ù…</span>
-              <span v-if="log.sleepHours !== null" class="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] text-slate-600 dark:bg-slate-700 dark:text-slate-300">Ø®ÙˆØ§Ø¨: {{ fa(log.sleepHours) }} Ø³Ø§Ø¹Øª</span>
+              <span v-if="log.weightKg !== null" class="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] text-slate-600 dark:bg-slate-700 dark:text-slate-300">وزن: {{ fa(log.weightKg) }} کیلوگرم</span>
+              <span v-if="log.sleepHours !== null" class="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] text-slate-600 dark:bg-slate-700 dark:text-slate-300">خواب: {{ fa(log.sleepHours) }} ساعت</span>
             </div>
             <div class="flex shrink-0 gap-1">
-              <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-white hover:text-teal-600 dark:hover:bg-slate-700" aria-label="ÙˆÛŒØ±Ø§ÛŒØ´ ÛŒØ§Ø¯Ø¯Ø§Ø´Øª" @click="startEdit(log)">
+              <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-white hover:text-teal-600 dark:hover:bg-slate-700" aria-label="ویرایش یادداشت" @click="startEdit(log)">
                 <AppIcon name="pencil" size="sm" aria-hidden="true" />
               </button>
-              <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" aria-label="Ø­Ø°Ù ÛŒØ§Ø¯Ø¯Ø§Ø´Øª" @click="deleteId = log.id">
+              <button type="button" class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10" aria-label="حذف یادداشت" @click="deleteId = log.id">
                 <AppIcon name="x" size="sm" aria-hidden="true" />
               </button>
             </div>
@@ -255,9 +255,9 @@ async function confirmDelete(): Promise<void> {
 
     <ConfirmDialog
       :model-value="deleteId !== null"
-      title="Ø­Ø°Ù ÛŒØ§Ø¯Ø¯Ø§Ø´Øª"
-      message="Ø§ÛŒÙ† ÛŒØ§Ø¯Ø¯Ø§Ø´Øª Ø­Ø§Ù„ Ùˆ Ø®Ù„Ù‚ Ø¨Ø±Ø§ÛŒ Ù‡Ù…ÛŒØ´Ù‡ Ø­Ø°Ù Ù…ÛŒâ€ŒØ´ÙˆØ¯."
-      confirm-label="Ø­Ø°Ù"
+      title="حذف یادداشت"
+      message="این یادداشت حال و خلق برای همیشه حذف می‌شود."
+      confirm-label="حذف"
       danger
       @update:model-value="deleteId = null"
       @confirm="confirmDelete"
